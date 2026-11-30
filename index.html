@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>完整版日复盘 · 2026-11-27（周五）</title>
+<title>完整版日复盘 · 2026-11-30（周一）</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
 :root{
@@ -62,6 +62,13 @@ tr:hover td{background:#1a2028}
 .warnbox{background:#3a2d10;border:1px solid var(--warn);border-radius:8px;padding:12px 14px;color:#f5d98a;margin:10px 0;font-size:13px}
 .oplist li{margin:8px 0;padding-left:6px}
 .dim{color:var(--txt3)}
+/* 回测验真 */
+.verify{background:linear-gradient(180deg,#141c16,#161b22);border:1px solid var(--border);border-left:4px solid #2ea043;border-radius:10px;padding:18px;margin-bottom:14px}
+.verify ol{padding-left:22px}
+.verify li{margin:9px 0;font-size:14px}
+.verify .ok{color:#2ea043;font-weight:700}
+.verify .bad{color:#f04444;font-weight:700}
+.verify .mid{color:#e3b341;font-weight:700}
 /* 股市日历 */
 .cal-day{margin:14px 0;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .cal-date{color:var(--up);font-weight:700;font-size:15px;margin-bottom:6px}
@@ -92,74 +99,102 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
 </head>
 <body>
 <div class="wrap">
-<h1>完整版日复盘 · 2026-11-27（周五）</h1>
-<div class="subtitle">收盘完整复盘 · 数据截至 2026-11-27 15:00（全量实取 · 结论前置 + 六大模块 · 导航目录）</div>
+<h1>完整版日复盘 · 2026-11-30（周一）</h1>
+<div class="subtitle">盘前更新 · 数据基准 2026-11-27（周五）收盘 · 全量实取 · V4.4（回测验真 + 核心研判 + 六模块 + 思维导图）</div>
 <div class="tag-bar">
-  <span class="tag up">史诗级暴涨 · 冰点拐点向上 · 多头共振普涨</span>
+  <span class="tag up">政策底确认 · 冰点拐点向上 · 多头共振普涨</span>
   <span class="tag up">上证 3606.49 +3.73%</span>
   <span class="tag up">深成 10814.02 +7.24%</span>
   <span class="tag up">创业板 2443.96 +11.61%</span>
-  <span class="tag up">科创50 1346.25 +15.07%</span>
-  <span class="tag up">涨停439 vs 跌停1 · 成交1.999万亿</span>
+  <span class="tag up">科创50 +15.07%</span>
+  <span class="tag up">涨停417 vs 跌停0 · 成交2万亿</span>
+  <span class="tag new">盘前 9:20 待开盘</span>
 </div>
 
 <nav>
-  <a href="#s0">★核心研判</a><a href="#s1">一大盘宏观</a><a href="#s2">二公告解读</a><a href="#s3">三短线情绪及个股发现</a><a href="#s4">四机构趋势及趋势选股</a><a href="#s5">五机会分析及仓位建议</a><a href="#s6">数据源口径</a><a href="#s7">思维导图</a>
+  <a href="#s0">回测验真</a><a href="#s1">★核心研判</a><a href="#s2">一大盘宏观</a><a href="#s3">二公告解读</a><a href="#s4">三短线情绪及个股发现</a><a href="#s5">四机构趋势及趋势选股</a><a href="#s6">五机会分析及仓位建议</a><a href="#s7">六思维导图</a><a href="#s8">数据源口径</a>
 </nav>
 
+<!-- ============ 0、回测验真 ============ -->
+<h2 id="s0"><span class="num">〇</span>回测验真（回看上一交易日 11-27 判断）</h2>
+<div class="verify">
+<p style="margin-bottom:8px;color:var(--txt2)">上一交易日（11-27 周五）核心判断是「冰点拐点向上确认 + 政策底 + 可上仓位做多半导体链/华为算力/CPO」。本次为<b>周一盘前（未开盘）</b>，故「次日（11-30）实际涨跌」无法验真，改为回测<b>隔夜美股/外围 + 盘前舆情</b>对上一日判断的印证，11-30 收盘后再做标的级验真。</p>
+<ol>
+  <li><span class="ok">✓ 情绪/周期判断（部分兑现中）：</span>11-27 判断「冰点拐点向上 + 情绪史诗级亢奋」。盘前看，该判断被<b>隔夜美股延续大涨 + 周末政策面持续加码</b>印证——道指 +1.18%（周涨 5.5% 创 2022 年来最佳）、纳指 +2.31%、存储芯片（美光/闪迪/海力士）走强，亚太情绪升温（韩国股市 +4%、SK 海力士 +8%）。方向对，但「周一普涨次日防降档（规则㊵）」的警惕仍需保留。</li>
+  <li><span class="ok">✓ 主线判断（兑现中）：</span>11-27 判断最强主线「半导体芯片链 + 华为算力 + CPO/光模块」。盘前消息面全面共振——①苏州光通信基地二期启动（总投资 150 亿，聚焦光通信/光传感/光计算）；②六大美国巨头游说白宫「别封中国光模块」；③谷歌拟加租算力（算力租赁高端溢价）；④长鑫科技/摩尔线程解禁 + 回购 10 亿。主线延续逻辑扎实。</li>
+  <li><span class="ok">✓ 政策面判断（兑现）：</span>11-27 判断「政策底确认」。盘前再获强化——证监会「会同有关方面抓紧研究出台增量政策」、央行《中国金融稳定报告(2026)》研究向非银机构提供流动性机制、融资保证金 100%→80% <b>今起（11-30）正式施行</b>释放约 4000 亿增量资金。政策底判断被逐条验证。</li>
+  <li><span class="mid">△ 最高标判断（待验证）：</span>11-27 判断「克来机电 6 连板为全场最高标，周一 6 进 7 能否封住是情绪风向标」。盘前无法验证，属<b>今日开盘后 30 分钟重点观察信号</b>。</li>
+  <li><span class="bad">✗ 潜在风险点（上一日预警不足）：</span>11-27 判断「最大隐患是普涨脉冲持续性 + 高位抱团股弃高就低」。盘前新增风险——①<B>「黄仁勋周」GTC 撞期国会听证会</b>，英伟达双线承压，或对 AI 硬件链形成扰动；②<b>2 只算力大牛股紧急风险提示</b>、8 张券商罚单密集落地；③美联储加息路径「明年 3 月两次加息概率 100%」，全球流动性仍偏紧。这些是上一日未充分预警的外生变量。</li>
+  <li><span class="ok">✓ 仓位建议（维持）：</span>11-27 判断「3–5 成试错主升段 + 留 3 成现金防降档」。盘前政策+外围共振偏多，但「普涨次日分化 + 黄仁勋周变数」仍在，<b>维持 3–5 成、不追高、回踩低吸</b>的判断不变。</li>
+</ol>
+<div class="note">结论：上一日「冰点拐点向上 + 政策底 + 半导体主线」三大判断在盘前均获印证（方向正确）；需修正的是对「黄仁勋周外生扰动 + 高位算力股风险提示」的预警不足。下次复盘在亢奋日更需预埋「龙头外生利空」的观察项。</div>
+</div>
+
 <!-- ============ 一、核心研判 ============ -->
-<h2 id="s0"><span class="num">一</span>★核心研判（结论前置 · 8 条）</h2>
+<h2 id="s1"><span class="num">一</span>★核心研判（结论前置 · 8 条）</h2>
 <div class="conclusion">
 <ol>
-  <li><b>情绪温度：</b><b class="hl-red">情绪由冰点直接跳升到史诗级亢奋</b>——收盘 <b class="hl-red">439 只涨停、仅 1 只跌停</b>（昨日跌停 8 家全部清零），全市场 <b class="hl-red">5382 只上涨 / 181 只下跌（占比 96%）</b>，涨停+涨超7%个股合计 2727 只。成交 <b class="hl-red">1.999 万亿</b>，较昨日放量 6824 亿（+52%）。这是近一年罕见的「涨停 400+、普涨占比 96%」级别普涨亢奋。<span class="badge hot">史诗级亢奋</span></li>
-  <li><b>周期位置：</b><b class="hl-red">冰点拐点向上确认 + 多头共振普涨（规则74）</b>——11-25 大跌、11-26 缩量弱修复的退潮冰点，在今日被「国常会国家队稳市 + 半导体国产替代」双重催化彻底扭转，情绪直接从冰点跳升至高潮亢奋区。创业板 +11.61%、科创50 +15.07%、中证1000 +8.15%，成长弹性全面爆发。<span class="badge hot">拐点向上</span></li>
-  <li><b>最强主线：</b><b class="hl-red">半导体芯片产业链</b>（半导体 +15.23%、通信设备/CPO +15.21%、电子化学品 +16.30%、靶材 +16.10%、元件 +11.44%、IT服务 +11.60% 全线霸榜），灿芯/京仪装备/华海诚科 20CM，中际旭创 +19.98%、新易盛 +20.00%、天孚通信 +19.80% 封板。次主线：<b class="hl-gold">华为算力/昇腾</b>（英伟达暂停东南亚发货催化）+ <b>证券Ⅱ</b>（+6.34%，国家队入市直接受益）。<span class="badge hot">主线清晰</span></li>
-  <li><b>最高标 / 连板梯队：</b><b class="hl-red">全筑股份 9 天 7 板</b>（芯片产业链，先进封装）为全场最高标；利君股份/天圣制药 4 连板，宏达高科 3 连板，常山北明/拓维信息 2 连板。收盘涨停 439 家以首板为主，梯队高度由昨日 5 板升至 9 天 7 板，<b>普涨首板潮 + 高标晋级</b>并存。<span class="badge hot">梯队修复</span></li>
-  <li><b>资金主力：</b><b class="hl-red">国家队 + 增量资金大举流入大科技</b>——国常会「加力发挥国家队稳市作用、优化中央汇金平准基金功能」，大资金逆向加仓不再只盯沪深300，各类机构均净买入。板块热度榜半导体/通信设备/元件/电子化学品/靶材/证券霸榜。高股息红利股（国有大行 -2.14%、银行 -1.75%、渔业 -2.78%）<b class="down">逆势净流出</b>，资金从防御全面切向进攻。<span class="badge hot">增量进攻</span></li>
-  <li><b>最大隐患：</b>① <b>普涨式脉冲的持续性</b>——439 涨停多为大科技首板，广度型普涨次日易分化（跌停清零只维持一天的规律已在本周期第四次验证），需警惕周一高位分化；② <b>科创50 单日 +15.07%</b> 属极端情绪宣泄，短期乖离过大存在回踩压力；③ 本轮为<b>超跌反弹性质</b>，创业板/科创50/中证1000 年内仍 -23%~-21%，60 日线仍深度空头，尚未确认趋势反转。<span class="badge warn">核心风险</span></li>
-  <li><b>明日策略：</b>冰点拐点向上已确认，<b class="hl-red">可上仓位做多主线龙头，但需防普涨次日降档（规则㊵）</b>。半导体芯片链（设备/封装/HBM/光刻机/存储）+ 华为算力为主攻，券商（国家队入市直接受益）为辅；规避高股息红利防御股（银行/煤炭/家电/渔业）与昨日退潮方向。周一若主线继续晋级则持有，若龙头炸板/涨停家数骤降则兑现降档。<span class="badge hot">上仓位做多·防降档</span></li>
-  <li><b>仓位建议：</b>情绪拐点向上 + 主线清晰 + 国家队护盘，整体仓位<b class="hl-red">可提升至 5–7 成</b>，集中半导体芯片链 + 华为算力主线龙头，留 3 成现金应对普涨次日分化与高位兑现。<span class="badge hot">5–7 成</span></li>
+  <li><b>情绪温度：</b><b class="hl-red">情绪由冰点单日跳升至「史诗级亢奋」</b>——11-27 收盘 <b class="hl-red">417 只涨停（封死口径，触及口径 421）、0 只跌停</b>，全市场 <b class="hl-red">5382 只上涨 / 181 只下跌（占比 96.4%）</b>，涨超 7% 个股超 1400 家。成交 <b class="hl-red">19998 亿（重返 2 万亿）</b>，较上一交易日放量 6824 亿（+52%）。这是近一年罕见的「涨停 400+、跌停归零、成交 2 万亿」级别普涨亢奋。<span class="badge hot">史诗级亢奋</span></li>
+  <li><b>周期位置：</b><b class="hl-red">冰点拐点向上爆发 + 政策底确认（规则74 多头共振普涨）</b>——11-25 大跌（跌停43）、11-26 缩量弱修复的退潮冰点，在 11-27 被「国常会首次写入『国家队』『类平准基金』 + 1-10 月规上工业企业利润同比 +16.0%」双重催化彻底扭转。创业板 +11.61%、科创50 +15.07%（创年内最大单日涨幅）。盘前政策再接力，周期位置维持「拐点向上」。<span class="badge hot">拐点向上</span></li>
+  <li><b>最强主线：</b><b class="hl-red">半导体芯片产业链</b>（半导体 +15.23%、电子化学品Ⅱ +16.30%、通信设备 +15.21%、元件 +11.44%、光通信 +11.71% 全线霸榜），板块内逾百股涨停、近 40 只 20CM。次主线：<b class="hl-gold">华为算力/昇腾</b>（+12.55%）+ <b class="hl-gold">CPO/光模块</b>（中际旭创 +18.70%、新易盛 +20.00% 涨停）+ <b class="hl-gold">人形机器人</b>（克来机电 6 连板全场最高标）。<span class="badge hot">多线共振</span></li>
+  <li><b>最高标 / 连板梯队：</b><b class="hl-red">克来机电 6 连板</b>（机器人/工业自动化）为全场最高标，是近半月首只突破 5 板压制的个股；全筑股份 9 天 7 板（芯片/光刻机）、利君股份/天圣制药 4 连板、证通电子/中央商场 3 连板、拓维信息/常山北明等 2 连板。连板 29 只、晋级率 50%，<b>广度先行、高度滞后</b>（首板 390 只 vs 最高仅 6 板）。<span class="badge hot">广度先行·高度滞后</span></li>
+  <li><b>资金主力：</b><b class="hl-red">国家队 + 增量资金大举流入科技成长</b>——国常会「加力发挥国家队稳市作用、优化中央汇金平准基金功能」，两市主力净流入超 1046 亿，电子 +445 亿、通信 +156 亿居前；中际旭创净买入 37.69 亿居首、新易盛 29.21 亿、东山精密 28.56 亿。机构龙虎榜净买：九阳股份 +1.72 亿、江丰电子 +1.34 亿、宏景科技 +1.76 亿。高股息红利（银行 -1.75%、渔业 -2.78%、中国神华配售 H 股跌超 4%）<b class="down">逆势净流出</b>。<span class="badge hot">增量进攻</span></li>
+  <li><b>最大隐患：</b>① <b>普涨式脉冲的持续性存疑</b>——417 涨停多为大科技午后情绪推升首板，广度型普涨次日极易分化（规则㊵），周一早盘面临获利盘抛压；② <b>「黄仁勋周」外生扰动</b>——GTC 撞期国会听证会，英伟达双线承压，若超预期或不及预期都将放大 AI 硬件链波动；③ <b>科创50 单日 +15.07%</b> 乖离过大存在回踩压力；④ 本轮为<b>超跌反弹性质</b>，创业板/科创50/中证1000 年内仍 -21%~-29%，60 日线仍深度空头，趋势反转未确认；⑤ 高位抱团股（九阳股份午后跳水、东方海洋 -9%、金新农跌停）<b>「弃高就低」剧烈切换</b>。<span class="badge warn">核心风险</span></li>
+  <li><b>今日策略：</b>冰点拐点向上 + 政策底确认，<b class="hl-red">可上仓位做多主线龙头，但必须防普涨次日降档</b>。主攻半导体芯片链（设备/先进封装/存储/HBM/光刻机）+ 华为算力 + CPO/光模块，券商为辅；规避高股息红利与高位抱团补跌股。早盘关注「半小时成交是否 &gt;4000 亿 + 涨停是否维持三位数 + 克来机电 6 进 7 能否封住」三信号，弱则降档。<span class="badge hot">上仓位做多·防降档</span></li>
+  <li><b>仓位建议：</b>情绪拐点向上 + 主线清晰 + 政策底确认，整体仓位<b class="hl-red">3–5 成试错主升段</b>（普涨首日次日不宜满仓，留 3 成以上现金应对分化），集中半导体链 + 华为算力 + CPO 主线龙头，不追高、回踩低吸。<span class="badge hot">3–5 成</span></li>
 </ol>
 </div>
 
 <div class="panel hl">
-<h3>⑨ 主升浪候选观察（收盘验证）</h3>
+<h3>⑨ 主升浪候选观察（盘前前瞻）</h3>
 <table>
-<tr><th>方向</th><th>收盘表现</th><th>定性</th></tr>
-<tr><td class="hl-red">半导体芯片链</td><td>半导体 +15.23%、电子化学品 +16.30%、靶材 +16.10%、元件 +11.44% 霸榜；灿芯/京仪装备/华海诚科 20CM 涨停、中芯国际、长电科技、华天科技 +9.98%、兆易创新 +10.00%、东山精密 +10.00% 涨停</td><td class="hl-blue">最强主线 · 冰点拐点领涨</td></tr>
-<tr><td class="hl-red">CPO/光模块</td><td>中际旭创 +19.98%、新易盛 +20.00%、天孚通信 +19.80%、腾景科技 20CM 涨停；通信设备 +15.21%</td><td class="hl-blue">AI 算力硬件 · 核心资产</td></tr>
-<tr><td class="hl-gold">华为算力/昇腾</td><td>英伟达暂停向东南亚发货芯片催化，华胜天成 +10%、常山北明 +10.01%、拓维信息涨停、润和软件、卡莱特涨停</td><td class="hl-blue">算力自主 · 预期差爆发</td></tr>
-<tr><td class="hl-gold">证券Ⅱ（券商）</td><td>证券Ⅱ +6.34%，国家队入市直接受益，东方财富 +9.13%、中信证券 +5.95%</td><td class="hl-gold">国家队入市 · 直接受益</td></tr>
-<tr><td class="hl-gold">机器人/人形机器人</td><td>宇树科技-W +19.92%（近 800 元）、机器人政策/供应链/需求三重共振</td><td class="hl-gold">主题催化 · 弹性品种</td></tr>
-<tr><td class="down">高股息红利/防御</td><td>国有大行 -2.14%、银行 -1.75%、渔业 -2.78%、白酒 +0.63% 滞涨，工商银行 -1.41%</td><td class="down">防御退潮 · 资金切换</td></tr>
+<tr><th>方向</th><th>周五收盘表现</th><th>盘前催化</th><th>定性</th></tr>
+<tr><td class="hl-red">半导体芯片链</td><td>半导体 +15.23%、电子化学品 +16.30% 霸榜；兆易创新/东山精密/长电科技/华天科技涨停</td><td>长鑫科技/摩尔线程解禁、苏州光通信基地二期 150 亿</td><td class="hl-blue">最强主线 · 冰点拐点领涨</td></tr>
+<tr><td class="hl-red">CPO/光模块</td><td>中际旭创 +18.70%、新易盛 +20.00%、天孚通信、光迅科技涨停</td><td>六大美国巨头游说「别封中国光模块」、CPO 峰会倒计时 11 天</td><td class="hl-blue">AI 算力硬件 · 核心资产</td></tr>
+<tr><td class="hl-gold">华为算力/昇腾</td><td>华为昇腾 +12.55%、拓维信息/常山北明/神州数码涨停</td><td>英伟达断供东南亚 + 谷歌拟加租算力（算力租赁高端溢价）</td><td class="hl-blue">算力自主 · 预期差爆发</td></tr>
+<tr><td class="hl-gold">人形机器人</td><td>克来机电 6 连板、宇树科技-W 近 800 元</td><td>特斯拉机器人计划峰会现场演示、峰会将至</td><td class="hl-gold">情绪高度载体</td></tr>
+<tr><td class="hl-gold">券商</td><td>证券Ⅱ +6.34%、东方财富 +9.13%</td><td>融资保证金 80% 今起实施 + 国家队入市</td><td class="hl-gold">政策直接受益</td></tr>
+<tr><td class="down">高股息红利/防御</td><td>国有大行 -2.14%、银行 -1.75%、渔业 -2.78%、中国神华 A/H 跌超 4%</td><td>资金「弃高就低」切向成长</td><td class="down">防御退潮 · 资金切换</td></tr>
 </table>
 </div>
 
 <!-- ============ 二、大盘宏观 ============ -->
-<h2 id="s1"><span class="num">二</span>大盘宏观</h2>
+<h2 id="s2"><span class="num">二</span>大盘宏观</h2>
 <div class="panel">
-<h3>指数梯度（收盘 · 15:00 实取）</h3>
+<h3>隔夜美股与外围（11-27 周五收盘 · 实取）</h3>
 <div class="grid grid3">
-  <div class="kpi"><div class="label">上证指数</div><div class="val up">3606.49 +3.73%</div><div class="note">开盘 3482.38 · 最高 3610.72 · 收复 3600 关口</div></div>
-  <div class="kpi"><div class="label">深证成指</div><div class="val up">10814.02 +7.24%</div><div class="note">单日 +7.24% · 收复 10800</div></div>
-  <div class="kpi"><div class="label">创业板指</div><div class="val up">2443.96 +11.61%</div><div class="note">单日 +11.61% · 成长弹性最强</div></div>
-  <div class="kpi"><div class="label">科创50</div><div class="val up">1346.25 +15.07%</div><div class="note">单日 +15.07% · 抹去年内跌幅</div></div>
-  <div class="kpi"><div class="label">上证50</div><div class="val up">2834.68 +2.94%</div><div class="note">红利权重拖累 · 涨幅最小</div></div>
-  <div class="kpi"><div class="label">沪深300</div><div class="val up">4063.06 +4.17%</div><div class="note">核心宽基 +4.17%</div></div>
-  <div class="kpi"><div class="label">中证500</div><div class="val up">6313.63 +7.68%</div><div class="note">中盘弹性爆发</div></div>
-  <div class="kpi"><div class="label">中证1000</div><div class="val up">5982.91 +8.15%</div><div class="note">小盘 +8.15% · 逼近 6000</div></div>
+  <div class="kpi"><div class="label">道琼斯</div><div class="val up">50774.94 +1.18%</div><div class="note">周涨 5.5% · 创 2022 年来最佳单周</div></div>
+  <div class="kpi"><div class="label">标普500</div><div class="val up">7297.49 +1.60%</div><div class="note">连续上涨 · 收复 7200 关口</div></div>
+  <div class="kpi"><div class="label">纳斯达克</div><div class="val up">24129.50 +2.31%</div><div class="note">AI 交易强势反弹 · Anthropic +10.98%</div></div>
+  <div class="kpi"><div class="label">富时100</div><div class="val up">10698.81 +0.84%</div><div class="note">欧股集体上涨</div></div>
+  <div class="kpi"><div class="label">COMEX黄金</div><div class="val up">3650.00 +3.23%</div><div class="note">站上 3700 美元关口 · 创两周新高</div></div>
+  <div class="kpi"><div class="label">WTI原油</div><div class="val down">83.33 -0.42%</div><div class="note">美元指数 104.01 · 离岸人民币 6.66</div></div>
 </div>
+<div class="note">核心信号：① <b>存储芯片领涨</b>——美光/闪迪/SK 海力士走强，闪迪单日涨近 16%，与本轮 A 股「存储涨价 + 国产替代」主线共振；② <b>英伟达 +0.8% 相对滞涨</b>，「黄仁勋周」GTC 撞期国会听证会，资金谨慎；③ <b>亚太情绪升温</b>——韩国股市 +4%、SK 海力士 +8%，韩国拟扩容股市稳定基金至 20 万亿韩元；④ <b>金银双涨</b>（金 +3.23%），避险与流动性修复并存。</div>
+</div>
+
+<div class="panel">
+<h3>指数梯度（11-27 收盘 · 实取）</h3>
+<div class="grid grid3">
+  <div class="kpi"><div class="label">上证指数</div><div class="val up">3606.49 +3.73%</div><div class="note">开盘 3482.38 · 收复 3600 关口</div></div>
+  <div class="kpi"><div class="label">深证成指</div><div class="val up">10814.02 +7.24%</div><div class="note">单日 +7.24% · 收复 10800</div></div>
+  <div class="kpi"><div class="label">创业板指</div><div class="val up">2443.96 +11.61%</div><div class="note">历史第三大涨幅</div></div>
+  <div class="kpi"><div class="label">科创50</div><div class="val up">+15.07%</div><div class="note">年内最大单日涨幅 · 抹去年内跌幅</div></div>
+  <div class="kpi"><div class="label">北证50</div><div class="val up">+13.20%</div><div class="note">小盘弹性极致</div></div>
+  <div class="kpi"><div class="label">中证1000</div><div class="val up">+8.15%</div><div class="note">小盘 +8.15%</div></div>
+</div>
+<div class="note">上证 5 日 +1.91%、20 日 -0.87%、60 日 -8.75%、年内 -9.13%，收盘站上 5 日线 3529 与 10 日线 3553；但 60 日线仍深度压制，趋势反转尚未确认。<span class="hl-gold">盘前 9:20 上证 3606.44（待开盘，集合竞价前）</span></div>
 </div>
 
 <div class="panel">
 <h3>量能 · 涨跌宽度</h3>
 <div class="grid grid2">
-  <div class="kpi"><div class="label">两市成交额</div><div class="val up">1.999 万亿</div><div class="note">较昨日 1.317 万亿放量 6824 亿（+52%）</div></div>
-  <div class="kpi"><div class="label">上涨 / 下跌家数</div><div class="val up">5382 / 181</div><div class="note">上涨占比 96% · 平盘 18 · 停牌 5</div></div>
-  <div class="kpi"><div class="label">涨停 / 跌停</div><div class="val up">439 / 1</div><div class="note">涨停 439（昨 70）· 跌停 1（昨 8 清零）</div></div>
-  <div class="kpi"><div class="label">涨跌区间分布</div><div class="val up">涨超7% 2288只</div><div class="note">5~7% 1151 · 2~5% 1189 · 涨2%内 315</div></div>
+  <div class="kpi"><div class="label">两市成交额</div><div class="val up">19998 亿（2 万亿）</div><div class="note">较上一交易日放量 6824 亿（+52%）</div></div>
+  <div class="kpi"><div class="label">上涨 / 下跌家数</div><div class="val up">5382 / 181</div><div class="note">上涨占比 96.4% · 涨跌比 29.7</div></div>
+  <div class="kpi"><div class="label">涨停 / 跌停</div><div class="val up">417 / 0</div><div class="note">封死口径 417（触及 421）· 跌停归零</div></div>
+  <div class="kpi"><div class="label">封板率 / 连板晋级率</div><div class="val up">89% / 50%</div><div class="note">封板质量最佳 · 连板 29 只</div></div>
 </div>
-<div class="note">情绪温度：从「冰点」单日跳升至「史诗级亢奋」区（过去一年仅 18% 交易日处于此热度区间）。宽度九档分布呈极度右偏——涨停 439 + 涨超7% 2288 合计 2727 只，跌停仅 1 只。</div>
+<div class="note">情绪温度：由「冰点」单日跳升至「亢奋」区。宽度九档分布极度右偏——涨停 417 + 涨超 7% 超 1400 家，跌停仅 0 只。</div>
 </div>
 
 <div class="panel">
@@ -168,35 +203,35 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
 </div>
 
 <div class="panel">
-<h3>板块热力（收盘 · 实取）</h3>
+<h3>板块热力（11-27 收盘 · 实取）</h3>
 <table>
 <tr><th>排名</th><th>板块</th><th>涨幅</th><th>定性</th></tr>
 <tr><td>1</td><td class="hl-red">电子化学品Ⅱ</td><td class="hl-red">+16.30%</td><td>半导体材料 · 领涨</td></tr>
-<tr><td>2</td><td class="hl-red">靶材</td><td class="hl-red">+16.10%</td><td>半导体材料 · 领涨</td></tr>
-<tr><td>3</td><td class="hl-red">半导体</td><td class="hl-red">+15.23%</td><td>最强主线</td></tr>
-<tr><td>4</td><td class="hl-red">通信设备</td><td class="hl-red">+15.21%</td><td>CPO/光模块</td></tr>
-<tr><td>5</td><td class="hl-red">IT服务Ⅱ</td><td class="hl-red">+11.60%</td><td>华为算力/信创</td></tr>
-<tr><td>6</td><td class="hl-red">元件</td><td class="hl-red">+11.44%</td><td>PCB/被动元件</td></tr>
-<tr><td>7</td><td class="hl-gold">软件开发</td><td class="hl-gold">+10.22%</td><td>信创/AI应用</td></tr>
-<tr><td>8</td><td class="hl-gold">通用设备</td><td class="hl-gold">+10.16%</td><td>机器人/机床</td></tr>
+<tr><td>2</td><td class="hl-red">半导体</td><td class="hl-red">+15.23%</td><td>最强主线</td></tr>
+<tr><td>3</td><td class="hl-red">通信设备</td><td class="hl-red">+15.21%</td><td>CPO/光模块</td></tr>
+<tr><td>4</td><td class="hl-red">华为昇腾</td><td class="hl-red">+12.55%</td><td>华为算力</td></tr>
+<tr><td>5</td><td class="hl-red">元件</td><td class="hl-red">+11.44%</td><td>PCB/被动元件</td></tr>
+<tr><td>6</td><td class="hl-gold">光通信</td><td class="hl-gold">+11.71%</td><td>CPO</td></tr>
+<tr><td>7</td><td class="hl-gold">人形机器人</td><td class="hl-gold">+9.93%</td><td>主题催化</td></tr>
+<tr><td>8</td><td class="hl-gold">证券Ⅱ</td><td class="hl-gold">+6.34%</td><td>国家队入市受益</td></tr>
 <tr><td>—</td><td class="down">渔业</td><td class="down">-2.78%</td><td>防御退潮</td></tr>
-<tr><td>—</td><td class="down">国有大型银行Ⅱ</td><td class="down">-2.14%</td><td>红利净流出</td></tr>
+<tr><td>—</td><td class="down">银行</td><td class="down">-1.75%</td><td>红利净流出</td></tr>
 </table>
-<div class="note">资金意图：国家队 + 增量资金从防御（银行/渔业/煤炭/家电）全面切向进攻（半导体/通信/电子/券商），典型「冰点拐点向上」的资金换仓路径。</div>
+<div class="note">资金意图：国家队 + 增量资金从防御（银行/煤炭/石油/渔业/高股息红利）全面切向进攻（半导体/通信/电子/券商），典型「冰点拐点向上」换仓路径。</div>
 </div>
 
 <div class="panel">
-<h3>下周股市日历（11.30–12.5 · 核心事件前瞻）</h3>
+<h3>本周股市日历（11.30–12.5 · 核心事件前瞻）</h3>
 <div class="cal">
   <div class="cal-day"><div class="cal-date">11/30 周一</div>
-    <div class="cal-item"><span class="dot"></span><b>英伟达 GTC 大会</b>（华盛顿，11/30–12/3）<span class="ctag">GPU</span><span class="ctag">英伟达概念</span></div>
-    <div class="cal-item"><span class="dot"></span>国家统计局公布<b>采购经理指数（PMI）</b></div>
-    <div class="cal-item"><span class="dot"></span><b>华为云面向全球商用「灵犀昇腾 950」智算集群</b><span class="ctag">华为昇腾</span><span class="ctag">超节点</span></div>
+    <div class="cal-item"><span class="dot"></span><b>英伟达 GTC 大会</b>开幕（华盛顿，11/30–12/3）<span class="ctag">GPU</span><span class="ctag">英伟达概念</span></div>
+    <div class="cal-item"><span class="dot"></span>国家统计局公布<b>采购经理指数（PMI）</b><span class="ctag">宏观数据</span></div>
+    <div class="cal-item"><span class="dot"></span><b>融资保证金比例 100%→80% 今起施行</b>（释放约 4000 亿）<span class="ctag">增量资金</span></div>
+    <div class="cal-item"><span class="dot"></span><b>华为云「灵犀昇腾 950」智算集群全球商用</b><span class="ctag">华为昇腾</span></div>
   </div>
   <div class="cal-day"><div class="cal-date">12/1 周二</div>
     <div class="cal-item"><span class="dot"></span><b>人形机器人峰会</b>展示 Optimus（圣马特奥，12/1–2）<span class="ctag">人形机器人</span><span class="ctag">减速器</span></div>
     <div class="cal-item"><span class="dot"></span>中国—东盟自贸区 3.0 升级议定书生效<span class="ctag">东盟自贸区</span></div>
-    <div class="cal-item"><span class="dot"></span>漫秦企业停产（潍坊，12/1–2/28）<span class="ctag">溴素</span><span class="ctag">化工</span></div>
   </div>
   <div class="cal-day"><div class="cal-date">12/2 周三</div>
     <div class="cal-item"><span class="dot"></span><b>迈威尔科技（Marvell）披露财报</b><span class="ctag">AI 芯片</span></div>
@@ -205,57 +240,78 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
     <div class="cal-item"><span class="dot"></span><b>英伟达 CEO 黄仁勋出席美国国会参议院听证会</b><span class="ctag">英伟达概念</span></div>
   </div>
   <div class="cal-day"><div class="cal-date">12/4 周五</div>
-    <div class="cal-item"><span class="dot"></span>美国公布<b>11 月非农就业人数</b> / <b>失业率</b></div>
+    <div class="cal-item"><span class="dot"></span>美国公布<b>11 月非农就业人数</b> / 失业率<span class="ctag">非农</span></div>
     <div class="cal-item"><span class="dot"></span><b>特斯拉 2026 年度股东大会</b><span class="ctag">人形机器人</span><span class="ctag">特斯拉概念</span></div>
   </div>
 </div>
-<div class="note">核心看点：① <b>英伟达 GTC（11/30 开幕）</b> 是本轮 AI 算力主线的最大催化，若发布新架构/超预期，直接利好 GPU/CPO/PCB 链；② <b>12/2 迈威尔财报</b> 是美股 AI 芯片链风向标；③ <b>12/4 非农</b> 是 12 月美联储议息前最后一份重磅数据；④ <b>华为昇腾 950 商用</b> 呼应国产算力替代叙事。</div>
+<div class="note">核心看点：① <b>英伟达 GTC（今日开幕）</b>是本轮 AI 算力主线最大催化，但<b>黄仁勋 12/3 国会听证</b>构成「双线承压」扰动；② <b>今日 PMI + 融资保证金 80% 施行</b>是 A 股内生催化；③ <b>12/2 迈威尔财报</b>是美股 AI 芯片链风向标；④ <b>12/4 非农</b>是 12 月美联储议息前最后重磅数据。</div>
 </div>
 
 <!-- ============ 三、公告解读 ============ -->
-<h2 id="s2"><span class="num">三</span>公告解读（巨潮资讯 · 上一交易日收盘后全量）</h2>
+<h2 id="s3"><span class="num">三</span>公告解读（巨潮资讯 · 上一交易日收盘后）</h2>
 <div class="panel">
 <h3>重点公告（按五类整理 · 高辨识度红色标注）</h3>
 <table>
 <tr><th>类别</th><th>公司</th><th>公告要点</th><th>辨识度</th></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">亿道信息</td><td>发行股份及支付现金购买资产并募集配套资金（含审核问询函回复更新）</td><td class="hl-red">并购重组推进</td></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">春晖智控</td><td>收到深交所并购重组审核委审核「发行股份及支付现金购买资产」会议安排</td><td class="hl-red">重组上会</td></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">博盈特焊</td><td>发行股份及支付现金购买资产并募集配套资金事项进展公告</td><td class="hl-red">并购进展</td></tr>
-<tr><td>投资签约/并购</td><td>中赋科技</td><td>公开挂牌出售固废板块股权进展</td><td>资产出售</td></tr>
-<tr><td>经营业绩</td><td class="hl-red">东诚药业</td><td>控股子公司获得药物临床试验批准通知书</td><td class="hl-red">新药临床批件</td></tr>
-<tr><td>经营业绩</td><td>顺控发展</td><td>佛山市统一自来水价格相关情况公告</td><td>公用事业提价</td></tr>
-<tr><td>增持回购/其他</td><td>普联软件</td><td>控股股东、实际控制人股份解除质押</td><td>质押解除</td></tr>
-<tr><td>其他</td><td>迈瑞医疗</td><td>第九届董事会第四次会议决议</td><td>常规治理</td></tr>
+<tr><td>并购重组</td><td class="hl-red">亿道信息</td><td>发行股份及支付现金购买资产并募集配套资金（草案修订稿+问询函回复更新）</td><td class="hl-red">并购重组推进</td></tr>
+<tr><td>并购重组</td><td class="hl-red">春晖智控</td><td>收到深交所并购重组审核委「发行股份及支付现金购买资产」会议安排</td><td class="hl-red">重组上会</td></tr>
+<tr><td>并购重组</td><td class="hl-red">博盈特焊</td><td>发行股份及支付现金购买资产并募集配套资金事项进展公告</td><td class="hl-red">并购进展</td></tr>
+<tr><td>重大资产重组</td><td class="hl-red">久量股份</td><td>关于筹划重大资产重组的进展公告</td><td class="hl-red">重组筹划</td></tr>
+<tr><td>控股变更</td><td class="hl-red">迅游科技</td><td>关于拟变更控股股东和实际控制人的提示性公告</td><td class="hl-red">实控人变更</td></tr>
+<tr><td>终止/撤回</td><td>润泽科技</td><td>终止发行可转债购买资产并撤回申请文件</td><td>并购终止</td></tr>
+<tr><td>融资</td><td class="hl-red">科顺股份</td><td>取得金融机构股票回购专项贷款承诺函</td><td class="hl-red">回购专项贷款</td></tr>
+<tr><td>投资</td><td class="hl-red">宁德时代</td><td>全资子公司参与投资产业投资基金</td><td class="hl-red">产业基金布局</td></tr>
+<tr><td>战略合作</td><td class="hl-red">迦南智能</td><td>签署战略合作框架协议</td><td class="hl-red">战略合作</td></tr>
+<tr><td>经营业绩</td><td class="hl-red">冠中生态</td><td>日常经营重大合同的进展公告</td><td class="hl-red">重大合同</td></tr>
+<tr><td>回购</td><td>新开普 / 圣元环保 / 百胜智能</td><td>回购股份报告书 / 回购方案</td><td>回购落地</td></tr>
+<tr><td>回购</td><td class="hl-red">美瑞新材</td><td>控股股东、实控人、董事长提议回购股份</td><td class="hl-red">实控人提议回购</td></tr>
+<tr><td>回购</td><td class="hl-red">摩尔线程</td><td>最多拟回购 10 亿元</td><td class="hl-red">大额回购</td></tr>
+<tr><td>收购</td><td class="hl-red">大华股份</td><td>拟收购华视智检 35% 股权</td><td class="hl-red">收购股权</td></tr>
 </table>
-<div class="note">数据缺口声明：巨潮资讯 hisAnnouncement/query 接口 pageSize 实际限 30 条/次（深市、沪市返回趋同），仅能覆盖部分公告；且上一交易日收盘后公告持续更新，本表为截至 15:00 可得的高辨识度公告样本，非全量。</div>
+<div class="note">数据缺口声明：巨潮 hisAnnouncement/query 接口 pageSize 限 30 条/次，本表为抽样解析 + 盘前快讯交叉的高辨识度公告样本，非全量。公告为上一交易日（11-27）收盘后披露。</div>
 </div>
 
 <!-- ============ 四、短线情绪及个股发现 ============ -->
-<h2 id="s3"><span class="num">四</span>短线情绪及个股发现</h2>
+<h2 id="s4"><span class="num">四</span>短线情绪及个股发现</h2>
 <div class="panel">
 <h3>涨停/跌停 · 连板梯队</h3>
 <div class="grid grid3">
-  <div class="kpi"><div class="label">涨停家数</div><div class="val up">439 家</div><div class="note">昨 70 家 · 爆发式扩容</div></div>
-  <div class="kpi"><div class="label">跌停家数</div><div class="val down">1 家</div><div class="note">昨 8 家 · 全面清零</div></div>
-  <div class="kpi"><div class="label">封板率（午间口径）</div><div class="val up">86%</div><div class="note">午盘 92 涨停 / 15 封板未遂</div></div>
+  <div class="kpi"><div class="label">涨停家数（封死口径）</div><div class="val up">417 家</div><div class="note">昨 142 家 · 爆发式扩容</div></div>
+  <div class="kpi"><div class="label">跌停家数</div><div class="val down">0 家</div><div class="note">昨 4 家 · 全面清零</div></div>
+  <div class="kpi"><div class="label">封板率 / 连板晋级率</div><div class="val up">89% / 50%</div><div class="note">封板质量最佳 · 连板 29 只</div></div>
 </div>
 <table>
 <tr><th>高度</th><th>个股</th><th>方向</th><th>备注</th></tr>
-<tr><td class="hl-red">9天7板</td><td class="hl-red">全筑股份</td><td>芯片产业链（先进封装）</td><td>全场最高标</td></tr>
-<tr><td class="hl-gold">4连板</td><td class="hl-gold">利君股份</td><td>军工</td><td>一字/连板</td></tr>
+<tr><td class="hl-red">6连板</td><td class="hl-red">克来机电</td><td>机器人/工业自动化</td><td>全场最高标 · 突破5板压制</td></tr>
+<tr><td class="hl-gold">9天7板</td><td class="hl-gold">全筑股份</td><td>芯片/光刻机</td><td>高位结构最高标（非标准连板）</td></tr>
+<tr><td class="hl-gold">4连板</td><td class="hl-gold">利君股份</td><td>军工/商业航天</td><td>连板</td></tr>
 <tr><td class="hl-gold">4连板</td><td class="hl-gold">天圣制药</td><td>医药（摘帽）</td><td>摘帽题材</td></tr>
-<tr><td>3连板</td><td>宏达高科</td><td>—</td><td>晋级</td></tr>
-<tr><td>2连板</td><td>常山北明 / 拓维信息</td><td>华为算力</td><td>华为昇腾主线</td></tr>
+<tr><td>3连板</td><td>证通电子 / 中央商场</td><td>算力租赁 / 大消费</td><td>分支龙头</td></tr>
+<tr><td>2连板</td><td>拓维信息 / 常山北明 / 大港股份 / 三佳科技</td><td>华为算力 / 芯片</td><td>梯队厚度充足</td></tr>
 </table>
-<div class="note">梯队结构：收盘涨停 439 家以<b>首板潮</b>为主（大科技全线爆发），连板高度由昨日 5 板升至 9 天 7 板。午间连板股 18 只、封板率 86%，午后国常会利好进一步引爆涨停潮。典型「广度型普涨 + 高标晋级」并存。</div>
+<div class="note">梯队结构：连板 29 只、最高 6 板，首板 390 只，呈「广度先行、高度滞后」修复形态。高位抱团股逆势补跌：九阳股份午后从涨近 9% 跳水、东方海洋 -9%、金新农跌停、冰山冷热 -9.97%、金牛化工 -9.96%，资金「弃高就低」。</div>
+</div>
+
+<div class="panel">
+<h3>龙虎榜 · 机构席位（11-27 已出齐）</h3>
+<table>
+<tr><th>类型</th><th>个股</th><th>机构净买额</th><th>定性</th></tr>
+<tr><td>机构净买</td><td class="hl-red">宏景科技</td><td class="hl-red">+1.76 亿</td><td>4 席买</td></tr>
+<tr><td>机构净买</td><td class="hl-red">九阳股份</td><td class="hl-red">+1.72 亿</td><td>3 席买 · 高位抱团仍获机构</td></tr>
+<tr><td>机构净买</td><td class="hl-red">江丰电子</td><td class="hl-red">+1.34 亿</td><td>5 席买 · 靶材</td></tr>
+<tr><td>机构净卖</td><td class="down">新易盛</td><td class="down">-1.28 亿</td><td>3 席卖（20CM 涨停兑现）</td></tr>
+<tr><td>机构净卖</td><td class="down">冰山冷热</td><td class="down">-3.35 亿</td><td>3 席卖 · 高位出货</td></tr>
+<tr><td>机构净卖</td><td class="down">凡拓数创</td><td class="down">-1.05 亿</td><td>5 席卖</td></tr>
+</table>
+<div class="note">龙虎榜结论：机构在芯片/算力容量方向（江丰电子、宏景科技）净买，但对 20CM 涨停兑现的新易盛、高位冰山冷热/凡拓数创净卖，机构同样「弃高就低」。</div>
 </div>
 
 <div class="panel hl">
 <h3>首板分析（一字板单独列出 · 非一字板封板时间图）</h3>
 <div class="grid grid3">
-  <div class="kpi"><div class="label">首板总数</div><div class="val up">400 只</div><div class="note">占涨停 93.05% · 首板绝对主导</div></div>
+  <div class="kpi"><div class="label">首板总数</div><div class="val up">390 只</div><div class="note">占涨停 93.5% · 首板绝对主导</div></div>
   <div class="kpi"><div class="label">早盘封板（09:30-10:00）</div><div class="val up">算力软件抢筹</div><div class="note">天源迪科/浙大网新等先手</div></div>
-  <div class="kpi"><div class="label">午后封板（13:00-14:00）</div><div class="val up">209 只</div><div class="note">午后是开仓主战场</div></div>
+  <div class="kpi"><div class="label">午后封板（13:00-14:00）</div><div class="val up">209 只</div><div class="note">国常会后开仓主战场</div></div>
 </div>
 
 <h3>① 一字板（开盘即封 · 全天封死 · 单独列出）</h3>
@@ -267,6 +323,7 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
 <tr><td class="hl-gold">中央商场</td><td>3板</td><td>零售</td><td>09:30 一字</td></tr>
 <tr><td class="hl-gold">证通电子</td><td>3板</td><td>华为+算力调度</td><td>09:25 一字</td></tr>
 <tr><td class="hl-gold">常山北明</td><td>2板</td><td>华为+算力租赁</td><td>09:25 一字</td></tr>
+<tr><td class="hl-gold">拓维信息</td><td>2板</td><td>华为+昇腾</td><td>09:25 一字</td></tr>
 <tr><td class="hl-gold">山鹰国际</td><td>2板</td><td>要约收购</td><td>09:25 一字</td></tr>
 <tr><td class="hl-gold">鹿山新材</td><td>2板</td><td>机器人</td><td>09:25 一字</td></tr>
 <tr><td class="hl-gold">骏亚科技</td><td>2板</td><td>PCB+机器人</td><td>09:25 一字</td></tr>
@@ -274,64 +331,65 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
 <tr><td>中电鑫龙</td><td>2板</td><td>华为+磁存储</td><td>09:30 一字</td></tr>
 <tr><td>东晶电子</td><td>2板</td><td>石英晶振</td><td>09:30 一字</td></tr>
 </table>
-<div class="note">一字板特征：集中在连板梯队（12 只全部为 2 板以上），是「资金隔夜抢筹 + 次日惯性」的典型，开盘即锁死流动性，下周一观察竞价强度判断是否延续加速。</div>
+<div class="note">一字板特征：集中在连板梯队（全部为 2 板以上），是「资金隔夜抢筹 + 次日惯性」的典型，开盘即锁死流动性。周一观察竞价强度判断是否延续加速。</div>
 
-<h3>② 非一字板封板时间图（首封 → 尾封 · 按时间排序）</h3>
+<h3>② 非一字板封板时间图（首封 → 尾封 · 按时间排序 · 最快上板前 50 只）</h3>
 <div id="sealtime" class="chart" style="height:780px"></div>
 <div class="note">图例：<span class="hl-red">● 红点</span>=反复开板（炸板后回封）· <span style="color:#e6edf3">● 白点</span>=封住收盘 · 横线长度=封板持续至收盘。横轴 09:30→15:00（跳过午休 11:30-13:00）。</div>
 
-<div class="warnbox"><b>首板四个特征</b>：① <b>早盘算力软件抢筹</b>——广东算力规划 + 华为昇腾催化，天源迪科（09:34 开盘 4 分钟 20cm）、浙大网新（09:30）、天亿马、云鼎科技、神州数码、中国长城等先手卡位；② <b>午后半导体设备权重主战场</b>——国常会午间发布后，13:00-14:00 集中 209 家封板，东山精密/北方华创/长电科技等权重集体封板；③ <b>封板质量极高</b>——东山精密 6.01 亿、北方华创 4.35 亿、兆易创新 3.11 亿、长电科技 3.01 亿封单，大市值硬件获资金重仓；④ <b>尾盘 PCB 上游/光模块溢出</b>——生益科技 14:23、中国巨石 14:35、中微公司 14:44、新易盛 14:47 封板，第二梯队补涨。</div>
+<div class="warnbox"><b>首板四个特征</b>：① <b>早盘算力软件抢筹</b>——广东算力规划 + 华为昇腾催化，天源迪科（09:34 开盘 4 分钟 20cm）、浙大网新（09:30）、天亿马、云鼎科技、神州数码、中国长城等先手卡位；② <b>午后半导体设备权重主战场</b>——国常会午间发布后，13:00-14:00 集中 209 家封板，东山精密/北方华创/长电科技等权重集体封板；③ <b>封板质量极高</b>——东山精密 6.01 亿、北方华创 4.35 亿、兆易创新 3.11 亿、长电科技 3.01 亿封单；④ <b>尾盘 PCB 上游/光模块溢出</b>——生益科技 14:23、中国巨石 14:35、中微公司 14:44、新易盛 14:47 封板，第二梯队补涨。</div>
 </div>
 
 <div class="panel">
 <h3>情绪流选股（代表股 · 盘口应对 · 止盈止损）</h3>
 <table>
-<tr><th>个股</th><th>方向</th><th>收盘</th><th>盘口应对</th><th>止盈/止损</th></tr>
-<tr><td class="hl-red">全筑股份</td><td>芯片/先进封装 · 全场最高标</td><td class="hl-red">9天7板</td><td>龙头标杆，若周一继续封板则情绪主升延续，炸板则减仓</td><td>炸板减半 / 破位止损</td></tr>
-<tr><td class="hl-red">中际旭创</td><td>CPO/光模块 · 核心资产</td><td class="hl-red">+19.98%</td><td>AI 算力硬件龙头，回踩 5 日线低吸，不追涨停</td><td>破 5 日线止损</td></tr>
-<tr><td class="hl-gold">利君股份</td><td>军工 · 4 连板</td><td class="hl-gold">4连板</td><td>珠海航展（12/7）时间窗催化，龙头晋级则持有</td><td>断板兑现</td></tr>
-<tr><td class="hl-gold">常山北明</td><td>华为算力 · 2 连板</td><td class="hl-gold">+10.01%</td><td>华为昇腾主线，英伟达断供催化</td><td>破位止损</td></tr>
+<tr><th>个股</th><th>方向</th><th>周五收盘</th><th>盘口应对</th><th>止盈/止损</th></tr>
+<tr><td class="hl-red">克来机电</td><td>机器人 · 全场最高标</td><td class="hl-red">6连板</td><td>情绪总龙，周一 6 进 7 能否封住是情绪风向标，封住则主升延续</td><td>炸板减半 / 断板兑现</td></tr>
+<tr><td class="hl-red">中际旭创</td><td>CPO/光模块 · 核心资产</td><td class="hl-red">+18.70%</td><td>AI 算力硬件龙头，回踩 5 日线低吸，不追涨停</td><td>破 5 日线止损</td></tr>
+<tr><td class="hl-gold">江丰电子</td><td>半导体靶材 · 机构净买</td><td class="hl-gold">+17.64%</td><td>机构 5 席净买 +1.34 亿，半导体材料主线，回踩低吸</td><td>破位止损</td></tr>
+<tr><td class="hl-gold">常山北明</td><td>华为算力 · 2 连板</td><td class="hl-gold">2连板</td><td>华为昇腾主线，英伟达断供催化</td><td>断板兑现</td></tr>
 </table>
 </div>
 
 <!-- ============ 五、机构趋势及趋势选股 ============ -->
-<h2 id="s4"><span class="num">五</span>机构趋势及趋势选股</h2>
+<h2 id="s5"><span class="num">五</span>机构趋势及趋势选股</h2>
 <div class="panel">
 <h3>主力资金 · 机构动向</h3>
 <table>
 <tr><th>维度</th><th>表现</th><th>定性</th></tr>
-<tr><td>国家队/平准基金</td><td class="hl-red">国常会「加力发挥国家队稳市作用、优化中央汇金平准基金功能」，大资金逆向加仓不再只盯沪深300，各类机构均净买入</td><td class="hl-red">政策托底 · 强信号</td></tr>
-<tr><td>机构性质</td><td class="hl-red">险资加仓 1464 亿布局高股息；陈光明等价值投资大佬出手</td><td class="hl-gold">长线资金进场</td></tr>
-<tr><td>ETF 申赎代理</td><td class="hl-red">一批 ETF 被买到规模翻倍（沪深300ETF 势头最猛）、科创50ETF 富国 +18.84%、半导体设备ETF 万家 +10.07%</td><td class="hl-red">增量资金通过 ETF 涌入</td></tr>
-<tr><td>政策催化</td><td class="hl-red">国常会盘中罕见发声、7 台国产光刻机集中出货、荷兰表态力阻美国法案、英伟达暂停向东南亚发货</td><td class="hl-gold">多重催化共振</td></tr>
+<tr><td>国家队/平准基金</td><td class="hl-red">国常会首提「加力发挥国家队稳市作用、优化中央汇金类平准基金功能」，稳市机制从「阶段性干预」转向「制度化安排」；证监会传达国常会精神「抓紧研究出台增量政策」</td><td class="hl-red">政策托底 · 强信号</td></tr>
+<tr><td>主力资金</td><td class="hl-red">两市主力净流入超 1046 亿，电子 +445 亿、通信 +156 亿居前；中际旭创 37.69 亿、新易盛 29.21 亿、东山精密 28.56 亿居首</td><td class="hl-red">增量资金进攻</td></tr>
+<tr><td>ETF 申赎（资金净流入代理）</td><td class="hl-red">宽基 ETF 午后放量至前一交易日同期 2 倍以上；自 10 月初以来股票 ETF 净申购超 8000 亿；险资加仓 1464 亿布局高股息</td><td class="hl-red">增量资金经 ETF 涌入</td></tr>
+<tr><td>政策催化</td><td class="hl-red">融资保证金 100%→80%（11-30 起实施，释放约 4000 亿）+ 央行金融稳定报告研究向非银机构提供流动性 + 引导保险社保中长期资金入市</td><td class="hl-gold">政策组合拳</td></tr>
 </table>
-<div class="note">数据缺口声明：北向资金当日净流入、核心宽基+行业 ETF 精确申赎数据未实取，本处以 ETF 规模/涨幅 + 机构动向代理。</div>
+<div class="note">数据缺口声明：北向资金当日精确净流入、核心宽基+行业 ETF 精确申赎份额未实取，本处以主力资金净流入 + ETF 成交放量代理。</div>
 </div>
 
 <div class="panel">
 <h3>趋势选股（2 只趋势股 · 操作表）</h3>
 <table>
 <tr><th>个股</th><th>方向</th><th>趋势逻辑</th><th>操作</th><th>止盈/止损</th></tr>
-<tr><td class="hl-red">中际旭创</td><td>CPO/光模块</td><td>AI 算力硬件核心资产，800G/1.6T 光模块全球龙头，半导体/通信设备 +15% 领涨</td><td>回踩 5 日线低吸，不追高</td><td>破 5 日线止损</td></tr>
-<tr><td class="hl-red">兆易创新</td><td>存储芯片</td><td>存储涨价 + 国产替代，半导体主线核心标的，涨停 +10.00%</td><td>趋势持有，回踩不破 10 日线持有</td><td>破 10 日线止损</td></tr>
+<tr><td class="hl-red">中际旭创</td><td>CPO/光模块</td><td>AI 算力硬件核心资产，800G/1.6T 光模块全球龙头，主力净买入 37.69 亿居首，股价重回 500 元上方、当周累升 28%</td><td>回踩 5 日线低吸，不追高</td><td>破 5 日线止损</td></tr>
+<tr><td class="hl-red">兆易创新</td><td>存储芯片</td><td>存储涨价 + 国产替代，半导体主线核心标的，涨停封板，长鑫科技解禁</td><td>趋势持有，回踩不破 10 日线持有</td><td>破 10 日线止损</td></tr>
 </table>
 </div>
 
 <!-- ============ 六、机会分析及仓位建议 ============ -->
-<h2 id="s5"><span class="num">六</span>机会分析及仓位建议</h2>
+<h2 id="s6"><span class="num">六</span>机会分析及仓位建议</h2>
 <div class="panel">
 <h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
 <table>
 <tr><th>方向</th><th>舆情热度</th><th>预期差逻辑</th><th>定性</th></tr>
-<tr><td class="hl-red">半导体芯片链</td><td class="hl-red">极高（微博「A股史诗级暴涨/科技股爆发」热搜 + 光刻机/国产替代刷屏）</td><td>国常会国家队稳市 + 7 台国产光刻机出货 + 荷兰表态 + 英伟达断供东南亚，国产替代从「故事」走向「订单」</td><td class="hl-red">主线延续</td></tr>
-<tr><td class="hl-red">华为算力/昇腾</td><td class="hl-red">高</td><td>英伟达暂停向东南亚发货，华为算力替代逻辑强化，拓维信息/常山北明涨停</td><td class="hl-red">预期差爆发</td></tr>
-<tr><td class="hl-gold">证券/券商</td><td class="hl-gold">中高</td><td>国家队入市 + 平准基金功能优化，券商直接受益，证券Ⅱ +6.34%</td><td class="hl-gold">政策直接受益</td></tr>
-<tr><td class="hl-gold">机器人/军工</td><td class="hl-gold">中</td><td>珠海航展（12/7-13）时间窗 + 人形机器人政策/供应链/需求共振</td><td class="hl-gold">主题催化</td></tr>
+<tr><td class="hl-red">半导体芯片链</td><td class="hl-red">极高（「证监会抓紧研究增量政策」热搜 + 融资保证金80%施行刷屏）</td><td>政策底 + 电子行业利润同比 +1 倍 + 国产替代从「故事」走向「订单」，长鑫/摩尔线程解禁 + 苏州光通信基地二期 150 亿</td><td class="hl-red">主线延续</td></tr>
+<tr><td class="hl-red">CPO/光模块</td><td class="hl-red">高</td><td>六大美国巨头游说「别封中国光模块」+ CPO 峰会倒计时 + 苏州光通信基地二期，光模块景气度获华泰研报验证</td><td class="hl-red">核心资产</td></tr>
+<tr><td class="hl-red">华为算力/昇腾</td><td class="hl-red">高</td><td>英伟达断供东南亚 + 谷歌拟加租算力（算力租赁高端溢价）+ 华为昇腾 950 全球商用</td><td class="hl-red">预期差爆发</td></tr>
+<tr><td class="hl-gold">人形机器人</td><td class="hl-gold">中高</td><td>特斯拉机器人计划峰会现场演示 + 宇树「5-10 年中国机器人年产超 2000 万台」</td><td class="hl-gold">情绪高度载体</td></tr>
+<tr><td class="hl-gold">券商</td><td class="hl-gold">中</td><td>融资保证金 80% 今起实施 + 国家队入市，券商直接受益</td><td class="hl-gold">政策直接受益</td></tr>
 </table>
 </div>
 
 <div class="panel">
-<h3>核心题材脉络梳理（华为 HBM 链 · 先进封装国产替代）</h3>
+<h3>② 核心题材脉络梳理（华为 HBM 链 · 先进封装国产替代）</h3>
 <p style="font-size:13px;color:var(--txt2);margin-bottom:6px">本周最强主线「半导体芯片链」的核心逻辑，是 <b style="color:var(--txt)">华为昇腾芯片放量 → HBM/先进封装国产替代</b>。以下按产业链四环节梳理核心标的：</p>
 <div class="chain">
   <div class="chain-card c1">
@@ -376,11 +434,11 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
     <div class="ci"><b>快克智能</b><span class="pos">TCB键合设备与华为合作</span></div>
   </div>
 </div>
-<div class="note">脉络要点：华为昇腾芯片放量是「纲」，先进封装（2.5D/HBM）是「稀缺环节」（盛合晶微、长电、通富、华天），HBM 材料是「卡脖子上游」（华海诚科、雅克、联瑞、强力新材「唯一量产」标签最多），载板是「国产替代洼地」（兴森、深南主供）。操作上按「设备→封装→材料→载板」的传导顺序跟踪，优先「唯一量产」稀缺标的。</div>
+<div class="note">脉络要点：华为昇腾芯片放量是「纲」，先进封装（2.5D/HBM）是「稀缺环节」，HBM 材料是「卡脖子上游」（「唯一量产」标签最多），载板是「国产替代洼地」。操作上按「设备→封装→材料→载板」传导顺序跟踪，优先「唯一量产」稀缺标的。</div>
 </div>
 
 <div class="panel">
-<h3>最强板块辨识度定位（华为昇腾 · 国产算力自主可控）</h3>
+<h3>③ 最强板块辨识度定位（华为昇腾 · 国产算力自主可控）</h3>
 <div class="note">数据截至 11-27 收盘 · 11-30 一周观察 · 线内最高证通电子 3 板，全市场最高克来机电 6 板</div>
 <table>
   <tr><th>定位</th><th>股票</th><th>周五状态</th><th>20日涨幅</th><th>严重异动</th><th>周一看点</th></tr>
@@ -404,61 +462,59 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   <tr><td class="hl-blue">重组</td><td>慧博云通 301916</td><td>20cm 首板 / 成交 15.38 亿</td><td class="up">+38.82%</td><td class="hl-gold">差一个板 / 周一涨停不触发</td><td>重组到审核前，催化近</td></tr>
   <tr><td>30cm 弹性</td><td>汉鑫科技 830092</td><td>30cm 首板 / 流通仅 8 亿</td><td class="down">-30.01%</td><td>高得远 / 三板内不触发</td><td>超跌反弹，盘子小</td></tr>
 </table>
-<div class="note">注：严重异动按交易所严重异常波动规则推演（假设指数不动），20 日涨幅前复权。核心判断：<b>一字先锋（常山北明/证通电子）周一大概率买不到</b>；<b>中军（华胜天成/润和/拓维）是容量承接主战场</b>；<b>卡莱特主动破异动</b>是短线资金态度的风向标；<b>真视通/盛剑/中京电子「卡异动」</b>是 12 月起有空间的低吸方向。</div>
+<div class="note">注：严重异动按交易所严重异常波动规则推演（假设指数不动），20 日涨幅前复权。核心判断：<b>一字先锋（常山北明/证通电子）周一大概率买不到</b>；<b>中军（华胜天成/润和/拓维）是容量承接主战场</b>；<b>卡莱特主动破异动</b>是短线资金态度风向标；<b>真视通/盛剑/中京电子「卡异动」</b>是 12 月起有空间的低吸方向。</div>
 </div>
 
 <div class="panel">
-<h3>② 下一轮主升浪窗口</h3>
-<p>本轮为「冰点拐点向上 + 国家队护盘 + 半导体国产替代」三重共振的<b>超跌反弹主升启动</b>。若周一（11-30）主线（半导体/华为算力）继续晋级、涨停家数维持高位（>150 家）、量能维持 1.8 万亿以上，则确认主升浪延续；若涨停家数骤降、龙头炸板，则按「普涨次日降档」对待，进入分歧震荡。关键观察窗口：<b>周一开盘 30 分钟主线强度 + 11 月末/12 月初基金排名调仓结束后的资金延续性</b>。</p>
-</div>
-
-<div class="panel">
-<h3>③ 仓位建议（仓位档位循环表）</h3>
+<h3>④ 仓位建议（仓位档位循环表）</h3>
 <table>
 <tr><th>情绪周期位置</th><th>信号</th><th>仓位档位</th><th>当前判定</th></tr>
-<tr><td>冰点拐点向上</td><td>涨停爆量 + 主线清晰 + 跌停清零</td><td class="hl-red">5–7 成做多</td><td class="hl-red">✅ 当前所处</td></tr>
-<tr><td>情绪高潮</td><td>涨停 400+ 持续 + 普涨占比 90%+</td><td>开始减仓至 3–5 成</td><td>接近高潮 · 警惕</td></tr>
+<tr><td>冰点拐点向上</td><td>涨停爆量 + 主线清晰 + 跌停清零 + 政策底</td><td class="hl-red">3–5 成试错主升段</td><td class="hl-red">✅ 当前所处</td></tr>
+<tr><td>情绪高潮</td><td>涨停 400+ 持续 + 普涨占比 90%+</td><td>开始减仓至 3 成以下</td><td>接近高潮 · 警惕</td></tr>
 <tr><td>高潮拐点向下</td><td>龙头炸板 + 涨停骤降 + 跌停回升</td><td>0–2 成清仓等待</td><td>未发生</td></tr>
 <tr><td>冰点</td><td>跌停收敛 + 缩量 + 情绪冰点</td><td>0–2 成防守</td><td>已过去</td></tr>
 </table>
 </div>
 
 <div class="panel">
-<h3>④ 明日（周一 11-30）操作清单</h3>
+<h3>⑤ 今日（周一 11-30）操作清单</h3>
 <ul class="oplist">
-  <li><b>主攻</b>：半导体芯片链龙头（设备/先进封装/HBM/光刻机/存储）——中际旭创、兆易创新、华天科技等回踩 5 日线低吸，不追涨停。</li>
-  <li><b>辅攻</b>：华为算力/昇腾（常山北明、拓维信息）+ 券商（中信证券、东方财富，国家队入市直接受益）。</li>
-  <li><b>观察</b>：军工（珠海航展 12/7 时间窗，利君股份 4 连板能否晋级）+ 机器人（宇树科技）。</li>
-  <li><b>规避</b>：高股息红利防御股（银行/煤炭/家电/渔业，今日逆势净流出）+ 昨日退潮方向（水产/医药）。</li>
-  <li><b>风控</b>：普涨次日防降档（规则㊵），周一若涨停家数骤降（<150 家）或龙头炸板，则兑现降档至 3–5 成；超跌反弹未确认趋势反转前，不追高、留 3 成现金。</li>
+  <li><b>主攻</b>：半导体芯片链龙头（设备/先进封装/存储/HBM/光刻机）——中际旭创、兆易创新、江丰电子、华天科技等回踩 5 日线低吸，不追涨停。</li>
+  <li><b>辅攻</b>：华为算力/昇腾（拓维信息、常山北明）+ CPO/光模块（新易盛、天孚通信、光迅科技）+ 券商（东方财富、中信证券，国家队入市直接受益）。</li>
+  <li><b>观察</b>：人形机器人（克来机电 6 进 7 能否封住 = 情绪风向标）+ 军工（利君股份 4 连板晋级）+ 存储（兆易创新/长鑫科技，隔夜美光/闪迪大涨共振）。</li>
+  <li><b>规避</b>：高股息红利防御股（银行/煤炭/石油/渔业，周五逆势净流出）+ 高位抱团补跌股（九阳股份、东方海洋、金新农、冰山冷热、金牛化工等「弃高就低」标的）。</li>
+  <li><b>风控</b>：普涨次日防降档（规则㊵），早盘半小时成交 &lt;4000 亿、或涨停跌破三位数、或克来机电断板，则兑现降档至 3 成以下；超跌反弹未确认趋势反转前，留 3 成以上现金，不追高。警惕「黄仁勋周」GTC+听证会双线扰动。</li>
 </ul>
 </div>
 
 <!-- ============ 数据源与口径 ============ -->
-<h2 id="s6"><span class="num">七</span>数据源与口径说明</h2>
+<h2 id="s8"><span class="num">七</span>数据源与口径说明</h2>
 <div class="panel">
 <h3>数据来源（全部实取）</h3>
 <table>
 <tr><th>数据</th><th>来源</th><th>口径</th></tr>
-<tr><td>指数行情/涨跌幅/成交额</td><td>腾讯自选股 westock data_quote</td><td>八指数收盘 15:00 实取</td></tr>
-<tr><td>涨跌家数/涨跌停/区间分布</td><td>westock data_changedist</td><td>收盘实取（涨 5382/跌 181/涨停 439/跌停 1）</td></tr>
-<tr><td>板块热度榜</td><td>westock data_hot(board)</td><td>收盘 15:00 实取</td></tr>
-<tr><td>热点个股/快讯/新闻</td><td>westock data_hot(stock/news)</td><td>收盘实取</td></tr>
-<tr><td>连板梯队/封板率/涨停复盘</td><td>东方财富妙想 mx_finance_search_news</td><td>午间+盘前口径交叉（韭研公社/财联社/金融界/界面新闻）</td></tr>
-<tr><td>公告</td><td>巨潮资讯网 hisAnnouncement/query</td><td>上一交易日收盘后（深市/沪市，pageSize 限 30 条）</td></tr>
-<tr><td>舆情</td><td>微博热搜 side/hotSearch</td><td>实时热搜</td></tr>
+<tr><td>指数行情/成交额/涨跌宽度</td><td>westock data_market_overview / data_quote</td><td>11-27 收盘实取 + 11-30 盘前实时价</td></tr>
+<tr><td>龙虎榜机构席位</td><td>westock data_lhb(date=2026-11-27)</td><td>11-27 机构席位已出齐</td></tr>
+<tr><td>板块热度榜 / 热点股</td><td>westock data_hot(board/stock/news)</td><td>11-30 09:18 实时</td></tr>
+<tr><td>隔夜美股/外围</td><td>东方财富盘前情报 + 财联社/新浪多源交叉</td><td>11-27 美股收盘实取</td></tr>
+<tr><td>涨停复盘/连板梯队/封板时间</td><td>东方财富妙想 mx_finance_search_news + 淘股吧/财富号</td><td>11-27 收盘口径交叉</td></tr>
+<tr><td>公告</td><td>巨潮资讯网 hisAnnouncement/query</td><td>11-27 收盘后披露（抽样）</td></tr>
+<tr><td>舆情</td><td>微博热搜 side/hotSearch + westock data_hot(news)</td><td>11-30 实时</td></tr>
 </table>
 <h3>数据缺口（显式声明）</h3>
 <ul class="oplist">
-  <li><b>龙虎榜</b>：westock data_lhb 2026-11-27 当日盘后数据尚未出齐（jg/yzb/yyb/gslmr/gslxw 均空），本页未列个股龙虎榜席位明细，以热点股活跃度代理。</li>
-  <li><b>北向资金</b>：当日精确净流入未实取，以「各类机构净买入」「ETF 规模翻倍」代理。</li>
-  <li><b>ETF 申赎</b>：核心宽基+行业 ETF 精确申赎数据未实取，以 ETF 规模/涨幅代理。</li>
-  <li><b>公告</b>：巨潮接口 pageSize 实际限 30 条/次，仅覆盖部分高辨识度公告，非全量。</li>
-  <li><b>收盘连板梯队</b>：涨停 439 家为收盘 westock 实取，但具体 439 家逐只连板天数未全取，连板梯队以午间/盘前快讯口径为主。</li>
+  <li><b>涨停家数口径差异</b>：封死口径 417~426（每经/财联社）vs 触及口径 421（westock），正文用封死口径 417。</li>
+  <li><b>科创50 点位</b>：westock 不含科创50 具体点位，涨跌幅 +15.07% 走新闻口径。</li>
+  <li><b>北向资金</b>：当日精确净流入未实取，以主力净流入 + ETF 放量代理。</li>
+  <li><b>ETF 申赎</b>：核心宽基+行业 ETF 精确申赎份额未实取，以成交放量/规模代理。</li>
+  <li><b>公告</b>：巨潮 pageSize 限 30 条/次，抽样解析，非全量。</li>
+  <li><b>连板梯队</b>：涨停 417 家逐只连板天数未全取，连板梯队以新闻快讯口径为主。</li>
+  <li><b>首板封板时间</b>：来自淘股吧/财富号/Matrace 盘后复盘，最快上板前 50 只为代表性样本。</li>
 </ul>
 </div>
 
-<h2 id="s7"><span class="num">八</span>投资思维导图（复盘总结）</h2>
+<!-- ============ 思维导图 ============ -->
+<h2 id="s7"><span class="num">六</span>投资思维导图（复盘总结）</h2>
 <div class="panel">
 <div style="overflow-x:auto">
 <svg viewBox="0 0 700 560" style="width:100%;min-width:680px;display:block">
@@ -467,7 +523,7 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   </defs>
   <!-- 中心节点 -->
   <rect x="8" y="256" width="112" height="48" rx="10" fill="#1c2129" stroke="#f04444" stroke-width="1.5"/>
-  <text x="64" y="277" fill="#ffffff" text-anchor="middle" font-size="15" font-weight="bold">11.27</text>
+  <text x="64" y="277" fill="#ffffff" text-anchor="middle" font-size="15" font-weight="bold">11.30</text>
   <text x="64" y="295" fill="#f04444" text-anchor="middle" font-size="11">冰点拐点向上</text>
   <!-- 中心到主分支连线 -->
   <path d="M120 280 L138 64" stroke="#2d333b" stroke-width="1.5" fill="none"/>
@@ -481,8 +537,8 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   <text x="190" y="69" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">政策催化</text>
   <g font-size="11.5" fill="#e6edf3">
     <circle cx="256" cy="45" r="2.5" fill="#f04444"/><text x="264" y="49">国常会首提"国家队/平准基金"</text>
-    <circle cx="256" cy="65" r="2.5" fill="#f04444"/><text x="264" y="69">汇金类平准基金功能优化</text>
-    <circle cx="256" cy="85" r="2.5" fill="#f04444"/><text x="264" y="89">险资/社保/年金入市引导</text>
+    <circle cx="256" cy="65" r="2.5" fill="#f04444"/><text x="264" y="69">证监会抓紧研究增量政策</text>
+    <circle cx="256" cy="85" r="2.5" fill="#f04444"/><text x="264" y="89">融资保证金80%今起施行(释放4000亿)</text>
   </g>
 
   <!-- 主分支2 最强主线 -->
@@ -499,8 +555,8 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   <rect x="138" y="264" width="104" height="34" rx="7" fill="#161b22" stroke="#58a6ff"/>
   <text x="190" y="285" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">情绪周期</text>
   <g font-size="11.5" fill="#e6edf3">
-    <circle cx="256" cy="261" r="2.5" fill="#58a6ff"/><text x="264" y="265">涨停439 / 跌停清零</text>
-    <circle cx="256" cy="281" r="2.5" fill="#58a6ff"/><text x="264" y="285">普涨占比96%</text>
+    <circle cx="256" cy="261" r="2.5" fill="#58a6ff"/><text x="264" y="265">涨停417 / 跌停清零</text>
+    <circle cx="256" cy="281" r="2.5" fill="#58a6ff"/><text x="264" y="285">普涨占比96.4%</text>
     <circle cx="256" cy="301" r="2.5" fill="#58a6ff"/><text x="264" y="305">放量52%至2万亿</text>
   </g>
 
@@ -508,16 +564,16 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   <rect x="138" y="376" width="104" height="34" rx="7" fill="#161b22" stroke="#2ea043"/>
   <text x="190" y="397" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">海内外共振</text>
   <g font-size="11.5" fill="#e6edf3">
-    <circle cx="256" cy="373" r="2.5" fill="#2ea043"/><text x="264" y="377">美股存储/光通信大涨（闪迪+16%）</text>
-    <circle cx="256" cy="393" r="2.5" fill="#2ea043"/><text x="264" y="397">闪迪NAND涨50%·超级周期</text>
-    <circle cx="256" cy="413" r="2.5" fill="#2ea043"/><text x="264" y="417">英伟达GTC下周一开幕</text>
+    <circle cx="256" cy="373" r="2.5" fill="#2ea043"/><text x="264" y="377">美股道指周涨5.5%·纳指+2.31%</text>
+    <circle cx="256" cy="393" r="2.5" fill="#2ea043"/><text x="264" y="393">存储芯片大涨(美光/闪迪/海力士)</text>
+    <circle cx="256" cy="413" r="2.5" fill="#2ea043"/><text x="264" y="417">韩国救市基金20万亿韩元</text>
   </g>
 
   <!-- 主分支5 操作策略 -->
   <rect x="138" y="480" width="104" height="34" rx="7" fill="#161b22" stroke="#a371f7"/>
   <text x="190" y="501" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">操作策略</text>
   <g font-size="11.5" fill="#e6edf3">
-    <circle cx="256" cy="477" r="2.5" fill="#a371f7"/><text x="264" y="481">5-7成仓做多主线</text>
+    <circle cx="256" cy="477" r="2.5" fill="#a371f7"/><text x="264" y="481">3-5成试错主升段做多主线</text>
     <circle cx="256" cy="497" r="2.5" fill="#a371f7"/><text x="264" y="501">防普涨次日降档（规则㊵）</text>
     <circle cx="256" cy="517" r="2.5" fill="#a371f7"/><text x="264" y="521">不追一字·分歧低吸·留3成现金</text>
   </g>
@@ -529,7 +585,7 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
 <strong>免责声明</strong>：本复盘内容基于公开市场数据整理，仅供个人复盘参考，不构成任何证券投资建议或买卖依据。文中提及的个股仅为市场客观呈现，不构成推荐。股市有风险，投资需谨慎。
 </div>
 
-<div class="meta">生成时间：2026-11-27 15:00 收盘 · MarketReview 自动复盘 · ascorelogic.github.io/MarketReview/</div>
+<div class="meta">生成时间：2026-11-30 09:20 盘前 · MarketReview 自动复盘 · ascorelogic.github.io/MarketReview/</div>
 </div>
 
 <script>
@@ -569,28 +625,20 @@ tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
   }
   // [名称, 首封分钟, 尾封分钟, 炸板(1=炸过,0=封住)] —— 最快上板前50只（09:30-10:52封板）
   var rows = [
-    // 09:30 开盘秒板（最先板）
     ['全筑股份',0,240,0],['中电鑫龙',0,240,0],['中嘉博创',0,240,0],['大位科技',0,240,0],
     ['浙大网新',0,240,0],['天创股份',0,240,1],['利君股份',0,240,1],
-    // 09:32-09:35
     ['奥瑞德',2,240,0],['艾布鲁',2,240,0],['拓维信息',3,240,0],['天源迪科',3,240,0],
     ['天亿马',3,240,0],['三佳科技',4,240,0],
-    // 09:36-09:46
     ['深圳华强',6,240,0],['中贝通信',7,240,0],['三人行',7,240,0],['云鼎科技',9,240,0],
     ['楚天龙',13,240,0],['荣联科技',16,240,0],
-    // 09:51-10:00
     ['宏达高科',21,240,0],['爱仕达',24,240,0],['光洋股份',25,240,1],['鼎信通讯',29,240,0],
     ['捷荣技术',29,240,0],['润和软件',30,240,0],['汇洲智能',30,240,0],
-    // 10:01-10:11
     ['神州数码',31,240,0],['恒为科技',33,240,0],['大胜达',35,240,1],['秋田微',37,240,0],
     ['时空科技',39,240,0],['太极股份',39,240,0],['华胜天成',41,240,0],['法本信息',41,240,0],
-    // 10:27-10:32
     ['北特科技',57,240,0],['华懋科技',58,240,0],['腾景科技',60,240,0],['意华股份',60,240,0],
     ['川润股份',60,240,0],['慧博云通',61,240,0],['金海通',61,240,0],['香江控股',62,240,0],
-    // 10:35-10:42
     ['华海诚科',65,240,0],['直真科技',65,240,0],['瑜欣电子',66,240,0],['佳力图',66,240,0],
     ['九州一轨',68,240,0],['康强电子',72,240,1],
-    // 10:51-10:52
     ['兴森科技',81,240,0],['京仪装备',82,240,0]
   ];
   var names = rows.map(function(r){return r[0];});
