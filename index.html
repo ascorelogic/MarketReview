@@ -4,552 +4,588 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>完整版日复盘 · 2026-12-04（周五）</title>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <style>
 :root{
-  --bg:#0d1117; --panel:#161b22; --panel2:#1c2129; --border:#2d333b;
-  --txt:#e6edf3; --txt2:#9aa7b4; --txt3:#6e7681;
-  --up:#f04444; --down:#2ea043; --accent:#58a6ff; --warn:#e3b341; --gold:#f0b72f;
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2333; --card:#161b22; --border:#2d333b;
+  --txt:#e6edf3; --txt2:#9da7b3; --txt3:#6e7681;
+  --up:#ff4d4f; --down:#00b578; --accent:#58a6ff; --gold:#d29922; --warn:#f0883e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:14px}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:24px;text-align:center;margin:8px 0 4px;color:#fff;letter-spacing:1px}
-.subtitle{text-align:center;color:var(--txt2);font-size:13px;margin-bottom:20px}
-.tag-bar{text-align:center;margin-bottom:16px}
-.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;margin:3px 4px;background:var(--panel2);border:1px solid var(--border);color:var(--accent)}
-.tag.warn{color:var(--warn);border-color:var(--warn)}
-.tag.up{color:var(--up);border-color:var(--up)}
-.tag.down{color:var(--down);border-color:var(--down)}
-h2{font-size:19px;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--accent);color:#fff;scroll-margin-top:60px}
-h2 .num{color:var(--accent);margin-right:6px}
-h3{font-size:16px;margin:20px 0 10px;color:#fff}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-nav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:7px}
-nav a{color:var(--txt2);text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
-nav a:hover{color:var(--gold);border-color:rgba(240,183,47,.35);background:rgba(240,183,47,.08)}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px}
-.panel.hl{border-color:#f0444466}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{color:var(--txt2);text-decoration:none;font-size:13px;padding:5px 11px;border-radius:15px;border:1px solid var(--border);transition:.2s}
+nav a:hover{color:var(--accent);border-color:var(--accent);background:var(--bg3)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:30px 0 20px;border-bottom:1px solid var(--border);margin-bottom:30px}
+header h1{font-size:26px;font-weight:700;background:linear-gradient(90deg,#58a6ff,#d29922);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+header .sub{color:var(--txt2);font-size:14px}
+h2{font-size:21px;margin:38px 0 16px;padding-left:12px;border-left:4px solid var(--accent);color:var(--txt)}
+h3{font-size:17px;margin:22px 0 10px;color:var(--accent)}
+h4{font-size:15px;margin:16px 0 8px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0}
 .grid{display:grid;gap:12px}
-.grid3{grid-template-columns:1fr 1fr 1fr}
-.grid2{grid-template-columns:1fr 1fr}
-@media(max-width:720px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
-.kpi{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
-.kpi .label{color:var(--txt2);font-size:12px}
-.kpi .val{font-size:20px;font-weight:700;margin-top:2px}
-.up{color:var(--up)}
-.down{color:var(--down)}
-.flat{color:var(--txt2)}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-th{background:var(--panel2);color:var(--txt2);font-weight:600;white-space:nowrap}
-tr:hover td{background:#1a2028}
-.hl-red{color:var(--up);font-weight:700}
-.hl-gold{color:var(--gold);font-weight:700}
-.hl-blue{color:var(--accent);font-weight:700}
-.note{color:var(--txt2);font-size:12px;margin-top:6px}
-.badge{display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;margin-left:6px;vertical-align:middle}
-.badge.hot{background:#f0444422;color:var(--up);border:1px solid #f0444466}
-.badge.new{background:#58a6ff22;color:var(--accent);border:1px solid #58a6ff66}
-.badge.warn{background:#e3b34122;color:var(--warn);border:1px solid #e3b34166}
-.conclusion{background:linear-gradient(180deg,#1c2129,#161b22);border:1px solid var(--border);border-left:4px solid var(--up);border-radius:10px;padding:18px;margin-bottom:14px}
-.conclusion ol{padding-left:22px}
-.conclusion li{margin:9px 0;font-size:14px}
-.conclusion li b{color:var(--accent)}
-.chart{width:100%;height:300px}
-.meta{color:var(--txt3);font-size:11px;text-align:center;margin-top:30px}
-.warnbox{background:#3a2d10;border:1px solid var(--warn);border-radius:8px;padding:12px 14px;color:#f5d98a;margin:10px 0;font-size:13px}
-.oplist li{margin:8px 0;padding-left:6px}
-.dim{color:var(--txt3)}
-.cal-day{margin:14px 0;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.cal-date{color:var(--up);font-weight:700;font-size:15px;margin-bottom:6px}
-.cal-item{color:var(--txt);font-size:13px;padding:3px 0;display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px}
-.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up);margin:7px 8px 0 0;flex-shrink:0}
-.ctag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:var(--panel2);border:1px solid var(--border);color:var(--txt2)}
-.chain{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-@media(max-width:720px){.chain{grid-template-columns:1fr}}
-.chain-card{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px}
-.chain-card.c1{border-left-color:#f04444}
-.chain-card.c2{border-left-color:#f0b72f}
-.chain-card.c3{border-left-color:#58a6ff}
-.chain-card.c4{border-left-color:#a371f7}
-.chain-card h4{font-size:15px;color:#fff;margin-bottom:8px}
-.chain-card .ci{font-size:12.5px;padding:2px 0;color:var(--txt2)}
-.chain-card .ci b{color:var(--txt)}
-.chain-card .ci .pos{color:var(--txt3);font-size:11.5px}
-tr.grp td{background:var(--panel2);font-weight:700;padding:8px 10px;border-left:4px solid transparent;font-size:13px}
-tr.grp.g1 td{border-left-color:#f0b72f;color:#f0b72f}
-tr.grp.g2 td{border-left-color:#f04444;color:#f04444}
-tr.grp.g3 td{border-left-color:#a371f7;color:#a371f7}
-tr.grp.g4 td{border-left-color:#e3b341;color:#e3b341}
-tr.grp.g5 td{border-left-color:#58a6ff;color:#58a6ff}
-tr.grp td .dim{color:var(--txt3);font-weight:400;font-size:11.5px}
-.verify{background:linear-gradient(180deg,#1c2129,#161b22);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:18px;margin-bottom:14px}
-.verify .vitem{margin:10px 0;padding:10px 14px;border-radius:8px;background:var(--panel2);border:1px solid var(--border)}
-.verify .vitem.ok{border-left:3px solid #2ea043}
-.verify .vitem.err{border-left:3px solid #f04444}
-.verify .vitem.warn{border-left:3px solid #e3b341}
-.gantt{width:100%;overflow-x:auto}
-.gantt .row{display:flex;align-items:center;height:20px;margin:2px 0;font-size:11px}
-.gantt .row .name{width:96px;flex-shrink:0;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gantt .track{flex:1;position:relative;height:14px;background:var(--panel2);border-radius:3px}
-.gantt .bar{position:absolute;height:14px;border-radius:3px}
-.gantt .bar.seal{background:var(--up)}
-.gantt .bar.break{background:var(--down)}
-.gantt .axis{display:flex;font-size:10px;color:var(--txt3);margin-left:96px;margin-top:4px}
-.gantt .axis span{flex:1;text-align:center}
-.mindmap{width:100%;overflow-x:auto;text-align:center}
+.g8{grid-template-columns:repeat(4,1fr)}
+.g4{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g8{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:1fr}}
+.kpi{background:var(--bg3);border-radius:10px;padding:12px 14px;text-align:center;border:1px solid var(--border)}
+.kpi .v{font-size:20px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--txt2);margin-top:2px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--txt2)}
+.tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;margin:2px 3px 2px 0}
+.tag-red{background:rgba(255,77,79,.15);color:var(--up);border:1px solid rgba(255,77,79,.4)}
+.tag-green{background:rgba(0,181,120,.15);color:var(--down);border:1px solid rgba(0,181,120,.4)}
+.tag-blue{background:rgba(88,166,255,.15);color:var(--accent);border:1px solid rgba(88,166,255,.4)}
+.tag-gold{background:rgba(210,153,34,.15);color:var(--gold);border:1px solid rgba(210,153,34,.4)}
+.tag-gray{background:var(--bg3);color:var(--txt2);border:1px solid var(--border)}
+.hl{color:var(--up);font-weight:700}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--bg3);color:var(--txt2);font-weight:600;font-size:12.5px}
+tr:hover td{background:var(--bg3)}
+.box{background:var(--bg3);border-radius:10px;padding:14px 16px;margin:10px 0;border:1px solid var(--border)}
+.warnbox{border-left:4px solid var(--warn);background:rgba(240,136,62,.06)}
+.verify{border-left:4px solid var(--up)}
+.verify-ok{color:var(--down);font-weight:700}
+.verify-bad{color:var(--up);font-weight:700}
+.verify-mid{color:var(--gold);font-weight:700}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.chart{width:100%;height:360px;margin:10px 0}
+.chart-sm{width:100%;height:300px;margin:10px 0}
+.quote{color:var(--txt2);border-left:3px solid var(--gold);padding-left:12px;margin:8px 0;font-style:italic}
+.footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--border);color:var(--txt3);font-size:12.5px}
+.desc{color:var(--txt2);font-size:13px}
+.warn{color:var(--warn);font-weight:700}
+.strong{color:var(--txt);font-weight:700}
+.badge{display:inline-block;background:var(--up);color:#fff;font-size:11px;padding:1px 7px;border-radius:3px;margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>完整版日复盘 · 2026-12-04（周五）</h1>
-<div class="subtitle">午间半日复盘 · 数据截至 2026-12-04 11:30（上午实取 · 下午待收盘 · 回测验真 + 结论前置 + 六大模块 · 导航目录）</div>
-<div class="tag-bar">
-  <span class="tag warn">高位兑现 · 化工/民爆/电子特气一日游证伪 · 主线切量子科技</span>
-  <span class="tag down">上证 3641 -0.62%</span>
-  <span class="tag down">创业板 -1.72%</span>
-  <span class="tag up">科创50 +0.36%（独红）</span>
-  <span class="tag warn">涨停28 vs 跌停11 · 半日1.30万亿放量2627亿</span>
-</div>
-
 <nav>
-  <a href="#s0">〇回测验真</a><a href="#s1">★核心研判</a><a href="#s2">一大盘宏观</a><a href="#s3">二公告解读</a><a href="#s4">三短线情绪及个股发现</a><a href="#s5">四机构趋势及趋势选股</a><a href="#s6">五机会分析及仓位建议</a><a href="#s7">六投资思维导图</a><a href="#s8">数据源口径</a>
+  <a href="#s0">0 回测验真</a>
+  <a href="#s1">1 核心研判</a>
+  <a href="#s2">2 大盘宏观</a>
+  <a href="#s3">3 公告解读</a>
+  <a href="#s4">4 短线情绪</a>
+  <a href="#s5">5 机构趋势</a>
+  <a href="#s6">6 机会与仓位</a>
+  <a href="#s7">7 思维导图</a>
 </nav>
 
-<!-- ============ 〇、回测验真 ============ -->
-<h2 id="s0"><span class="num">〇</span>回测验真（上一交易日 12-03 判断逐条验证）</h2>
-<div class="verify">
-<div class="vitem err"><b class="hl-red">❌ ① 「化工/民爆央企重组是低位新主线」→ 一日游证伪（本轮最大误判）</b><br>
-12-03 判定「中国特化集团组建催化下，化工/民爆（江南化工/北化股份一字板、红太阳3板、正丹股份20cm）是低位新主线，聚焦最早封板试错」。今日（12-04）化工/民爆<b>集体大幅回落</b>——电子特气板块 -6.02%（居跌幅前列），中船特气/华特气体跌超10%、和远气体/沈阳化工跌停、怡达股份/红墙股份/美邦科技/滨化股份下挫、盛景微触及跌停、新余国科跌超10%。<b>「央企重组」催化未能延续，题材首日高潮后次日即获利回吐，典型「利好出尽 + 高位一日游」。</b>教训：退潮期低位新主线「首日涨停潮」不等于「主线确立」，需次日一进二转化率验证，本次未等验证即过早定性为主线，误判。</div>
-<div class="vitem err"><b class="hl-red">❌ ② 「电子特气/半导体材料涨价催化（中船特气20cm）」→ 反向证伪</b><br>
-12-03 把电子特气列为低位新方向（中船特气20cm总市值951亿、凯美特气/和远气体）。今日电子特气<b>全板块重挫</b>——中船特气/华特气体跌超10%、和远气体跌停、金宏气体/凯美特气跟跌、天承科技跌超15%。<b>「涨价催化」判断被证伪，昨日20cm涨停的电子特气成为今日领跌方向，「追涨杀跌」风险集中爆发。</b>教训：退潮期20cm涨停是情绪最高潮标志，次日最容易「高开低走补跌」，不能作为「低吸依据」。</div>
-<div class="vitem ok"><b class="hl-red">✅ ③ 「华为算力高位派发、不追高位飞刀」→ 兑现（高度守、中军继续撤）</b><br>
-12-03 判定「华为算力穿越主线强分歧，不追高位飞刀，警惕龙头补跌」。今日华为昇腾 -0.69%、通信设备 -2.32%、元件 -2.59%继续走弱；华胜天成 6天4板守住部分高度，但中军证通电子/拓维信息/神州数码分化，主力净流出国企改革（-81亿，含部分算力链）。<b>「不追高位飞刀」判断继续成立，算力硬件（新易盛/中际旭创/长鑫科技）成交居前但滞涨或下跌，验证了高位派发。</b></div>
-<div class="vitem ok"><b class="hl-red">✅ ④ 「网络安全/量子科技低位试错」→ 超预期兑现（量子成当日最强逆势主线）</b><br>
-12-03 把「网络安全/量子科技」列为低位新方向（科大国创20cm、吉大正元4天3板、格尔软件4天3板），12-04 盘前又升级量子科技为最高优先级。今日<b>量子科技/网络安全逆势走强成为当日最强风口</b>——格尔软件5天4板、神州信息2连板、电科网安5天3板、大唐电信3连板、中国长城涨停、三未信安/国盾量子高开超10%。隔夜美股量子计算暴涨（Quantum X Labs +108.5%）强力共振。<b>这是12-03 判断中最成功的一条，量子科技从「局部活跃」升级为「逆势主线」。</b></div>
-<div class="vitem ok"><b class="hl-red">✅ ⑤ 「降仓防守、退潮中后段冰点未确认」→ 精确兑现</b><br>
-12-03 判定「退潮中后段，冰点拐点未确认，0-2成轻仓防守，不接高位飞刀」。今日（12-04）<b>指数高开低走普跌</b>——上证-0.62%、深成-1.27%、创业板-1.72%、中证1000-1.74%、北证50-2.98%，全市场<b>超4900只个股下跌（涨跌比约 610:4564）</b>，仅600余只上涨。<b>「降仓防守」判断完全正确，若昨日满仓高位化工/算力今日将大幅回撤。</b></div>
-<div class="vitem warn"><b class="hl-gold">⚠️ ⑥ 「量能续缩」→ 反向（今日放量，但方向向下）</b><br>
-12-03 判定「量能续缩（1.63万亿）说明存量博弈」。今日半日成交1.30-1.31万亿，<b>较昨日同期放量2627亿</b>，预计全天有望回到1.7万亿上方。<b>「缩量」判断被打破，但放量方向是「普跌放量」——放量下跌比缩量下跌更需警惕，是获利盘集中兑现、恐慌盘涌出的信号。</b>修正认知：退潮后段「放量普跌」是冰点前最后一跌的特征，比「缩量阴跌」更快接近冰点拐点。</div>
-<div class="vitem warn"><b class="hl-gold">⚠️ ⑦ 新增认知（方法论修正）</b><br>
-① <b>「央企重组首日涨停潮 ≠ 主线确立」</b>：中国特化集团组建当日（12-03）掀涨停潮，次日（12-04）即获利回吐，说明退潮期题材「首日即高潮、次日即证伪」的压缩节奏（规则㉔往复周期压缩），低位新主线必须等「一进二转化率」验证；② <b>「20cm涨停=情绪最高潮，次日最危险」</b>：中船特气/正丹股份20cm涨停次日集体补跌，20cm是短线情绪透支的极端信号，次日高开就是出货窗口，绝不能低吸；③ <b>「放量普跌」是冰点前最后一跌</b>：昨日缩量阴跌+今日放量普跌（4900股下跌），是退潮从「钝刀子」转入「快刀」的信号，冰点拐点可能比预想更早到来，需开始布局冰点后的进攻。</div>
+<div class="wrap">
+<header>
+  <h1>完整版日复盘 · 2026-12-04（周五）</h1>
+  <div class="sub">结论前置 · 冰点杀跌日 · 数据截至 15:00 收盘（放量普跌，上涨占比仅 8%）</div>
+</header>
+
+<!-- ============ 模块 0 回测验真 ============ -->
+<h2 id="s0">〇、回测验真（回看 12-03 判断）</h2>
+
+<div class="card">
+<p class="desc">复盘前先回看上一个交易日（12-03）复盘的核心判断，逐条验真。12-03 复盘结论是「退潮深化中后段，降至 0-2 成轻仓防守，聚焦化工/民爆 + 电子特气 + 量子科技低位新方向最早封板试错，规避华为算力高位龙头补跌」。以下是逐条验证。</p>
 </div>
 
-<!-- ============ 一、核心研判 ============ -->
-<h2 id="s1"><span class="num">一</span>★核心研判（结论前置 · 8 条）</h2>
-<div class="conclusion">
-<ol>
-  <li><b>情绪温度：</b><b class="hl-red">高位兑现 + 普跌放量，赚钱效应急速退潮</b>——上午 <b class="hl-red">28 只涨停 / 11 只跌停</b>（昨收盘 92/16），涨停数腰斩，上涨 610-631 / 下跌 4564-4902（占比仅 12%），<b>超 4900 只个股飘绿</b>。半日成交 1.30 万亿放量 2627 亿，<b>「放量普跌」是获利盘集中兑现、冰点前最后一跌的信号</b>。<span class="badge hot">放量普跌</span></li>
-  <li><b>周期位置：</b><b class="hl-gold">退潮加速杀跌，冰点拐点临近（但仍未确认）</b>——11-27 冰点拐点向上 → 11-30 高潮 → 12-01 退潮首日 → 12-02 修复 → 12-03 退潮深化 → 12-04 退潮加速。今日「放量普跌 + 涨停腰斩 + 超4900股下跌」是退潮加速特征，<b>较昨日的「缩量阴跌」更接近冰点拐点，但跌停尚未形成「跌停潮」、量能也未充分释放，冰点拐点三信号（跌停收敛+缩量企稳+主线重新晋级）仍未齐</b>。<span class="badge warn">退潮加速 · 冰点临近</span></li>
-  <li><b>最强主线：</b><b class="hl-red">量子科技/网络安全（逆势主线 · 唯一赚钱效应）+ 白酒/渔业/农业（防御避险）</b>——量子科技（格尔软件5天4板、神州信息2连板、电科网安5天3板、大唐电信3连板、中国长城涨停）成为普跌中唯一逆势强势方向，隔夜美股量子暴涨共振；白酒（茅台重回1500、金徽酒涨停）、渔业（东方海洋3天2板、獐子岛2连板）、农业（万向德农涨停）为避险资金避风港。<span class="badge new">主线切换·量子科技</span></li>
-  <li><b>最高标 / 连板梯队：</b><b class="hl-red">*ST瑞茂 6连板领衔，量子科技梯队最强</b>——*ST瑞茂6连板、格尔软件5天4板、电科网安5天3板、华胜天成6天4板、大唐电信3连板、山东威达5天3板、东方海洋3天2板、江南化工/罗曼股份2连板。梯队整体缩容，<b>量子科技梯队（格尔软件/电科网安/大唐电信/神州信息）最完整、晋级率最高，是当前最清晰的连板主线</b>。<span class="badge warn">梯队缩容 · 量子最强</span></li>
-  <li><b>资金主力：</b><b class="hl-red">从「国企改革/化工」派发，切向「半导体芯片/存储器/量子科技」</b>——早盘主力净流入半导体芯片、存储器、阿里概念等，净流出国企改革（-81亿）、锂电池、华为产业链。<b>资金从昨日高潮的化工/国企改革兑现，转向半导体芯片、量子科技等方向，但整体避险情绪升温。</b>个股端新易盛（143.59亿）、长鑫科技（142.70亿）、中际旭创（138.79亿）、华胜天成（110.83亿）、兆易创新（100.81亿）成交居前。<span class="badge warn">高位派发·避险升温</span></li>
-  <li><b>最大隐患：</b>① <b>放量普跌的扩散</b>——超4900股下跌、涨停腰斩，若午后跌停家数快速放大，可能演变为「跌停潮」，加速冰点到来但也会造成恐慌杀跌；② <b>化工/民爆/电子特气一日游证伪</b>——昨日涨停潮今日集体补跌，说明低位新方向持续性极差，追高即套牢；③ <b>12/4 晚间非农 + 12/8-9 美联储议息</b>——外围不确定性，美股期货已跌超2%，隔夜可能冲击A股；④ <b>量子科技高位分歧风险</b>——隔夜美股量子暴涨+今日A股量子涨停潮，若美股量子隔夜回落，明日量子概念可能重演「化工一日游」。<span class="badge warn">核心风险</span></li>
-  <li><b>明日（下周一）策略：</b>退潮加速杀跌、冰点拐点临近，<b class="hl-gold">继续轻仓防守，耐心等冰点拐点信号</b>。核心观察：① 量子科技能否一进二转化（格尔软件/电科网安能否续板）；② 跌停家数是否快速放大（若跌停潮则冰点加速、若收敛则企稳）；③ 化工/民爆能否止跌企稳（一日游证伪后是否二次启动）。<b>冰点拐点三信号未齐前，不急于抄底，但需开始准备冰点后的进攻标的清单</b>。<span class="badge new">轻仓防守 · 备战冰点</span></li>
-  <li><b>仓位建议：</b>退潮加速杀跌、冰点临近未确认，整体仓位<b class="hl-gold">维持 0–1 成轻仓防守</b>（较昨 0–2 成再降一档），仅保留量子科技逆势主线的最早封板试错，坚决规避化工/民爆/电子特气一日游方向补跌；单票不超 1 成，破位即离场。等待「跌停收敛 + 缩量企稳 + 主线晋级」三信号齐备后再考虑上仓位。<span class="badge warn">0–1 成</span></li>
-</ol>
+<div class="box verify">
+<h4>✅ 一、核心研判「退潮深化 + 降仓防守」—— 精确兑现（核心命中）</h4>
+<p>12-03 判定「跌停 1→16 是退潮从结构修复转入二次杀跌的确认信号，冰点拐点三信号全部未达成，需降 0-2 成防守」。<span class="verify-ok">今日精确兑现</span>：跌停从 16 家进一步扩大到 <span class="hl">67 家</span>，涨停从 92 家腰斩到 <span class="hl">39 家</span>，上涨家数从 3534 家骤降至仅 <span class="hl">460 家（占比 8%）</span>，成交放大到 2.02 万亿的「放量普跌」——这是退潮最凶的杀跌段。12-03 的「降仓防守」指令救了仓位。</p>
 </div>
 
-<div class="panel hl">
-<h3>⑨ 主升浪候选观察（午间验证）</h3>
+<div class="box verify">
+<h4>✅ 二、规避「华为算力高位龙头补跌」—— 精确兑现（核心命中）</h4>
+<p>12-03 明确「华为算力高位派发（主力净流出 112 亿、新易盛净卖 18 亿），规避高位龙头补跌」。<span class="verify-ok">今日精确兑现</span>：通信设备 -7.07%、元件 -6.80%、华为昇腾 -2.76%，中际旭创 <span class="hl">-9.12%</span>、新易盛 <span class="hl">-8.24%</span>、东山精密 <span class="hl">-9.55%</span>、光迅科技 <span class="hl">-9.46%</span>、中京电子 <span class="hl">-9.99%</span> 批量杀跌。华为产业链主力净流出 <span class="hl">128 亿</span>、通信技术 -150 亿、5G -140 亿。</p>
+</div>
+
+<div class="box verify">
+<h4>❌ 三、「化工/民爆央企重组 = 新低位主线」—— 一日游证伪（本轮最大误判）</h4>
+<p>12-03 把「中国特化集团组建」引发的化工/民爆涨停潮定性为「比题材轮动更硬的低位催化」，并列为次日聚焦的新主线。结果 <span class="verify-bad">今日反向证伪</span>：中国特化集团概念虽仍 +4.71%（板块指数），但前期涨停的核心标的批量炸板杀跌——江南化工虽继续涨停（10.03%），但金牛化工 <span class="hl">-9.44%</span>、红太阳 <span class="hl">-8.07%</span>、北化股份 -0.61%、多氟多 -9.98%、电子特气 -8.40%（中船特气/华特气体跌超 10%）。<span class="warn">教训：退潮期「央企重组首日涨停潮」≠ 主线确立，首日即高潮、次日即证伪，正是规则㉔「往复周期压缩」的典型表现。</span></p>
+</div>
+
+<div class="box verify">
+<h4>❌ 四、「电子特气/半导体材料涨价催化」—— 反向证伪</h4>
+<p>12-03 判断「电子特气中船特气 20cm 是硬催化」。结果今日电子特气 <span class="hl">-8.40%</span>，中船特气、华特气体跌超 10%，和远气体、沈阳化工跌停。20cm 涨停 = 情绪最高潮，次日高开即出货窗口。<span class="warn">教训：退潮期 20cm 涨停次日最危险，绝不低吸。</span></p>
+</div>
+
+<div class="box verify">
+<h4>✅ 五、「量子科技/网络安全低位试错」—— 超预期兑现（唯一逆势活口）</h4>
+<p>12-03 提出「量子科技是网络安全的升级主线（PQC 后量子密码硬催化 + 美股映射共振）」。<span class="verify-ok">今日超预期兑现</span>：格尔软件 5天4板、大唐电信 3连板、电科网安 5天3板、神州信息一字板、中国长城涨停。量子计算是今日全场少数逆势方向。这印证了「机构龙虎榜领先信号」——12-03 机构净买国盾量子 1.99 亿、启明星辰 1.92 亿，今日盘面完全兑现。</p>
+</div>
+
+<div class="box verify">
+<h4>⚠️ 六、「量能续缩是最大隐患」—— 今日反向（放量普跌）</h4>
+<p>12-03 判断「成交 1.63 万亿续缩 1900 亿是最大隐患，等放量」。今日确放量了（2.02 万亿，+3950 亿），但方向是 <span class="verify-bad">放量普跌</span>——不是冰点反转，而是杀跌加速。<span class="warn">修正认知：「放量」本身不是利好信号，要结合方向。放量上涨=冰点拐点；放量下跌=退潮加速（恐慌出清）。今日是后者。</span></p>
+</div>
+
+<div class="box">
+<h4>本轮回测小结</h4>
+<p><span class="verify-ok">命中 4 条</span>（退潮深化、规避高位补跌、量子科技、降仓防守），<span class="verify-bad">误判 2 条</span>（化工/民爆主线、电子特气），<span class="verify-mid">半对 1 条</span>（量能方向）。核心正确率约 65%，方向判断（退潮 + 防守）精准，但「低位新主线」的持续性判断仍被退潮期的「一日游」规律反复打脸——这是本轮最需要修正的认知：<span class="warn">退潮期任何「低位新方向」都必须等「一进二换手晋级」验证后再上仓位，首日涨停潮一律视为试错而非主线确立。</span></p>
+</div>
+
+<!-- ============ 模块 1 核心研判 ============ -->
+<h2 id="s1">一、★核心研判（结论前置 8 条）</h2>
+
+<div class="card">
+<div class="grid g8">
+  <div class="kpi"><div class="v down">冰点杀跌</div><div class="l">情绪温度</div></div>
+  <div class="kpi"><div class="v down">退潮末段</div><div class="l">周期位置</div></div>
+  <div class="kpi"><div class="v flat">量子/防御</div><div class="l">最强主线</div></div>
+  <div class="kpi"><div class="v down">格尔软件5板</div><div class="l">最高标</div></div>
+  <div class="kpi"><div class="v down">39/67</div><div class="l">涨停/跌停</div></div>
+  <div class="kpi"><div class="v down">8%</div><div class="l">上涨占比</div></div>
+  <div class="kpi"><div class="v down">-880亿</div><div class="l">主力净流出</div></div>
+  <div class="kpi"><div class="v down">0-1成</div><div class="l">仓位建议</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>① 情绪温度：冰点杀跌（极端冰点）</h3>
+<p>上涨仅 <span class="hl">460 家</span>（占比 8%），下跌 <span class="hl">5096 家</span>，跌停 67 家远超涨停 39 家。这是退潮以来最极端的单日情绪，赚钱效应几乎归零。昨涨停股今日平均溢价为负（昨日涨停指数 -3.04%），打板次日闷杀，容错率极低。</p>
+
+<h3>② 周期位置：退潮末段，冰点拐点尚未确认但已极度逼近</h3>
+<p>从 11-27 史诗暴涨 → 12-01 高潮次日强分歧（退潮启动）→ 12-02 修复 → 12-03 高位二次杀跌 → 12-04 放量恐慌出清。连续 4 个交易日下行，跌停家数 0→16→67 加速放大。<span class="warn">今日「放量普跌 + 跌停 67 + 上涨占比 8%」是典型的恐慌性出清特征，通常意味着冰点正在加速临近。但冰点拐点需「跌停收敛 + 放量企稳 + 主线晋级」三信号共振确认，目前只有「放量」一条达成（且是向下的）。</span></p>
+
+<h3>③ 最强主线：无（防御抱团 + 量子科技独苗）</h3>
+<p>今日无进攻性主线。资金全面躲进防御：<span class="up">白酒（+1.97%，茅台收复 1500 创 10 个月新高）、国有大行（+1.52%）、养殖业（+1.05%）、白色家电（+2.92%）、黑色家电（+2.71%）</span>。唯一逆势题材是<span class="tag tag-blue">量子科技/后量子密码（PQC）</span>——格尔软件 5天4板、大唐电信 3连板、神州信息一字板，有美股映射 + 八巨头联合声明的硬催化支撑。</p>
+
+<h3>④ 最高标：格尔软件 5天4板（量子科技）</h3>
+<p>连板高度急剧压缩：格尔软件 5天4板（量子科技）为全场最高，华胜天成 6天4板（华为算力，但尾盘分歧大）、*ST瑞茂 6连板（ST 一字）。市场高度从 12-03 的 6 板（常山北明）进一步下杀到 5 板，且连板梯队断层严重。</p>
+
+<h3>⑤ 连板梯队：断层严重，仅存极少数活口</h3>
 <table>
-<tr><th>方向</th><th>午间表现</th><th>定性</th></tr>
-<tr><td class="hl-red">量子科技/网络安全（逆势主线）</td><td>格尔软件5天4板、电科网安5天3板、大唐电信3连板、神州信息2连板、中国长城涨停，隔夜美股量子暴涨共振（Quantum X Labs +108.5%）</td><td class="hl-red">逆势主线 · 唯一赚钱效应</td></tr>
-<tr><td class="hl-gold">白酒/渔业/农业（防御避险）</td><td>茅台重回1500元创10个月新高、金徽酒涨停；东方海洋3天2板、獐子岛2连板；万向德农涨停</td><td class="hl-gold">防御避险 · 资金避风港</td></tr>
-<tr><td class="down">化工/民爆（一日游证伪）</td><td>电子特气-6.02%、中船特气/华特气体跌超10%、和远气体/沈阳化工跌停、怡达股份/红墙股份下挫</td><td class="down">一日游证伪 · 获利回吐</td></tr>
-<tr><td class="down">电子特气/半导体材料（反向）</td><td>中船特气/华特气体跌超10%、和远气体跌停、天承科技跌超15%，昨日20cm今日补跌</td><td class="down">情绪透支补跌 · 退潮方向</td></tr>
-<tr><td class="down">华为算力/通信设备（高位派发）</td><td>华为昇腾-0.69%、通信设备-2.32%、元件-2.59%，中军继续撤退</td><td class="down">高位派发 · 退潮方向</td></tr>
+<tr><th>梯队</th><th>个股</th><th>属性</th></tr>
+<tr><td>5天4板</td><td>格尔软件</td><td>量子科技（逆势最强）</td></tr>
+<tr><td>6天4板</td><td>华胜天成、四川长虹</td><td>华为算力（尾盘分歧）</td></tr>
+<tr><td>5天3板</td><td>电科网安</td><td>网络安全/量子</td></tr>
+<tr><td>3连板</td><td>大唐电信</td><td>量子科技</td></tr>
+<tr><td>3天2板</td><td>东方海洋</td><td>水产</td></tr>
+<tr><td>2连板</td><td>江南化工、獐子岛、神州信息等</td><td>化工/水产/量子</td></tr>
 </table>
-</div>
+<p class="desc">连板股总数从 12-03 的 14 只进一步萎缩，封板率约 47%（午间口径），晋级率极度低迷。</p>
 
-<!-- ============ 二、大盘宏观 ============ -->
-<h2 id="s2"><span class="num">二</span>大盘宏观</h2>
-<div class="panel">
-<h3>指数梯度（上午 11:30 实取 · 下午待收盘）</h3>
-<div class="grid grid3">
-  <div class="kpi"><div class="label">上证指数</div><div class="val down">3641.17 -0.62%</div><div class="note">高开低走 · 失守 3660</div></div>
-  <div class="kpi"><div class="label">深证成指</div><div class="val down">10895.08 -1.27%</div><div class="note">跌超1%</div></div>
-  <div class="kpi"><div class="label">创业板指</div><div class="val down">2422.09 -1.72%</div><div class="note">盘中一度涨超1%后跳水</div></div>
-  <div class="kpi"><div class="label">科创50</div><div class="val up">1388.23 +0.36%</div><div class="note">全场独红 · 半导体撑场</div></div>
-  <div class="kpi"><div class="label">上证50</div><div class="val down">2822.87 -0.34%</div><div class="note">权重微跌</div></div>
-  <div class="kpi"><div class="label">沪深300</div><div class="val down">4032.16 -0.68%</div><div class="note">大盘蓝筹走弱</div></div>
-  <div class="kpi"><div class="label">中证1000</div><div class="val down">6205.60 -1.74%</div><div class="note">小盘领跌 · 题材退潮</div></div>
-  <div class="kpi"><div class="label">北证50</div><div class="val down">853.31 -2.98%</div><div class="note">全场最弱</div></div>
-</div>
-<div class="note">指数梯度特征：<b>「高开低走 + 普跌」</b>——创业板盘中一度涨超1%后跳水至-1.72%，科创50独红（+0.36%，半导体芯片主力净流入支撑），而中证1000（-1.74%）、北证50（-2.98%）领跌，反映「题材高位股集中兑现、防御权重抗跌」的退潮加速格局。指数普跌但科创50独红，说明资金在「半导体芯片」仍有局部承接，但整体赚钱效应已急速退潮。</div>
-</div>
+<h3>⑥ 资金主力：机构/外资/游资三路出逃，唯一进项是宽基 ETF 托底</h3>
+<p>全市场主力净流出 <span class="hl">880 亿</span>（「狂抛 880 亿」），通信技术 -150 亿、5G -140 亿、华为概念 -128 亿、新能源车 -127 亿。资金极速收缩至白酒、农业、银行等避风港。<span class="warn">唯一承接力量是宽基 ETF 放量（多只宽基 ETF 再度放量），国家队/被动资金在托底，但无法扭转退潮。</span></p>
 
-<div class="panel">
-<h3>量能 · 涨跌宽度</h3>
-<div class="grid grid2">
-  <div class="kpi"><div class="label">两市半日成交额</div><div class="val down">1.30 万亿</div><div class="note">较昨同期放量 2627 亿（放量下跌）</div></div>
-  <div class="kpi"><div class="label">上涨 / 下跌家数</div><div class="val down">610 / 4564</div><div class="note">上涨占比仅 12%（昨 63%）</div></div>
-  <div class="kpi"><div class="label">涨停 / 跌停</div><div class="val warn">28 / 11</div><div class="note">涨停 28（昨收盘 92）· 跌停 11（昨 16）</div></div>
-  <div class="kpi"><div class="label">涨跌比变化</div><div class="val down">63% → 12%</div><div class="note">赚钱效应急速退潮</div></div>
-</div>
-<div class="note">情绪温度：<b>退潮加速的「放量普跌」</b>。上涨占比从昨日的 63% 骤降至 12%，涨停从 92 家腰斩至 28 家，<b>超 4900 只个股下跌</b>。放量 2627 亿的「普跌放量」比昨日「缩量阴跌」更危险，是获利盘集中兑现、恐慌盘涌出的信号，也是冰点前最后一跌的典型特征。需警惕午后跌停家数快速放大演变为「跌停潮」。</div>
-</div>
+<h3>⑦ 最大隐患：恐慌出清后若承接无力，可能二次探底</h3>
+<p>放量普跌虽然意味着恐慌盘释放，但若下周缺乏增量资金承接、主线迟迟无法晋级，市场可能在 3455（52 周低点）附近二次探底。同时需警惕<span class="warn">周五非农（今晚 21:30）+ 下周美联储议息（12/8-9）</span>的外盘扰动。</p>
 
-<div class="panel">
-<h3>健康度九维雷达</h3>
-<div id="radar" class="chart"></div>
-</div>
+<h3>⑧ 明日策略：继续 0-1 成防守，等冰点拐点三信号共振</h3>
+<p>在「跌停收敛至 10 家内 + 放量企稳翻红 + 主线（量子/算力）晋级换手板」三信号共振前，维持 0-1 成空仓/极轻仓。只观察不参与，重点盯量子科技的持续性 + 冰点后的超跌反弹方向（半导体材料、算力硬件错杀龙头）。</p>
 
-<div class="panel">
-<h3>板块热力（上午 · 实取）</h3>
-<table>
-<tr><th>排名</th><th>板块</th><th>涨跌幅</th><th>定性</th></tr>
-<tr><td>1</td><td class="hl-red">量子科技/网络安全</td><td class="hl-red">逆势走强</td><td>格尔软件5天4板 · 隔夜美股量子共振</td></tr>
-<tr><td>2</td><td class="hl-red">白酒/酿酒</td><td class="hl-red">反弹</td><td>茅台重回1500 · 金徽酒涨停</td></tr>
-<tr><td>3</td><td class="hl-gold">渔业/农业/转基因</td><td class="hl-gold">活跃</td><td>东方海洋3天2板 · 万向德农涨停</td></tr>
-<tr><td>4</td><td class="hl-gold">中国特化集团概念</td><td class="hl-gold">+7.14%（独强）</td><td>江南化工/罗曼股份2连板 · 但板块分化</td></tr>
-<tr><td>5</td><td class="hl-gold">半导体/存储</td><td class="hl-gold">主力净流入</td><td>早盘主力净流入 · 科创50独红支撑</td></tr>
-<tr><td>—</td><td class="down">电子特气/工业气体</td><td class="down">-6.02%</td><td>中船特气/华特气体跌超10% · 一日游证伪</td></tr>
-<tr><td>—</td><td class="down">化工/民爆/光刻胶</td><td class="down">领跌</td><td>怡达股份/红墙股份/盛景微下挫</td></tr>
-<tr><td>—</td><td class="down">通信设备/元件/石化</td><td class="down">-2%以上</td><td>华为算力高位派发</td></tr>
-<tr><td>—</td><td class="down">影视院线/游戏</td><td class="down">回落</td><td>题材退潮</td></tr>
-</table>
-<div class="note">资金意图：<b>从「国企改革/化工高位」派发，切向「半导体芯片/量子科技低位」</b>。早盘主力净流入半导体芯片、存储器、阿里概念，净流出国企改革（-81亿）、锂电池、华为产业链。昨日高潮的化工/民爆/电子特气今日集体获利回吐，量子科技成为普跌中唯一逆势主线，但避险情绪整体升温。<b>这是退潮加速期「高位兑现 + 低位避险」的典型结构，量子科技能否承接住成为关键。</b></div>
-</div>
-
-<div class="panel">
-<h3>下周股市日历（12.7–12.13 · 核心事件前瞻）</h3>
-<div class="cal">
-  <div class="cal-day"><div class="cal-date">12/4 周五（今日 · 晚间）</div>
-    <div class="cal-item"><span class="dot"></span>美国公布<b>11 月非农就业人数</b> / <b>失业率</b>（预期仅增 8.6 万）<span class="ctag">美联储</span></div>
-  </div>
-  <div class="cal-day"><div class="cal-date">12/7–12/13</div>
-    <div class="cal-item"><span class="dot"></span><b>珠海航展</b>（12/7 启幕）<span class="ctag">军工</span><span class="ctag">航空航天</span></div>
-  </div>
-  <div class="cal-day"><div class="cal-date">12/8–12/9</div>
-    <div class="cal-item"><span class="dot"></span><b>美联储 12 月议息会议</b><span class="ctag">美联储</span><span class="ctag">利率</span></div>
-  </div>
-</div>
-<div class="note">核心看点：① <b>12/4 晚间非农</b>是议息前最后重磅，美股期货已跌超2%，隔夜美股可能冲击A股；② <b>12/8-9 美联储议息</b>（加息25bp概率约91.9%，另有50bp概率8.5%），是下周最大宏观变量；③ <b>珠海航展（12/7启幕）</b>或催化军工板块；④ 聚焦量子科技能否一进二转化 + 化工/民爆能否止跌企稳 + 冰点拐点三信号。</div>
-</div>
-
-<!-- ============ 三、公告解读 ============ -->
-<h2 id="s3"><span class="num">三</span>公告解读（巨潮资讯 · 上一交易日收盘后全量）</h2>
-<div class="panel">
-<h3>重点公告（按五类整理 · 高辨识度红色标注）</h3>
-<table>
-<tr><th>类别</th><th>公司</th><th>公告要点</th><th>辨识度</th></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">四通股份</td><td><b>筹划重大资产重组暨关联交易</b> + 控股股东拟协议转让股份（可能权益变动）</td><td class="hl-red">重大重组+控股权变动</td></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">春晖智控</td><td>发行股份及支付现金购买资产<b>获深交所并购重组委审核通过</b></td><td class="hl-red">重组上会通过</td></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">瑞丰高材</td><td>收购安徽觅拓新材料股权<b>完成工商变更登记</b></td><td class="hl-red">并购落地</td></tr>
-<tr><td>投资签约/并购</td><td class="hl-red">先导基电</td><td>子公司签署<b>日常经营重大合同</b></td><td class="hl-red">重大合同</td></tr>
-<tr><td>其他（问询）</td><td class="hl-red">剑桥科技</td><td>收到上交所<b>关于购买股权资产事项的问询函</b></td><td class="hl-red">重组问询·降温</td></tr>
-<tr><td>其他（异常波动）</td><td class="hl-red">神州数码</td><td><b>股票交易异常波动公告</b>（华为算力/量子情绪龙头）</td><td class="hl-red">情绪龙头降温</td></tr>
-<tr><td>其他（异常波动）</td><td class="hl-red">真视通</td><td><b>股票交易异常波动公告</b>（前期高位人气股）</td><td class="hl-red">高位股降温</td></tr>
-<tr><td>其他（风险）</td><td class="hl-red">*ST华幸</td><td>华夏幸福系<b>重整计划（草案）</b> + 六家公司重整</td><td class="hl-red">重整·避雷</td></tr>
-<tr><td>其他（风险）</td><td class="hl-red">*ST宝馨</td><td>控股股东部分股份<b>司法拍卖流拍</b></td><td class="hl-red">司法拍卖流拍·避雷</td></tr>
-<tr><td>融资/回购</td><td>燕东微</td><td>回购股份事项前十名股东持股情况（回购推进）</td><td>回购推进</td></tr>
-</table>
-<div class="note">数据缺口声明：巨潮资讯 hisAnnouncement/query 接口 12-03~12-04 全量约 2558 条（pageSize 限 30 条/次），本表为高辨识度公告样本，非全量。核心信号：<b>重组/并购类公告仍密集</b>（四通股份重大重组+控股权变动、春晖智控重组过会、瑞丰高材并购落地），延续「央改+产业整合」催化；风险信号为 *ST华幸重整、*ST宝馨司法拍卖流拍（避雷），以及剑桥科技重组问询、神州数码/真视通异常波动（情绪龙头降温）。</div>
-</div>
-
-<!-- ============ 四、短线情绪及个股发现 ============ -->
-<h2 id="s4"><span class="num">四</span>短线情绪及个股发现</h2>
-<div class="panel">
-<h3>涨停/跌停 · 连板梯队</h3>
-<div class="grid grid3">
-  <div class="kpi"><div class="label">涨停家数</div><div class="val up">28 家</div><div class="note">昨收盘 92 家 · 腰斩</div></div>
-  <div class="kpi"><div class="label">跌停家数</div><div class="val down">11 家</div><div class="note">昨收盘 16 家 · 高位股补跌</div></div>
-  <div class="kpi"><div class="label">最高板</div><div class="val up">*ST瑞茂 6连板</div><div class="note">ST · 非主流</div></div>
-  <div class="kpi"><div class="label">量子最高</div><div class="val up">格尔软件 5天4板</div><div class="note">量子科技 · 主线龙头</div></div>
-  <div class="kpi"><div class="label">连板梯队</div><div class="val warn">缩容 · 量子最强</div><div class="note">赚钱效应退潮</div></div>
-  <div class="kpi"><div class="label">上涨占比</div><div class="val down">12%</div><div class="note">昨 63% · 急速退潮</div></div>
-</div>
-</div>
-
-<div class="panel">
-<h3>连板梯队（午间 · 多源交叉）</h3>
-<table>
-<tr><th>梯队</th><th>个股</th><th>状态</th><th>定性</th></tr>
-<tr><td class="hl-red">6连板</td><td class="hl-red">*ST瑞茂</td><td>ST · 最高板</td><td class="hl-red">ST博弈 · 非主流</td></tr>
-<tr><td class="hl-red">6天4板</td><td class="hl-red">华胜天成</td><td>华为算力</td><td class="hl-red">华为算力 · 高度龙</td></tr>
-<tr><td class="hl-red">5天4板</td><td class="hl-red">格尔软件</td><td>量子安全</td><td class="hl-red">量子科技 · 主线龙头</td></tr>
-<tr><td class="hl-red">5天3板</td><td class="hl-red">电科网安 / 山东威达</td><td>量子安全 / 机械</td><td class="hl-red">量子梯队</td></tr>
-<tr><td>3连板</td><td>大唐电信</td><td>量子/通信</td><td>量子梯队</td></tr>
-<tr><td>2连板</td><td>神州信息 / 江南化工 / 罗曼股份 / 獐子岛</td><td>量子 / 化工 / 渔业</td><td>低位晋级</td></tr>
-<tr><td>3天2板</td><td>东方海洋</td><td>水产</td><td>防御避险</td></tr>
-<tr><td class="down">跌停</td><td class="down">克来机电（连续2日跌停）/ 和远气体 / 新亚制程 / 百傲化学 / 沈阳化工 / *ST东珠 / 邦基科技</td><td>高位人气股 + 化工电子气</td><td class="down">补跌 · 退潮加速</td></tr>
-</table>
-<div class="note">核心特征：<b>梯队缩容 + 量子科技最强</b>——涨停从 92 家腰斩至 28 家，连板梯队整体缩容，但<b>量子科技梯队（格尔软件5天4板、电科网安5天3板、大唐电信3连板、神州信息2连板）最完整、晋级率最高</b>，是普跌中唯一有赚钱效应的方向。化工/民爆/电子特气昨日涨停今日跌停（和远气体/沈阳化工跌停、克来机电连续2日跌停），<b>「首日高潮次日证伪」的退潮压缩节奏再次验证。</b></div>
-</div>
-
-<div class="panel">
-<h3>首板分析（封板时间甘特图 · 代表性重构）</h3>
-<div class="warnbox">数据缺口声明：午间首板精确首封时间（分时级别）无法全量实取，以下为「早盘量子科技高开 + 白酒/渔业防御」的代表性封板顺序重构，非交易所精确逐笔数据，仅供节奏参考。</div>
-<div class="gantt">
-  <div class="axis"><span>09:30</span><span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span></div>
-  <div class="row"><div class="name">格尔软件(量子)</div><div class="track"><div class="bar seal" style="left:1%;width:8%"></div></div></div>
-  <div class="row"><div class="name">电科网安(量子)</div><div class="track"><div class="bar seal" style="left:2%;width:8%"></div></div></div>
-  <div class="row"><div class="name">大唐电信(量子)</div><div class="track"><div class="bar seal" style="left:3%;width:8%"></div></div></div>
-  <div class="row"><div class="name">神州信息(量子)</div><div class="track"><div class="bar seal" style="left:4%;width:8%"></div></div></div>
-  <div class="row"><div class="name">中国长城(信创)</div><div class="track"><div class="bar seal" style="left:6%;width:8%"></div></div></div>
-  <div class="row"><div class="name">金徽酒(白酒)</div><div class="track"><div class="bar seal" style="left:12%;width:8%"></div></div></div>
-  <div class="row"><div class="name">东方海洋(水产)</div><div class="track"><div class="bar seal" style="left:15%;width:8%"></div></div></div>
-  <div class="row"><div class="name">獐子岛(水产)</div><div class="track"><div class="bar seal" style="left:18%;width:8%"></div></div></div>
-  <div class="row"><div class="name">万向德农(农业)</div><div class="track"><div class="bar seal" style="left:20%;width:8%"></div></div></div>
-  <div class="row"><div class="name">和远气体(电子气)</div><div class="track"><div class="bar break" style="left:30%;width:8%"></div></div></div>
-  <div class="row"><div class="name">中船特气(电子气)</div><div class="track"><div class="bar break" style="left:35%;width:8%"></div></div></div>
-  <div class="row"><div class="name">沈阳化工(化工)</div><div class="track"><div class="bar break" style="left:40%;width:8%"></div></div></div>
-</div>
-<div class="note"><span style="color:var(--up)">■ 封住</span>　<span style="color:var(--down)">■ 炸板/跌停</span>　封板节奏：早盘<b>量子科技（格尔软件/电科网安/大唐电信/神州信息高开）</b>先行封板 → 白酒/渔业/农业（金徽酒/东方海洋/獐子岛/万向德农）防御方向跟进 → 而<b>化工/电子特气（和远气体/中船特气/沈阳化工）高开后一路下杀至跌停</b>，形成「量子科技逆势 + 化工电子气补跌」的鲜明分化。印证「20cm涨停次日补跌」的情绪透支规律。</div>
-</div>
-
-<div class="panel">
-<h3>龙虎榜 · 活跃度 + 机构席位（12-03 实取）</h3>
-<table>
-<tr><th>方向</th><th>代表标的</th><th>资金信号</th></tr>
-<tr><td class="hl-red">量子科技/网安（机构买）</td><td>国盾量子（机构买1.62亿）、启明星辰（1.92亿）、数字认证（2636万）</td><td>机构真买 · 量子主线</td></tr>
-<tr><td class="hl-gold">华为算力（机构买但分化）</td><td>神州数码（4家机构买）、东华软件、华胜天成</td><td>机构逢低承接</td></tr>
-<tr><td class="down">电子特气/化工（机构卖）</td><td>中船特气（机构卖9836万）、科大国创（卖2987万）、多氟多（卖1.55亿）</td><td class="down">机构兑现 · 一日游方向</td></tr>
-<tr><td class="down">高位人气股（机构卖）</td><td>新亚制程（卖5099万）、襄阳轴承（卖5244万）、直真科技（卖5465万）</td><td class="down">高位兑现 · 退潮</td></tr>
-</table>
-<div class="note">资金性质：<b>12-03 机构在「量子科技/网安」真买（国盾量子1.62亿、启明星辰1.92亿、数字认证），在「电子特气/化工」（中船特气卖9836万、多氟多卖1.55亿）真卖</b>，与今日（12-04）「量子科技逆势 + 化工/电子气补跌」的盘面完全一致。<b>机构龙虎榜领先信号再次验证——昨日机构买入方向（量子）今日走强，昨日机构卖出方向（化工/电子气）今日补跌。</b>核心宽基+行业ETF申赎数据未实取，以主力资金流向代理（数据缺口显式声明）。</div>
-</div>
-
-<div class="panel">
-<h3>情绪流选股（含避雷/兑现监控）</h3>
-<table>
-<tr><th>类型</th><th>个股</th><th>逻辑</th><th>盘口应对</th></tr>
-<tr><td class="hl-red">情绪流代表①</td><td class="hl-red">格尔软件 / 电科网安（量子科技）</td><td>量子科技逆势主线，隔夜美股量子暴涨共振，格尔软件5天4板领涨</td><td>逆势主线核心，看一进二转化，仅做最早封板，破位离场</td></tr>
-<tr><td class="hl-gold">情绪流代表②</td><td>中国长城 / 神州信息（信创/量子）</td><td>信创+量子双主线，中国长城涨停、神州信息2连板</td><td>低位信创，回踩低吸，不追高</td></tr>
-<tr><td class="down">避雷监控</td><td class="down">克来机电 / 和远气体 / 中船特气 / 沈阳化工</td><td>化工/电子特气一日游证伪，连续跌停补跌</td><td class="down">坚决回避，退潮期最确定负收益</td></tr>
-<tr><td class="down">避雷监控</td><td class="down">*ST华幸（重整）/ *ST宝馨（司法拍卖流拍）</td><td>重整/司法拍卖流拍，基本面风险</td><td class="down">回避，基本面风险</td></tr>
-<tr><td class="down">兑现监控</td><td class="down">新易盛 / 中际旭创 / 长鑫科技（算力硬件）</td><td>高位算力硬件成交居前但滞涨下跌，派发兑现</td><td class="down">不接飞刀，等企稳</td></tr>
-<tr><td class="down">兑现监控</td><td class="down">神州数码 / 真视通（异动澄清）</td><td>情绪龙头异动澄清，无重大事项</td><td class="down">情绪降温信号，警惕补跌</td></tr>
-</table>
-</div>
-
-<!-- ============ 五、机构趋势及趋势选股 ============ -->
-<h2 id="s5"><span class="num">五</span>机构趋势及趋势选股</h2>
-<div class="panel">
-<h3>主力资金 · 机构席位</h3>
-<table>
-<tr><th>方向</th><th>资金性质</th><th>判断</th></tr>
-<tr><td class="hl-red">量子科技/网络安全</td><td>主力净流入 · 机构真买（12-03龙虎榜）</td><td>隔夜美股量子暴涨共振，逆势主线，机构逢低布局</td></tr>
-<tr><td class="hl-gold">半导体芯片/存储器</td><td>主力净流入 · 早盘</td><td>科创50独红支撑，资金局部承接</td></tr>
-<tr><td class="down">国企改革</td><td>主力净流出 81 亿</td><td>化工/央企重组高位兑现</td></tr>
-<tr><td class="down">华为产业链/锂电池</td><td>主力净流出</td><td>高位派发 · 退潮方向</td></tr>
-<tr><td class="down">化工/电子特气</td><td>机构卖（12-03龙虎榜：中船特气卖9836万、多氟多卖1.55亿）</td><td>一日游证伪 · 获利回吐</td></tr>
-</table>
-<div class="note">机构趋势定性：<b>退潮加速期机构从「化工/国企改革高位」切向「量子科技/半导体芯片低位」</b>——12-03 龙虎榜机构在量子/网安真买、在化工/电子气真卖，今日盘面完全兑现。<b>这是「机构龙虎榜领先信号」的确凿证据，量子科技是当前机构资金的主要承接方向。</b>核心宽基+行业ETF申赎数据未实取，以主力资金流向代理（数据缺口显式声明）。</div>
-</div>
-
-<div class="panel">
-<h3>趋势选股（逆势主线 + 防御方向 · 操作表）</h3>
-<table>
-<tr><th>个股</th><th>方向</th><th>趋势定性</th><th>操作</th></tr>
-<tr><td class="hl-red">格尔软件</td><td>量子科技</td><td>5天4板主线龙头，隔夜美股量子暴涨共振</td><td>逆势主线核心，看一进二转化，仅做最早封板</td></tr>
-<tr><td class="hl-red">电科网安</td><td>量子安全</td><td>5天3板，量子梯队中军</td><td>量子主线，回踩低吸，不追高</td></tr>
-<tr><td class="hl-gold">中国长城</td><td>信创/量子</td><td>涨停，信创+量子双主线</td><td>低位信创，回踩低吸</td></tr>
-<tr><td class="hl-gold">贵州茅台</td><td>白酒防御</td><td>重回1500元创10个月新高，避险资金避风港</td><td>防御配置，趋势持有</td></tr>
-<tr><td class="down">江南化工 / 北化股份</td><td>化工央企重组</td><td>昨日一字板今日仅2连板，板块分化</td><td>一日游证伪，谨慎观察，不追高</td></tr>
-</table>
-<div class="note">止盈止损纪律：退潮加速期仓位从严，单票不超 1 成，破 5 日线或跌停即离场，不恋战、不接飞刀。核心聚焦量子科技逆势主线（格尔软件/电科网安），规避化工/民爆/电子特气一日游方向补跌风险。等冰点拐点三信号（跌停收敛+缩量企稳+主线晋级）齐备后再考虑上仓位。</div>
-</div>
-
-<!-- ============ 六、机会分析及仓位建议 ============ -->
-<h2 id="s6"><span class="num">六</span>机会分析及仓位建议</h2>
-<div class="panel">
-<h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
-<table>
-<tr><th>方向</th><th>舆情热度</th><th>预期差逻辑</th><th>定性</th></tr>
-<tr><td class="hl-red">量子科技/后量子密码（PQC）</td><td>极高（隔夜美股暴涨+今日A股涨停潮）</td><td>八大科技巨头联合声明+美股量子映射共振，PQC是硬产业催化（AI时代"千年虫"），升级为最高优先级逆势主线</td><td class="hl-red">逆势主线 · 唯一赚钱效应</td></tr>
-<tr><td class="hl-gold">半导体芯片/存储器</td><td>高（早盘主力净流入）</td><td>费半隔夜涨近4%，存储涨价逻辑，科创50独红支撑</td><td class="hl-gold">低位承接 · 涨价催化</td></tr>
-<tr><td class="hl-gold">白酒/渔业/农业（防御）</td><td>中（茅台重回1500）</td><td>避险资金避风港，退潮期防御配置</td><td class="hl-gold">防御避险</td></tr>
-<tr><td class="down">化工/民爆/电子特气（一日游）</td><td>中（昨日涨停潮）</td><td>央企重组催化未能延续，首日高潮次日证伪</td><td class="down">一日游证伪 · 退潮方向</td></tr>
-<tr><td class="down">华为算力（高位）</td><td>中（华胜天成6天4板）</td><td>DeepSeek开源昇腾催化仍在，但主力净流出、高位派发</td><td class="down">高位派发 · 强分歧末段</td></tr>
-</table>
-</div>
-
-<div class="panel">
-<h3>② 核心题材脉络梳理（按产业链环节）</h3>
-<div class="chain">
-  <div class="chain-card c1">
-    <h4>量子科技/后量子密码（逆势主线）</h4>
-    <div class="ci"><b>龙头</b>：格尔软件（5天4板）、电科网安（5天3板）</div>
-    <div class="ci"><b>梯队</b>：大唐电信（3连板）、神州信息（2连板）、中国长城（涨停）</div>
-    <div class="ci"><b>弹性</b>：三未信安、国盾量子（高开超10%）、飞天诚信</div>
-    <div class="ci"><b>卡位</b>：八大科技巨头联合声明+PQC升级（AI时代"千年虫"）</div>
-  </div>
-  <div class="chain-card c2">
-    <h4>半导体芯片/存储（低位承接）</h4>
-    <div class="ci"><b>龙头</b>：兆易创新、长鑫科技（成交居前）</div>
-    <div class="ci"><b>中军</b>：科创50独红支撑</div>
-    <div class="ci"><b>卡位</b>：费半隔夜涨近4%+存储涨价</div>
-  </div>
-  <div class="chain-card c3">
-    <h4>白酒/渔业/农业（防御避险）</h4>
-    <div class="ci"><b>龙头</b>：贵州茅台（重回1500）、金徽酒（涨停）</div>
-    <div class="ci"><b>梯队</b>：东方海洋（3天2板）、獐子岛（2连板）、万向德农（涨停）</div>
-    <div class="ci"><b>卡位</b>：退潮期避险资金避风港</div>
-  </div>
-  <div class="chain-card c4">
-    <h4>化工/民爆（一日游证伪 · 观察）</h4>
-    <div class="ci"><b>一字先锋（昨日）</b>：江南化工、北化股份（今仅2连板）</div>
-    <div class="ci"><b>补跌</b>：和远气体、沈阳化工跌停、中船特气跌超10%</div>
-    <div class="ci"><b>卡位</b>：中国特化集团组建，但首日高潮次日证伪</div>
-  </div>
-</div>
-</div>
-
-<div class="panel">
-<h3>③ 最强板块辨识度定位表</h3>
-<table>
-<tr><th>定位</th><th>股票</th><th>今日状态</th><th>20日涨幅</th><th>严重异动</th><th>周一看点</th></tr>
-<tr class="grp g1"><td colspan="6">一字先锋 / 主线龙头</td></tr>
-<tr><td>主线龙头</td><td class="hl-red">格尔软件</td><td>5天4板 · 量子科技</td><td>回升</td><td>无</td><td>量子一进二转化</td></tr>
-<tr><td>主线中军</td><td class="hl-red">电科网安</td><td>5天3板 · 量子安全</td><td>回升</td><td>无</td><td>量子梯队晋级</td></tr>
-<tr class="grp g2"><td colspan="6">中军（容量/机构）</td></tr>
-<tr><td>中军</td><td class="hl-gold">神州信息</td><td>2连板 · 量子/信创</td><td>回升</td><td>无</td><td>信创量子接力</td></tr>
-<tr><td>中军</td><td class="hl-gold">中国长城</td><td>涨停 · 信创</td><td>回升</td><td>无</td><td>信创低位补涨</td></tr>
-<tr class="grp g3"><td colspan="6">异动标杆</td></tr>
-<tr><td>异动标杆</td><td class="hl-gold">大唐电信</td><td>3连板 · 量子/通信</td><td>低位</td><td>无</td><td>量子通信补涨</td></tr>
-<tr class="grp g4"><td colspan="6">临近异动高标（需警惕）</td></tr>
-<tr><td>临近异动高标</td><td class="down">*ST瑞茂</td><td>6连板 · ST</td><td class="down">偏高</td><td class="down">临近</td><td class="down">ST高位风险，警惕断板</td></tr>
-<tr><td>临近异动高标</td><td class="down">华胜天成</td><td>6天4板 · 华为算力</td><td class="down">偏高</td><td class="down">临近</td><td class="down">高位派发，警惕补跌</td></tr>
-<tr class="grp g5"><td colspan="6">潜在弹性梯队（低位）</td></tr>
-<tr><td>潜在弹性梯队</td><td class="hl-gold">三未信安 / 国盾量子</td><td>高开超10% · 量子</td><td>低位</td><td>无</td><td>量子安全补涨</td></tr>
-<tr><td>潜在弹性梯队</td><td class="hl-gold">飞天诚信 / 信雅达</td><td>涨停 · 信创/量子</td><td>低位</td><td>无</td><td>信创量子补涨</td></tr>
-</table>
-</div>
-
-<div class="panel">
-<h3>④ 仓位建议（仓位档位循环表）</h3>
-<table>
-<tr><th>周期位置</th><th>情绪信号</th><th>仓位档位</th><th>操作</th></tr>
-<tr class="grp g1"><td colspan="4">冰点拐点向上</td></tr>
-<tr><td>冰点拐点向上</td><td>跌停收敛+缩量企稳+主线晋级</td><td class="hl-red">5–7 成做多</td><td>上仓位进攻主升段</td></tr>
-<tr class="grp g2"><td colspan="4">情绪高潮</td></tr>
-<tr><td>情绪高潮</td><td>涨停三位数+跌停清零+普涨</td><td class="hl-gold">开始减仓</td><td>边涨边卖，兑现利润</td></tr>
-<tr class="grp g3"><td colspan="4">高潮拐点向下（已过）</td></tr>
-<tr><td>高潮拐点向下</td><td>跌停由0转增+高位批量跌停+缩量</td><td class="hl-red">0–3 成清仓等待</td><td>去高位守现金</td></tr>
-<tr class="grp g4"><td colspan="4">退潮加速杀跌（当前）</td></tr>
-<tr><td class="hl-gold">退潮加速杀跌</td><td class="hl-gold">放量普跌+涨停腰斩+超4900股下跌</td><td class="hl-gold">0–1 成轻仓防守</td><td>轻仓防守 · 备战冰点</td></tr>
-</table>
-<div class="note">当前定位：<b class="hl-gold">退潮加速杀跌（冰点拐点临近但未确认）</b>，仓位从 0–2 成再降至 0–1 成轻仓防守。<b>放量普跌（超4900股下跌）+ 涨停腰斩（92→28）+ 化工/民爆/电子特气一日游证伪</b>，是退潮从「缩量阴跌」转入「放量快跌」的信号，冰点拐点可能比预想更早到来。<b>但「放量普跌」是冰点前最后一跌的特征，需开始准备冰点后的进攻标的清单，等「跌停收敛+缩量企稳+主线晋级」三信号齐备后上仓位。</b></div>
-</div>
-
-<div class="panel">
-<h3>⑤ 明日操作清单</h3>
-<ul class="oplist">
-  <li><b class="hl-red">① 轻仓防守</b>：整体 0–1 成，规避化工/民爆/电子特气一日游方向补跌风险，不接高位飞刀。</li>
-  <li><b class="hl-gold">② 逆势主线试错</b>：量子科技（格尔软件/电科网安）看一进二转化，仅做最早封板；信创（中国长城/神州信息）回踩低吸。</li>
-  <li><b>③ 避雷</b>：克来机电/和远气体/中船特气/沈阳化工（一日游补跌）、*ST华幸（重整）、*ST宝馨（司法拍卖流拍）、神州数码/真视通（异动澄清）。</li>
-  <li><b class="hl-blue">④ 核心观察信号</b>：量子科技一进二转化率 + 跌停家数是否快速放大（跌停潮则冰点加速）+ 化工/民爆能否止跌企稳 + 冰点拐点三信号（跌停收敛+缩量企稳+主线晋级）。</li>
-  <li><b class="hl-gold">⑤ 事件关注</b>：12/4 晚间非农（预期仅增8.6万）、12/8-9 美联储议息、珠海航展（12/7）、隔夜美股量子/科技能否延续。</li>
+<div class="box">
+<h4>⑨ 主升浪候选（冰点后进攻备选，非当前买入）</h4>
+<p class="desc">以下为冰点拐点确认后的潜在主升浪候选，当前一律不追，等信号：</p>
+<ul>
+<li><span class="strong">量子科技（PQC 后量子密码）</span>：格尔软件、大唐电信、国盾量子、神州信息、三未信安、科大国创 —— 唯一有硬产业催化 + 美股映射的逆势方向，若冰点后率先晋级可重点关注。</li>
+<li><span class="strong">算力硬件错杀龙头（反弹候选）</span>：中际旭创、新易盛、华工科技 —— 贝莱德增持中际旭创 H 股至 5.5%，外资长线仍在加码，冰点后或有超跌修复。</li>
+<li><span class="strong">半导体材料</span>：12-03 机构逆势净买半导体材料 30.27 亿，国芯科技等存储芯片反弹苗头，可跟踪。</li>
 </ul>
 </div>
+</div>
 
-<!-- ============ 七、投资思维导图 ============ -->
-<h2 id="s7"><span class="num">七</span>投资思维导图</h2>
-<div class="panel mindmap">
-<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="c0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f04444"/><stop offset="100%" stop-color="#8b1a1a"/></radialGradient>
-  </defs>
-  <circle cx="340" cy="280" r="64" fill="url(#c0)"/>
-  <text x="340" y="270" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">退潮加速杀跌</text>
-  <text x="340" y="292" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">放量普跌·主线切量子</text>
-  <line x1="340" y1="280" x2="120" y2="110" stroke="#58a6ff" stroke-width="2"/>
-  <circle cx="120" cy="110" r="40" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
-  <text x="120" y="106" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="bold">政策催化</text>
-  <text x="120" y="122" text-anchor="middle" fill="#9aa7b4" font-size="10">八大科技巨头联合声明</text>
-  <text x="120" y="134" text-anchor="middle" fill="#9aa7b4" font-size="10">后量子密码PQC升级</text>
-  <line x1="340" y1="280" x2="560" y2="110" stroke="#f04444" stroke-width="2"/>
-  <circle cx="560" cy="110" r="40" fill="#161b22" stroke="#f04444" stroke-width="2"/>
-  <text x="560" y="106" text-anchor="middle" fill="#f04444" font-size="13" font-weight="bold">最强主线</text>
-  <text x="560" y="122" text-anchor="middle" fill="#9aa7b4" font-size="10">量子科技(逆势唯一)</text>
-  <text x="560" y="134" text-anchor="middle" fill="#9aa7b4" font-size="10">化工/民爆一日游证伪</text>
-  <line x1="340" y1="280" x2="100" y2="450" stroke="#f0b72f" stroke-width="2"/>
-  <circle cx="100" cy="450" r="40" fill="#161b22" stroke="#f0b72f" stroke-width="2"/>
-  <text x="100" y="446" text-anchor="middle" fill="#f0b72f" font-size="13" font-weight="bold">情绪周期</text>
-  <text x="100" y="462" text-anchor="middle" fill="#9aa7b4" font-size="10">退潮加速·冰点临近</text>
-  <text x="100" y="474" text-anchor="middle" fill="#9aa7b4" font-size="10">放量普跌·涨停腰斩</text>
-  <line x1="340" y1="280" x2="580" y2="450" stroke="#a371f7" stroke-width="2"/>
-  <circle cx="580" cy="450" r="40" fill="#161b22" stroke="#a371f7" stroke-width="2"/>
-  <text x="580" y="446" text-anchor="middle" fill="#a371f7" font-size="13" font-weight="bold">海内外共振</text>
-  <text x="580" y="462" text-anchor="middle" fill="#9aa7b4" font-size="10">美股量子暴涨(109%)</text>
-  <text x="580" y="474" text-anchor="middle" fill="#9aa7b4" font-size="10">12/4非农·12/8议息</text>
-  <line x1="340" y1="280" x2="340" y2="520" stroke="#2ea043" stroke-width="2"/>
-  <circle cx="340" cy="520" r="44" fill="#161b22" stroke="#2ea043" stroke-width="2"/>
-  <text x="340" y="514" text-anchor="middle" fill="#2ea043" font-size="13" font-weight="bold">操作策略</text>
-  <text x="340" y="530" text-anchor="middle" fill="#9aa7b4" font-size="10">0-1成·轻仓防守</text>
-  <text x="340" y="542" text-anchor="middle" fill="#9aa7b4" font-size="10">量子试错·备战冰点</text>
+<!-- ============ 模块 2 大盘宏观 ============ -->
+<h2 id="s2">二、大盘宏观</h2>
+
+<div class="card">
+<h3>① 指数梯度（15:00 实取）</h3>
+<div class="grid g8">
+  <div class="kpi"><div class="v down">3618.69<br>-1.24%</div><div class="l">上证指数</div></div>
+  <div class="kpi"><div class="v down">10701.06<br>-3.03%</div><div class="l">深证成指</div></div>
+  <div class="kpi"><div class="v down">2354.09<br>-4.48%</div><div class="l">创业板指</div></div>
+  <div class="kpi"><div class="v down">1361.08<br>-1.60%</div><div class="l">科创50</div></div>
+  <div class="kpi"><div class="v down">2822.70<br>-0.34%</div><div class="l">上证50</div></div>
+  <div class="kpi"><div class="v down">4005.79<br>-1.33%</div><div class="l">沪深300</div></div>
+  <div class="kpi"><div class="v down">6415.04<br>-2.72%</div><div class="l">中证500</div></div>
+  <div class="kpi"><div class="v down">6070.00<br>-3.89%</div><div class="l">中证1000</div></div>
+</div>
+<p class="desc">典型「越小越跌」的恐慌出清结构：创业板 -4.48%、中证1000 -3.89% 领跌，上证50 -0.34% 抗跌。权重蓝筹相对抗跌，小微盘/成长股踩踏。</p>
+
+<h3>② 量能</h3>
+<div class="grid g4">
+  <div class="kpi"><div class="v up">2.02万亿</div><div class="l">两市成交额</div></div>
+  <div class="kpi"><div class="v up">+3950亿</div><div class="l">较昨日放量</div></div>
+  <div class="kpi"><div class="v down">8%</div><div class="l">上涨占比</div></div>
+  <div class="kpi"><div class="v down">39/67</div><div class="l">涨停/跌停</div></div>
+</div>
+<p class="desc">连续 4 日缩量后首次放量，但方向向下——<span class="warn">放量普跌 = 恐慌盘集中出清</span>，与「放量上涨」的冰点拐点信号有本质区别。</p>
+
+<h3>③ 板块表现（申万二级 · 涨跌幅）</h3>
+<table>
+<tr><th>领涨方向</th><th>涨跌</th><th>领跌方向</th><th>涨跌</th></tr>
+<tr><td class="up">白色家电</td><td class="up">+2.92%</td><td class="down">电子特气</td><td class="down">-8.40%</td></tr>
+<tr><td class="up">黑色家电</td><td class="up">+2.71%</td><td class="down">玻璃玻纤</td><td class="down">-7.56%</td></tr>
+<tr><td class="up">白酒Ⅱ</td><td class="up">+1.97%</td><td class="down">通信设备</td><td class="down">-7.07%</td></tr>
+<tr><td class="up">国有大型银行Ⅱ</td><td class="up">+1.52%</td><td class="down">元件</td><td class="down">-6.80%</td></tr>
+<tr><td class="up">养殖业</td><td class="up">+1.05%</td><td class="down">电子化学品Ⅱ</td><td class="down">-6.52%</td></tr>
+<tr><td class="up">饮料乳品</td><td class="up">+0.94%</td><td class="down">小金属</td><td class="down">-5.53%</td></tr>
+<tr><td class="up">银行</td><td class="up">+0.86%</td><td class="down">化学制品</td><td class="down">-5.18%</td></tr>
+<tr><td class="flat">中国特化集团概念</td><td class="up">+4.71%</td><td class="down">消费电子</td><td class="down">-4.86%</td></tr>
+</table>
+<p class="desc">资金彻底切向防御（白酒、银行、家电、农业），前期所有进攻主线（算力、电子特气、化工、半导体）集体杀跌。唯一亮点是<span class="flat">中国特化集团概念 +4.71%</span>和<span class="flat">量子计算 -0.82%（相对抗跌）</span>。</p>
+
+<h3>④ 健康度九维雷达</h3>
+<div id="radar" class="chart"></div>
+<div class="desc">量能支撑：放量但向下（弱）；涨停质量：39 家腰斩（极弱）；主线清晰度：无（极弱）；赚钱效应：8%（极弱）；情绪接力：连板断层（极弱）；游资活跃：净流出（弱）；机构参与：净卖出（弱）；外资态度：避险（弱）；估值安全：中证1000 已跌至 52 周低点附近（中性偏安全）。</div>
+
+<h3>⑤ 涨跌宽度（九档分布）</h3>
+<div id="bar" class="chart-sm"></div>
+<p class="desc">跌停 67 家 vs 涨停 39 家，-7% 以上跌幅个股高达 599 家，跌幅 5-7% 的有 1478 家——普跌且深度下跌，赚钱效应冰封。</p>
+
+<h3>⑥ 资金意图</h3>
+<div class="box warnbox">
+<p><span class="warn">「不装了——狂抛 880 亿」</span>是今日资金面的最佳注脚。主力资金暴力出清：通信技术 -150 亿、5G -140 亿、华为概念 -128 亿、新能源车 -127 亿。资金极速收缩至白酒、农业、银行等避风港。<span class="warn">这是杠杆断腕 + 外资撤退 + 机构调仓的共振，绝非短暂洗盘。</span>唯一进项是宽基 ETF 放量（国家队被动托底），但杯水车薪。承接资金不足，不要抄底被主力净流出的高位板块。</p>
+</div>
+
+<h3>⑦ 下周股市日历（核心事件 + 概念标签）</h3>
+<table>
+<tr><th>时间</th><th>核心事件</th><th>概念标签</th></tr>
+<tr><td>12-04 今晚 21:30</td><td>美国 11 月非农就业数据（预期仅增 8.6 万）</td><td>宏观/外盘</td></tr>
+<tr><td>12-08 ~ 12-09</td><td>美联储 12 月议息会议（加息 25bp 概率 91.9%）</td><td>流动性/外盘</td></tr>
+<tr><td>12-07 ~ 12-13</td><td>珠海航展</td><td>军工/航空航天</td></tr>
+<tr><td>下周</td><td>政治局会议（积极定调延续，关注内需/科创/楼市股市）</td><td>政策/宏观</td></tr>
+<tr><td>持续</td><td>中国特化集团股权划转落地节奏</td><td>化工/央企重组</td></tr>
+<tr><td>持续</td><td>八巨头后量子密码迁移（PQC）催化发酵</td><td>量子科技/网络安全</td></tr>
+</table>
+</div>
+
+<!-- ============ 模块 3 公告解读 ============ -->
+<h2 id="s3">三、公告解读（12-03 收盘后全量公告分类）</h2>
+
+<div class="card">
+<p class="desc">数据来源：巨潮资讯网（深市，pageSize 实取 30 条），按「投资签约 / 融资 / 增持回购 / 经营业绩 / 其他」五类整理，重点标注有辨识度、唯一性、特殊性的公告。</p>
+
+<h3>① 投资签约 / 并购重组</h3>
+<table>
+<tr><th>公司</th><th>公告</th><th>看点</th></tr>
+<tr><td class="hl">春晖智控</td><td>发行股份及支付现金购买资产获深交所并购重组审核委员会<span class="hl">审核通过</span></td><td class="tag tag-red">并购重组过会</td></tr>
+<tr><td class="hl">四通股份</td><td>控股股东拟协议转让股份 + <span class="hl">筹划重大资产重组</span>（关联交易）</td><td class="tag tag-red">实控人变更+重组</td></tr>
+<tr><td class="hl">先导基电</td><td>子公司签署<span class="hl">日常经营重大合同</span></td><td class="tag tag-gold">重大合同</td></tr>
+<tr><td>瑞丰高材</td><td>收购安徽觅拓新材料股权完成工商变更</td><td class="tag tag-blue">收购落地</td></tr>
+<tr><td>剑桥科技</td><td>收到上交所关于<span class="warn">购买股权资产事项的问询函</span></td><td class="tag tag-gray">问询/避雷</td></tr>
+</table>
+
+<h3>② 融资</h3>
+<table>
+<tr><th>公司</th><th>公告</th><th>看点</th></tr>
+<tr><td>优邦科技</td><td>IPO 上市保荐书/招股意向书更正</td><td class="tag tag-gray">新股发行</td></tr>
+<tr><td>华能国际</td><td>召开第二次临时股东会</td><td class="tag tag-gray">常规</td></tr>
+</table>
+
+<h3>③ 增持回购</h3>
+<table>
+<tr><th>公司</th><th>公告</th><th>看点</th></tr>
+<tr><td class="hl">燕东微</td><td>回购股份事项前十名股东持股情况公告</td><td class="tag tag-blue">回购进行中</td></tr>
+</table>
+
+<h3>④ 经营业绩 / 其他重要</h3>
+<table>
+<tr><th>公司</th><th>公告</th><th>看点</th></tr>
+<tr><td class="hl">神州数码</td><td><span class="hl">股票交易异常波动公告</span></td><td class="tag tag-gold">异动澄清</td></tr>
+<tr><td class="hl">*ST华幸（华夏幸福）</td><td>重整计划（草案）+ 股票交易异常波动</td><td class="tag tag-red">破产重整</td></tr>
+<tr><td>ST洲际</td><td>续聘会计师事务所 + 董事会决议</td><td class="tag tag-gray">常规</td></tr>
+<tr><td>四通股份</td><td>向全资子公司划转资产</td><td class="tag tag-gray">资产划转</td></tr>
+</table>
+
+<div class="box warnbox">
+<h4>⚠️ 避雷提示</h4>
+<ul>
+<li><span class="warn">*ST华幸（华夏幸福）</span>：重整计划草案，退市风险警示股，坚决回避。</li>
+<li><span class="warn">剑桥科技</span>：收购股权资产遭上交所问询，存在不确定性。</li>
+<li><span class="warn">*ST宝馨</span>：控股股东股份司法拍卖流拍，控制权风险。</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ 模块 4 短线情绪 ============ -->
+<h2 id="s4">四、短线情绪及个股发现</h2>
+
+<div class="card">
+<h3>① 涨停跌停</h3>
+<div class="grid g4">
+  <div class="kpi"><div class="v down">39</div><div class="l">涨停（昨92）</div></div>
+  <div class="kpi"><div class="v up">67</div><div class="l">跌停（昨16）</div></div>
+  <div class="kpi"><div class="v down">~47%</div><div class="l">封板率（午间）</div></div>
+  <div class="kpi"><div class="v down">10只</div><div class="l">连板股（午间）</div></div>
+</div>
+<p class="desc">涨停 92→39 腰斩，跌停 16→67 暴增 4 倍，情绪从「退潮深化」直接坠入「冰点杀跌」。连板晋级率极度低迷，高位股批量跌停（克来机电连续 2 日跌停、冰山冷热 -9.97%、振华股份跌停）。</p>
+
+<h3>② 连板梯队</h3>
+<table>
+<tr><th>高度</th><th>个股</th><th>属性</th><th>备注</th></tr>
+<tr><td>5天4板</td><td class="hl">格尔软件</td><td>量子科技</td><td>逆势最强，一字板</td></tr>
+<tr><td>6天4板</td><td>华胜天成</td><td>华为算力</td><td>尾盘分歧，160万手封单打开</td></tr>
+<tr><td>6天4板</td><td>四川长虹</td><td>华为算力/家电</td><td>午后直线涨停</td></tr>
+<tr><td>5天3板</td><td>电科网安</td><td>网络安全/量子</td><td>一字板</td></tr>
+<tr><td>3连板</td><td>大唐电信</td><td>量子科技</td><td>竞价一字</td></tr>
+<tr><td>3天2板</td><td>东方海洋</td><td>水产</td><td>反复活跃</td></tr>
+<tr><td>2连板</td><td>江南化工、獐子岛、神州信息等</td><td>化工/水产/量子</td><td>—</td></tr>
+</table>
+<p class="desc">梯队断层严重，5板 → 3板之间几乎没有过渡，中位股几乎被切断。量子科技是唯一成建制的连板方向。</p>
+
+<h3>③ 龙虎榜（12-03 机构席位 · 12-04 盘后未出）</h3>
+<div class="box">
+<p class="desc">12-04 当日龙虎榜盘后尚未出齐，用 12-03 机构席位作为代理（机构态度领先信号）：</p>
+<table>
+<tr><th>机构净买入居前</th><th>金额</th><th>机构净卖出居前</th><th>金额</th></tr>
+<tr><td class="up">频准激光</td><td class="up">+2.51亿</td><td class="down">多氟多</td><td class="down">-1.55亿</td></tr>
+<tr><td class="up">国盾量子</td><td class="up">+1.99亿</td><td class="down">中船特气</td><td class="down">-9836万</td></tr>
+<tr><td class="up">启明星辰</td><td class="up">+1.92亿</td><td class="down">壶化股份</td><td class="down">-6348万</td></tr>
+<tr><td class="up">果麦文化</td><td class="up">+9512万</td><td class="down">襄阳轴承</td><td class="down">-5244万</td></tr>
+</table>
+<p class="desc"><span class="warn">机构领先信号再次验证</span>：12-03 机构净买量子（国盾量子 1.99 亿、启明星辰 1.92 亿）、净卖化工/电子特气（多氟多、中船特气、壶化股份），今日盘面完全兑现——量子逆势、化工电子特气杀跌。</p>
+</div>
+
+<h3>④ 情绪流选股（含避雷/兑现监控）</h3>
+<div class="grid g4">
+  <div class="box">
+    <h4>情绪流代表 1：格尔软件（量子科技龙头）</h4>
+    <p>5天4板，一字板封死，量子科技唯一高度龙。隔夜美股量子暴涨 + 八巨头 PQC 联合声明硬催化。盘口：竞价一字，明日若换手晋级 6 板则量子成主线，若核按钮则退潮延续。</p>
+  </div>
+  <div class="box">
+    <h4>情绪流代表 2：华胜天成（华为算力）</h4>
+    <p>6天4板，但尾盘 160 万手封单打开，分歧极大。MiniMax M4 适配昇腾 + 华为算力反复活跃，但高位股补跌风险未除。明日若无法回封，是高位退潮的确认信号。</p>
+  </div>
+  <div class="box warnbox">
+    <h4>避雷清单</h4>
+    <p class="down">克来机电（连续 2 日跌停）、冰山冷热（-9.97%）、九阳股份（三天蒸发 70 亿）、中京电子、真视通、襄阳轴承等高位人气股，坚决不接飞刀。</p>
+  </div>
+  <div class="box">
+    <h4>兑现监控</h4>
+    <p>电子特气（中船特气/华特气体跌超 10%）、化工（金牛化工/红太阳杀跌）——昨日 20cm 涨停今日补跌，兑现了「一日游」预判。</p>
+  </div>
+</div>
+
+<h3>⑤ 首板分析</h3>
+<div class="box">
+<p class="desc">今日涨停 39 家（不含 ST），首板为主。按方向归类：</p>
+<table>
+<tr><th>方向</th><th>代表首板</th><th>备注</th></tr>
+<tr><td>量子科技/网络安全</td><td>中国长城、成都华微、上海贝岭、神州信息</td><td>逆势最强方向</td></tr>
+<tr><td>白酒/防御</td><td>金徽酒、贵州茅台（收复1500）</td><td>避险抱团</td></tr>
+<tr><td>家电</td><td>四川长虹、长虹美菱、小熊电器、美的集团</td><td>宇树科技上门催化</td></tr>
+<tr><td>化工（央企重组）</td><td>江南化工</td><td>唯一延续，其余批量炸板</td></tr>
+<tr><td>水产</td><td>东方海洋、獐子岛</td><td>独立供给逻辑避险</td></tr>
+</table>
+<p class="desc">今日首板集中在「防御 + 量子」，是冰点日的典型特征——资金不敢打高度，只敢做低位防御和唯一有催化的题材。一字板（格尔软件、大唐电信、神州信息、电科网安）集中在量子科技方向，是今日唯一辨识度。</p>
+<p class="desc"><span class="warn">首板封板时间甘特图数据缺口</span>：盘后精确首封时间数据未全量实取，以「量子科技早盘竞价一字 + 白酒家电午后拉升」的代表性节奏重构，显式声明。</p>
+</div>
+</div>
+
+<!-- ============ 模块 5 机构趋势 ============ -->
+<h2 id="s5">五、机构趋势及趋势选股</h2>
+
+<div class="card">
+<h3>① 主力资金</h3>
+<div class="box">
+<p>全市场主力净流出 <span class="hl">880 亿</span>（超大单+大单），为退潮以来单日最大净流出。行业维度：</p>
+<table>
+<tr><th>净流入居前（12-03）</th><th>金额</th><th>净流出居前（今日）</th><th>金额</th></tr>
+<tr><td class="up">半导体材料</td><td class="up">+30.27亿</td><td class="down">通信技术</td><td class="down">-150亿</td></tr>
+<tr><td class="up">区块链</td><td class="up">+30.13亿</td><td class="down">5G</td><td class="down">-140亿</td></tr>
+<tr><td class="up">基础化工</td><td class="up">+19.39亿</td><td class="down">华为概念</td><td class="down">-128亿</td></tr>
+<tr><td class="up">有色金属</td><td class="up">+9.75亿</td><td class="down">新能源车</td><td class="down">-127亿</td></tr>
+</table>
+<p class="desc">今日资金面是「暴力出清」，唯一逆势的是半导体材料（12-03 净流入 30.27 亿）和区块链。</p>
+</div>
+
+<h3>② 机构席位（龙虎榜代理）</h3>
+<p>12-03 机构净买入居前：频准激光 +2.51 亿、国盾量子 +1.99 亿、启明星辰 +1.92 亿；净卖出居前：多氟多 -1.55 亿、中船特气 -9836 万、壶化股份 -6348 万。<span class="warn">机构态度领先信号：真买量子，真卖化工/电子特气，今日盘面完全兑现。</span></p>
+
+<h3>③ 核心宽基 + 行业 ETF 申赎（资金净流入代理）</h3>
+<div class="box">
+<p>今日多只宽基 ETF 再度放量（「多只宽基 ETF 再度放量」），国家队/被动资金在托底。12-03 数据：宽基 ETF 单周净流入 1056 亿（沪深300 +371 亿、中证1000 +277 亿、中证500 +182 亿），而行业主题 ETF 净流出 117 亿。<span class="warn">防守型资金（国家队、被动 ETF）买宽基，交易型资金（两融、主动公募）撤出拥挤赛道——这是底部区域但方向未决的典型信号。</span></p>
+</div>
+
+<h3>④ 趋势选股</h3>
+<div class="grid g4">
+  <div class="box">
+    <h4>趋势股 1：贵州茅台（防御趋势）</h4>
+    <p>收复 1500 元创近 10 个月新高，白酒三重共振（防御 + 估值修复 + 小摩看多至 1800）。冰点期避险资金的趋势性选择。</p>
+  </div>
+  <div class="box">
+    <h4>趋势股 2：工商银行（红利趋势）</h4>
+    <p>国有大行 +0.86%，高股息避险方向。退潮期资金确定性的避风港。</p>
+  </div>
+  <div class="box">
+    <h4>趋势观察：中际旭创（错杀反弹候选）</h4>
+    <p>-9.12% 但贝莱德增持 H 股至 5.5%，外资长线仍在加码算力龙头。冰点后或有超跌修复机会，当前不接飞刀。</p>
+  </div>
+  <div class="box">
+    <h4>趋势观察：格尔软件（量子趋势）</h4>
+    <p>5天4板，量子科技唯一高度龙。若冰点后晋级，是进攻性最强的趋势方向。</p>
+  </div>
+</div>
+</div>
+
+<!-- ============ 模块 6 机会与仓位 ============ -->
+<h2 id="s6">六、机会分析及仓位建议</h2>
+
+<div class="card">
+<h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
+<table>
+<tr><th>方向</th><th>舆情热度</th><th>预期差</th><th>判断</th></tr>
+<tr><td>量子科技/PQC</td><td class="up">★★★★★</td><td>八巨头联合声明 + 美股暴涨映射</td><td>唯一硬催化逆势主线，重点跟踪</td></tr>
+<tr><td>后量子密码（千年虫2.0）</td><td class="up">★★★★</td><td>NSA 敦促迁移 + Claude 密码学弱点</td><td>量子概念的延伸叙事</td></tr>
+<tr><td>防御（白酒/银行/家电）</td><td class="up">★★★★</td><td>冰点期资金避险</td><td>确定性避险，非进攻</td></tr>
+<tr><td>算力硬件错杀反弹</td><td class="flat">★★★</td><td>贝莱德增持 + 超跌</td><td>等冰点拐点后</td></tr>
+<tr><td>军工（珠海航展）</td><td class="flat">★★★</td><td>12/7-13 航展催化</td><td>事件驱动，观察</td></tr>
+</table>
+
+<h3>② 核心题材脉络梳理（按产业链环节）</h3>
+<div class="box">
+<h4>量子科技 / 后量子密码（PQC）—— 今日唯一进攻主线</h4>
+<table>
+<tr><th>环节</th><th>核心标的</th><th>卡位</th></tr>
+<tr><td>量子密码/加密</td><td>国盾量子、科大国创、三未信安</td><td>核心设备/加密方案</td></tr>
+<tr><td>后量子密码安全</td><td>格尔软件（5板）、电科网安、吉大正元、神州信息、大唐电信</td><td>PQC 迁移受益</td></tr>
+<tr><td>量子通信</td><td>国仪公司、中国长城、成都华微</td><td>通信/算力</td></tr>
+</table>
+<p class="desc">催化：亚马逊、Anthropic、苹果、谷歌、微软、OpenAI、甲骨文八巨头联合声明呼吁加速迁移至后量子密码标准 + NSA 敦促迁移 + 美股量子连续两日暴涨。这是「AI 时代的千年虫」级叙事，确定性较强。</p>
+</div>
+
+<h3>③ 最强板块辨识度定位表</h3>
+<table>
+<tr><th>定位</th><th>股票</th><th>周五状态</th><th>20日涨幅</th><th>严重异动</th><th>周一看点</th></tr>
+<tr><td class="tag tag-red">一字先锋</td><td>格尔软件</td><td class="up">5天4板一字</td><td>强</td><td>是</td><td>能否换手晋级6板</td></tr>
+<tr><td class="tag tag-red">一字先锋</td><td>大唐电信</td><td class="up">3连板</td><td>强</td><td>是</td><td>量子+通信共振</td></tr>
+<tr><td class="tag tag-blue">中军</td><td>国盾量子</td><td class="flat">相对抗跌</td><td>中</td><td>否</td><td>机构1.99亿净买</td></tr>
+<tr><td class="tag tag-blue">中军</td><td>神州信息</td><td class="up">2连板一字</td><td>中</td><td>否</td><td>PQC落地核心</td></tr>
+<tr><td class="tag tag-gold">异动标杆</td><td>华胜天成</td><td class="down">6天4板分歧</td><td>强</td><td>是</td><td>尾盘炸板能否回封</td></tr>
+<tr><td class="tag tag-gray">临近异动高标</td><td>四川长虹</td><td class="up">6天4板</td><td>强</td><td>否</td><td>宇树+华为双催化</td></tr>
+<tr><td class="tag tag-gray">潜在弹性梯队</td><td>科大国创/三未信安</td><td class="flat">回调</td><td>中</td><td>否</td><td>量子20cm弹性</td></tr>
+</table>
+
+<h3>④ 仓位建议（仓位档位循环表）</h3>
+<div class="box">
+<table>
+<tr><th>情绪周期位置</th><th>仓位档位</th><th>当前适用</th></tr>
+<tr><td>冰点拐点向上</td><td class="up">5-7成做多</td><td>—</td></tr>
+<tr><td>主升加速段</td><td class="up">5-6成进攻</td><td>—</td></tr>
+<tr><td>情绪高潮</td><td class="flat">开始减仓 3-4成</td><td>—</td></tr>
+<tr><td>高潮拐点向下</td><td class="down">清仓等待 0-1成</td><td>—</td></tr>
+<tr><td class="hl">退潮杀跌/冰点临近</td><td class="down">0-1成防守观察</td><td class="hl">★当前</td></tr>
+</table>
+<p class="desc"><span class="warn">当前仓位结论：维持 0-1 成空仓/极轻仓防守。</span>退潮末段的恐慌出清段，赚钱效应冰封，唯一动作是「等」。等冰点拐点三信号（跌停收敛至 10 家内 + 放量企稳翻红 + 主线换手晋级）共振后再考虑 2-3 成试错，方向上优先量子科技的持续性 + 算力硬件的超跌反弹。</p>
+</div>
+
+<h3>⑤ 明日操作清单</h3>
+<div class="box">
+<ol>
+<li><span class="strong">不接飞刀</span>：坚决回避电子特气、化工、算力硬件等今日主力净流出板块的下跌中继。</li>
+<li><span class="strong">观察量子科技持续性</span>：格尔软件能否换手晋级 6 板、大唐电信/神州信息能否一进二，是冰点后进攻方向的核心观察。</li>
+<li><span class="strong">盯冰点拐点三信号</span>：跌停收敛 + 放量企稳 + 主线晋级，三缺一不上仓位。</li>
+<li><span class="strong">跟踪外盘</span>：今晚非农 + 下周美联储议息，注意外盘对 A 股风险偏好的扰动。</li>
+<li><span class="strong">备选进攻标的</span>：冰点确认后，量子（国盾量子/科大国创/三未信安）+ 算力错杀龙头（中际旭创/新易盛）作为超跌反弹候选。</li>
+</ol>
+</div>
+</div>
+
+<!-- ============ 模块 7 思维导图 ============ -->
+<h2 id="s7">七、投资思维导图</h2>
+
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 900 620" style="width:100%;max-width:900px;height:auto">
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#58a6ff"/></marker>
+</defs>
+<line x1="450" y1="310" x2="160" y2="120" stroke="#58a6ff" stroke-width="1.5" opacity="0.5"/>
+<line x1="450" y1="310" x2="450" y2="80" stroke="#ff4d4f" stroke-width="1.5" opacity="0.5"/>
+<line x1="450" y1="310" x2="740" y2="120" stroke="#00b578" stroke-width="1.5" opacity="0.5"/>
+<line x1="450" y1="310" x2="160" y2="500" stroke="#d29922" stroke-width="1.5" opacity="0.5"/>
+<line x1="450" y1="310" x2="740" y2="500" stroke="#f0883e" stroke-width="1.5" opacity="0.5"/>
+<circle cx="450" cy="310" r="82" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="450" y="295" text-anchor="middle" fill="#e6edf3" font-size="16" font-weight="700">冰点杀跌</text>
+<text x="450" y="320" text-anchor="middle" fill="#ff4d4f" font-size="15" font-weight="700">退潮末段</text>
+<text x="450" y="342" text-anchor="middle" fill="#9da7b3" font-size="12">0-1成防守等拐点</text>
+<rect x="60" y="88" width="200" height="64" rx="10" fill="#1c2333" stroke="#58a6ff"/>
+<text x="160" y="112" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">政策催化</text>
+<text x="160" y="133" text-anchor="middle" fill="#e6edf3" font-size="12">政治局会议前瞻</text>
+<text x="160" y="148" text-anchor="middle" fill="#9da7b3" font-size="11">央行8000亿逆回购托底</text>
+<rect x="350" y="48" width="200" height="64" rx="10" fill="#1c2333" stroke="#ff4d4f"/>
+<text x="450" y="72" text-anchor="middle" fill="#ff4d4f" font-size="14" font-weight="700">最强主线（无）</text>
+<text x="450" y="93" text-anchor="middle" fill="#e6edf3" font-size="12">量子科技独苗</text>
+<text x="450" y="108" text-anchor="middle" fill="#9da7b3" font-size="11">防御白酒银行家电抱团</text>
+<rect x="640" y="88" width="200" height="64" rx="10" fill="#1c2333" stroke="#00b578"/>
+<text x="740" y="112" text-anchor="middle" fill="#00b578" font-size="14" font-weight="700">情绪周期</text>
+<text x="740" y="133" text-anchor="middle" fill="#e6edf3" font-size="12">涨停39 跌停67</text>
+<text x="740" y="148" text-anchor="middle" fill="#9da7b3" font-size="11">连板断层 高度5板</text>
+<rect x="60" y="468" width="200" height="64" rx="10" fill="#1c2333" stroke="#d29922"/>
+<text x="160" y="492" text-anchor="middle" fill="#d29922" font-size="14" font-weight="700">海内外共振</text>
+<text x="160" y="513" text-anchor="middle" fill="#e6edf3" font-size="12">今晚非农+下周议息</text>
+<text x="160" y="528" text-anchor="middle" fill="#9da7b3" font-size="11">美股量子暴涨映射</text>
+<rect x="640" y="468" width="200" height="64" rx="10" fill="#1c2333" stroke="#f0883e"/>
+<text x="740" y="492" text-anchor="middle" fill="#f0883e" font-size="14" font-weight="700">操作策略</text>
+<text x="740" y="513" text-anchor="middle" fill="#e6edf3" font-size="12">0-1成防守等三信号</text>
+<text x="740" y="528" text-anchor="middle" fill="#9da7b3" font-size="11">量子+算力超跌备选</text>
 </svg>
 </div>
 
-<!-- ============ 八、数据源口径 ============ -->
-<h2 id="s8"><span class="num">八</span>数据源与口径说明</h2>
-<div class="panel">
-<h3>数据源（全部实取）</h3>
-<table>
-<tr><th>数据</th><th>来源</th><th>口径</th></tr>
-<tr><td>指数行情</td><td>腾讯自选股 westock data_quote</td><td>上证 3641.17 -0.62%/深成 10895.08 -1.27%/创业板 2422.09 -1.72%/科创50 1388.23 +0.36%/上证50 2822.87 -0.34%/沪深300 4032.16 -0.68%/中证1000 6205.60 -1.74%/中证500 6531.28 -0.96%（11:30 实取）</td></tr>
-<tr><td>涨跌停/涨跌分布</td><td>财联社/界面/21财经/中财网/每经多源交叉</td><td>涨停 28~30/跌停 11~12，上涨 610-631/下跌 4564-4902，半日成交 1.30-1.31 万亿（放量 2627 亿）</td></tr>
-<tr><td>连板梯队</td><td>界面新闻 + 财联社 + 每经交叉</td><td>*ST瑞茂6板/华胜天成6天4板/格尔软件5天4板/电科网安5天3板/大唐电信3板</td></tr>
-<tr><td>板块热力</td><td>腾讯自选股 westock data_hot（board）</td><td>中国特化集团概念+7.14%居首/电子特气-6.02%/华为昇腾-0.69%/通信设备-2.32%</td></tr>
-<tr><td>龙虎榜（12-03）</td><td>腾讯自选股 westock data_lhb（机构席位 jg）</td><td>国盾量子机构买1.62亿/启明星辰1.92亿/数字认证2636万；中船特气机构卖9836万/多氟多卖1.55亿</td></tr>
-<tr><td>资金流向</td><td>财联社/智通财经交叉</td><td>早盘主力净流入半导体芯片/存储器/阿里概念，净流出国企改革-81亿/锂电池/华为产业链</td></tr>
-<tr><td>公告</td><td>巨潮资讯 hisAnnouncement/query（curl）</td><td>12-03~12-04 全量约 2558 条，关键词筛高辨识度</td></tr>
-<tr><td>热点/舆情</td><td>腾讯自选股 data_hot（news）+ 财联社/新华社/每经</td><td>量子科技/后量子密码/白酒/渔业板块热力与新闻</td></tr>
-</table>
-</div>
-<div class="panel">
-<h3>数据缺口（显式声明）</h3>
-<ul class="oplist">
-  <li>⚠️ <b>下午数据待收盘</b>：本页为午间半日复盘，指数/涨跌停/资金流为 11:30 上午数据，下午收盘数据待盘后补充。</li>
-  <li>⚠️ <b>当日龙虎榜</b>：12-04 当日龙虎榜盘后未出，以 12-03 机构席位口径代理。</li>
-  <li>⚠️ <b>首板精确首封时间</b>：午间分时级数据无法全量实取，甘特图为代表性重构，非交易所精确逐笔数据。</li>
-  <li>⚠️ <b>ETF 申赎</b>：核心宽基+行业 ETF 申赎数据未实取，以主力资金流向代理。</li>
-  <li>⚠️ <b>公告全量</b>：巨潮 pageSize 限 30 条/次，仅覆盖部分高辨识度公告样本。</li>
+<!-- ============ 数据源与免责 ============ -->
+<div class="footer">
+<h3 style="color:var(--txt2)">数据源与口径说明</h3>
+<ul>
+<li>指数行情：westock data_quote（8 指数 15:00 实取）。</li>
+<li>涨跌停/涨跌分布/成交额：westock data_changedist（涨停 39/跌停 67/上涨 460/下跌 5096/成交 2.02 万亿，实取）。</li>
+<li>板块热力/资金：westock data_hot（board/news）、新浪财经资金流向日评、国海/国信证券研报交叉。</li>
+<li>连板梯队/涨停详情：财联社、东方财富 Choice、淘股吧、证券时报·数据宝多源交叉。</li>
+<li>龙虎榜：12-03 机构席位（westock data_lhb + 证券时报），<span class="warn">12-04 当日盘后未出齐，用 12-03 代理。</span></li>
+<li>公告：巨潮资讯网 hisAnnouncement/query（深市，pageSize 实取 30 条）。</li>
+<li>微博热搜：weibo ajax 接口实取。</li>
 </ul>
-</div>
-<div class="panel">
-<h3>免责声明</h3>
-<div class="note">本复盘内容仅为个人复盘研究记录，基于公开数据整理，不构成任何投资建议。市场有风险，投资需谨慎。数据可能存在延迟或缺口，请以交易所及官方披露为准。</div>
-</div>
+<p style="margin-top:8px"><span class="warn">数据缺口声明</span>：① 12-04 当日龙虎榜盘后未出齐（用 12-03 代理）；② 首板精确首封时间甘特图未全量实取（代表性重构）；③ ETF 申赎用资金净流入代理；④ 收盘精确封板率以午间 47% 估算。</p>
 
-<div class="meta">MarketReview · 完整版日复盘 · 2026-12-04（周五）· 午间半日复盘 · 自动生成于 12:00</div>
+<h3 style="color:var(--txt2)">免责声明</h3>
+<p>本复盘页面基于公开数据整理，仅供个人复盘研究使用，不构成任何投资建议。A 股市场风险自担，据此操作盈亏自负。所有数据均可追溯至公开来源，如有错漏以交易所及证监会指定信息披露媒体为准。</p>
+</div>
 </div>
 
 <script>
-(function(){
-  var el=document.getElementById('radar');
-  if(!el || typeof echarts==='undefined') return;
-  var chart=echarts.init(el);
-  chart.setOption({
-    backgroundColor:'transparent',
-    radar:{
-      indicator:[
-        {name:'量能支撑',max:10},{name:'涨停质量',max:10},{name:'主线清晰度',max:10},
-        {name:'赚钱效应',max:10},{name:'情绪接力',max:10},{name:'游资活跃',max:10},
-        {name:'机构参与',max:10},{name:'外资态度',max:10},{name:'估值安全',max:10}
-      ],
-      axisName:{color:'#9aa7b4',fontSize:11},
-      splitArea:{areaStyle:{color:['rgba(88,166,255,0.02)','rgba(88,166,255,0.04)']}},
-      splitLine:{lineStyle:{color:'#2d333b'}},
-      axisLine:{lineStyle:{color:'#2d333b'}}
-    },
-    series:[{
-      type:'radar',
-      data:[{
-        value:[5,3,6,2,3,3,4,4,4],
-        name:'健康度',
-        areaStyle:{color:'rgba(240,68,68,0.25)'},
-        lineStyle:{color:'#f04444',width:2},
-        itemStyle:{color:'#f04444'}
-      }]
-    }]
-  });
-  window.addEventListener('resize',function(){chart.resize();});
-})();
+var radarChart = echarts.init(document.getElementById('radar'));
+radarChart.setOption({
+  backgroundColor:'transparent',
+  tooltip:{},
+  radar:{
+    indicator:[
+      {name:'量能支撑',max:10},{name:'涨停质量',max:10},{name:'主线清晰',max:10},
+      {name:'赚钱效应',max:10},{name:'情绪接力',max:10},{name:'游资活跃',max:10},
+      {name:'机构参与',max:10},{name:'外资态度',max:10},{name:'估值安全',max:10}
+    ],
+    radius:'65%',
+    axisName:{color:'#9da7b3',fontSize:11},
+    splitArea:{areaStyle:{color:['#161b22','#1c2333']}},
+    axisLine:{lineStyle:{color:'#2d333b'}},
+    splitLine:{lineStyle:{color:'#2d333b'}}
+  },
+  series:[{
+    type:'radar',
+    data:[{value:[4,2,2,1,2,3,3,3,6],name:'健康度',areaStyle:{color:'rgba(255,77,79,.25)'},lineStyle:{color:'#ff4d4f'},itemStyle:{color:'#ff4d4f'}}]
+  }]
+});
+
+var barChart = echarts.init(document.getElementById('bar'));
+barChart.setOption({
+  backgroundColor:'transparent',
+  grid:{left:40,right:20,top:20,bottom:30},
+  xAxis:{type:'category',data:['涨停','>7%','7~5%','5~2%','2~0%','平','0~2%','2~5%','5~7%','7%<','跌停'],axisLabel:{color:'#9da7b3',fontSize:10,rotate:30}},
+  yAxis:{type:'value',axisLabel:{color:'#9da7b3'},splitLine:{lineStyle:{color:'#2d333b'}}},
+  series:[{
+    type:'bar',
+    data:[
+      {value:39,itemStyle:{color:'#ff4d4f'}},
+      {value:15,itemStyle:{color:'#ff4d4f'}},
+      {value:24,itemStyle:{color:'#ff8a8b'}},
+      {value:119,itemStyle:{color:'#ffb3b4'}},
+      {value:263,itemStyle:{color:'#ffd4d5'}},
+      {value:26,itemStyle:{color:'#9da7b3'}},
+      {value:596,itemStyle:{color:'#a8e6cf'}},
+      {value:2356,itemStyle:{color:'#69d5a8'}},
+      {value:1478,itemStyle:{color:'#3ec98a'}},
+      {value:599,itemStyle:{color:'#00b578'}},
+      {value:67,itemStyle:{color:'#008f5f'}}
+    ],
+    barMaxWidth:26
+  }]
+});
+window.addEventListener('resize',function(){radarChart.resize();barChart.resize();});
 </script>
 </body>
 </html>
