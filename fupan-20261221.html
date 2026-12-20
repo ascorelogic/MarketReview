@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完整版日复盘 · 2026-12-21（周一）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2128; --card:#161b22;
+  --border:#30363d; --txt:#e6edf3; --txt2:#8b949e; --txt3:#6e7681;
+  --up:#f85149; --down:#3fb950; --accent:#58a6ff; --gold:#d29922;
+  --green:#3fb950; --orange:#f0883e; --purple:#bc8cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--txt2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{font-size:13px;color:var(--txt2);padding:5px 11px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--txt);background:var(--bg3);border-color:var(--border);text-decoration:none}
+nav .brand{font-weight:700;color:var(--txt);margin-right:6px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--border)}
+header h1{font-size:27px;font-weight:800;letter-spacing:.5px}
+header .sub{color:var(--txt2);margin-top:8px;font-size:14px}
+section{padding:26px 0;border-bottom:1px solid var(--border)}
+h2{font-size:21px;font-weight:700;margin-bottom:16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:16px;font-weight:700;margin:18px 0 10px;color:var(--gold)}
+h4{font-size:14.5px;font-weight:600;margin:12px 0 6px;color:var(--accent)}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.judge .item{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px}
+.judge .item .tag{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px}
+.judge .item.bear{border-left-color:var(--down)}
+.judge .item.bear .tag{color:var(--down)}
+.judge .item.warn{border-left-color:var(--orange)}
+.judge .item.warn .tag{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg3);font-weight:600;color:var(--txt2);white-space:nowrap}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+.hl{background:rgba(248,81,73,.12);color:#ff8b83;font-weight:600}
+.hlg{background:rgba(63,185,80,.10);color:#7ee787;font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:0 2px;font-weight:600}
+.b-up{background:rgba(248,81,73,.15);color:var(--up)}
+.b-down{background:rgba(63,185,80,.15);color:var(--down)}
+.b-gold{background:rgba(210,153,34,.18);color:var(--gold)}
+.b-blue{background:rgba(88,166,255,.16);color:var(--accent)}
+.b-purple{background:rgba(188,140,255,.16);color:var(--purple)}
+.chart{width:100%;height:340px;margin:10px 0}
+.chart-sm{height:260px}
+.verify .v{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+.verify .v:last-child{border-bottom:none}
+.verify .mark{flex-shrink:0;font-weight:800;font-size:15px;width:34px;text-align:center;padding-top:2px}
+.verify .ok{color:var(--down)}
+.verify .bad{color:var(--up)}
+.verify .half{color:var(--orange)}
+.mindmap{width:100%;overflow-x:auto}
+.disclaimer{font-size:12px;color:var(--txt3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:16px}
+.notice{font-size:12.5px;color:var(--txt2);background:var(--bg2);border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.hlword{color:var(--up);font-weight:700}
+footer{padding:24px 0;text-align:center;color:var(--txt3);font-size:12px}
+.tagline{color:var(--txt2);font-size:13px;margin:4px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+strong{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">MarketReview</span>
+    <a href="#s0">回测验真</a>
+    <a href="#s1">核心研判</a>
+    <a href="#s2">大盘宏观</a>
+    <a href="#s3">公告解读</a>
+    <a href="#s4">短线情绪</a>
+    <a href="#s5">机构趋势</a>
+    <a href="#s6">机会分析</a>
+    <a href="#s7">思维导图</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>完整版日复盘 · 2026-12-21（周一）</h1>
+    <div class="sub">盘前夜版（周日 22:00）· 结论前置 + 回测闭环 V4.4 · 深色主题 · 涨红跌绿</div>
+    <div class="tagline">本页为次日盘前准备，数据基准日 = 12-18（周五）收盘。数据源：腾讯自选股指数/涨跌停/板块热度/龙虎榜实取 + 东方财富/财联社/淘股吧/韭研公社收评交叉 + 巨潮资讯公告。周一开盘数据标注「待开盘」。</div>
+  </div>
+</header>
+
+<!-- ==================== 模块0：回测验真 ==================== -->
+<section id="s0">
+  <div class="wrap">
+    <h2>〇、回测验真（先看上周五判断对错，再看周一）</h2>
+    <p class="tagline">回看 <strong>12-18（周五）收盘完整复盘</strong> 的核心判断，逐条验真。诚实标注，不粉饰。</p>
+
+    <div class="verify">
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「维持 0-2 成防守、空仓不接飞刀、等三信号」——方向正确，上周五缩量退潮延续。</strong>12-18 收盘复盘把核心命题定为「退潮何时见底」，明确「跌停收敛至 10 内 + 成交重回 1.5 万亿 + 主线续板」三信号缺一不可。实际 12-18 收盘：涨停 57/跌停 22、成交 1.347 万亿（缩量 47 亿）、上涨占比仅 29%、最高板由 4 板（首开股份）压缩至 3 板（汇源通信/国光电器）。<strong>「高度断板 + 缩量 + 跌停未收敛」三信号依然缺位，0-2 成防守判断正确，避免在退潮末段追高被套。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「海南自贸区=最强主线、但须防政策主题一日游」——半兑现，海南最强但未扩散成建制主线。</strong>12-18 复盘把海南自贸定为当日最强主线（封关一周年 + 6 项出入境新政），同时明确「须等一进二换手晋级 + 次日续板确认」。实际海南自贸区 +4.64%、海南概念 +4.70%，9 股涨停（康芝药业 20cm、海马汽车 5天3板），确为当日最强方向。<strong>但结构上「无 10 亿级中军」（主线海南整体成交 152.53 亿，内部最大仅海马汽车 6.05 亿），是典型的「政策主题首日涨停潮」，而非机构资金确认的成建制主线，与复盘预警的「防一日游」完全吻合。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「网安中军被派发、主线让位」——连续验证，网安退潮坐实。</strong>12-18 复盘延续 12-17 判断，明确网安「中军被机构派发（电科网安净卖 1.97 亿）+ 龙头靠游资硬撑」是到顶前兆。实际 12-18 网络安全 <span class="down">-1.00%</span>，二六三（人气第 1 但主力净流出 6.03 亿）、思特奇 -1.55%、格尔软件 -3.82% 趋势破坏，盛邦安全 -3.47%。<strong>网安主线彻底退潮，让位海南自贸与防御方向，判断精准。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「电力防御成建制」——兑现，大连热电 6天4板但电力整体仅 +0.44% 无攻击性。</strong>12-18 复盘把电力防御（大连热电 6天4板）列为防御主线代表。实际大连热电封 6天4板、华电辽能涨停，但电力板块 +0.44%（热度第一靠「超超临界发电 +5.28 亿净流入」撑），是「防守避险」而非「进攻主线」。<strong>防御方向判断正确，但需认清这是退潮期的「避风港」而非「主升段」，仓位意义有限。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「不接高位算力/大消费/房地产飞刀」——连续命中，跌停重灾区精确。</strong>12-18 复盘明确避雷高位算力/旧题材、房地产、光伏。实际房地产（金科股份 5连跌停、绿地控股跌停、荣盛发展 -9.33%）、光伏（协鑫集成 3连跌停）、机器人/算力（华东重机 -6.67%、北特科技跌停、证通电子续跌）成跌停重灾区。<strong>「弃高位、买低位」纪律连续第 N 次兑现，退潮期回避类判断零失误。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「半导体/存储映射」——方向判断对，但上周五未再给出明确买入信号（正确）。</strong>12-18 复盘把隔夜「半导体/存储（美光财报）」列为映射观察方向但明确「力度高估、反噬」。实际 12-18 半导体 <span class="down">-0.09%</span>、元件 -2.34%，美光财报后美股存储股反而大跌（美光 -6.22%、闪迪 -4.38%），映射彻底落空。<strong>「外盘映射打折评估」的方法论在上周五美股收盘后被二次验证——12-19 美东收盘存储股继续大跌、费半仅 +0.14%，映射逻辑已失效，A 股未追高是对的。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「主升浪候选观察池：海南/电力/端侧AI」——方向对但全属「观察」未给重仓信号（保守正确）。</strong>12-18 复盘给出观察池（海南自贸/电力防御/端侧AI），但均标注「须等一进二换手 + 次日续板确认」，未给重仓信号。实际端侧 AI 国光电器 9天5板成情绪总龙（但换手 12.1% 封单仅 0.35 亿，无攻击性），海南无中军。<strong>在退潮末段「只观察不重仓」的纪律避免了被政策主题一日游反噬，方向对、节奏对。</strong></div>
+      </div>
+    </div>
+
+    <div class="notice"><strong>回测小结：</strong>12-18 复盘判断命中率较高——「0-2成防守/不接飞刀」救命级兑现、「网安中军派发」连续坐实、「海南自贸防一日游」预警精确（无 10 亿级中军印证）、「外盘映射打折」方法论被隔夜美股存储股大跌二次验证。主要偏差一条：<strong>「海南自贸」虽识别为最强方向，但低估了其「纯政策主题、无中军、无攻击性」的本质</strong>——这是退潮期的「情绪脉冲」而非「主升段起点」。<strong>核心教训：①退潮期最强方向若无「10 亿级中军承接 + 机构席位确认」，一律视为「政策主题脉冲」而非主线，只观察不参与；②隔夜美股映射在 A 股缩量环境已彻底失效（存储股美股大跌、费半仅 +0.14%），外盘只能看「趋势共振」不能看「单日映射」；③高度断板（4→3板）+ 缩量 + 跌停未收敛三信号齐备 = 退潮未出清，周一核心命题仍是「何时见底」。</strong></div>
+  </div>
+</section>
+
+<!-- ==================== 模块1：核心研判 ==================== -->
+<section id="s1">
+  <div class="wrap">
+    <h2>★ 核心研判（结论前置 · 盘前夜）</h2>
+    <div class="judge">
+      <div class="item"><div class="tag">① 情绪温度</div>「缩量退潮末段、高度断板、情绪混沌」。12-18 收盘涨停 50（封死口径，触及口径 57）/跌停 20-22、最高板由 4 板（首开股份）压缩至 3 板（汇源通信/国光电器）、连板仅 10 只、晋级率降至 20.8-25%、炸板率 25-31%、上涨占比仅 29%。<strong>情绪温度定档：退潮降温中的「混沌期」——无一致进攻主线，海南自贸/电力/旅游/可控核聚变散点抱团，机器人/算力/半导体退潮。赚钱效应弱、接力意愿低。</strong></div>
+      <div class="item bear"><div class="tag">② 周期位置</div>缩量退潮末段、<strong>冰点拐点仍未确认</strong>。沪指 3619.74 +0.10%（冲高 3641 后回落）、成交 1.347 万亿（缩量 47 亿、连续地量）、涨停 57/跌停 22（跌停未收敛至 10 内）、上涨占比 29%。<strong>「高度断板（4→3板）+ 缩量地量 + 跌停未收敛」三特征齐备，拐点未确认，退潮未出清，周一仍是「何时见底」的等待窗口。</strong></div>
+      <div class="item"><div class="tag">③ 最强主线</div><span class="up">海南自贸区 = 上周五最强</span>（封关一周年 + 6 项出入境新政，+4.64%、9 股涨停、海马汽车 5天3板），<strong>但无 10 亿级中军（主线整体成交 152.53 亿、内部最大仅 6.05 亿）= 纯政策主题脉冲，非成建制主线</strong>。次=<span class="up">电力防御</span>（大连热电 6天4板、华电辽能、超超临界发电净流入 5.28 亿）+<span class="up">可控核聚变</span>（中广核技 2连板）+<span class="up">旅游/免税</span>（峨眉山A/西安饮食）。</div>
+      <div class="item"><div class="tag">④ 最高标</div><span class="up">国光电器 9天5板</span>（端侧AI情绪总龙，封单 0.35 亿偏薄）、<span class="up">诚邦股份 9天5板</span>（芯片）、<span class="up">电子城 7天4板</span>、<span class="up">大连热电 6天4板</span>（电力）、<span class="up">海马汽车 5天3板</span>（海南）。<strong>高度较 12-17「二六三 8天6板」继续回落，最高板由 4 板断板压缩至 3 板，高度断板是情绪退潮的硬信号，靠国光电器单一个股带动、板块接力极弱。</strong></div>
+      <div class="item warn"><div class="tag">⑤ 连板梯队</div>连板梯队塌缩：3 板 2 只（汇源通信/国光电器）、2 板 8 只（海能达/茂硕电源/粤宏远A/中广核技/海洋王/三星新材/三羊马/太极股份）、首板约 40 只。晋级率仅 20.8-25%（较 12-17 的 40% 腰斩）、炸板 17-20 股、炸板率 25-31%。<strong>「昨日连板 +2.93%/昨日涨停 +1.97%」显示接力虽弱回升，但高度断板（4→3板）+ 晋级率腰斩 = 退潮末段典型特征，短线生态极差。</strong></div>
+      <div class="item"><div class="tag">⑥ 资金主力</div>主力资金<span class="up">「抱防御（电力/银行/旅游）+ 政策主题（海南）+ 可控核聚变，弃前期主线（机器人/算力/半导体）」</span>：龙虎榜净买前五=康强电子 +2.58 亿、东信和平 +1.83 亿、荣联科技 +1.82 亿、顺灏股份 +1.81 亿、西安饮食 +1.47 亿；净卖前二=冰轮环境 -2.58 亿、二六三 -1.26 亿。<strong>属「政策主题 + 防御抱团」的存量高切低，成交 1.347 万亿缩量 = 存量博弈，增量资金持续缺失。</strong></div>
+      <div class="item bear"><div class="tag">⑦ 最大隐患</div>①成交 1.347 万亿连续地量、增量资金缺失，退潮未出清；②高度断板（4→3板）+ 晋级率腰斩至 20.8%，短线生态极差；③海南自贸「纯政策主题、无中军、无攻击性」，防一日游；④机器人/算力/半导体前期主线集体退潮（北特科技跌停、华东重机 -6.67%、证通电子续跌），老主线情绪未出清；⑤房地产/光伏跌停潮延续（金科股份 5连跌停、协鑫集成 3连跌停）。</div>
+      <div class="item"><div class="tag">⑧ 明日策略</div><strong>维持 0-2 成防守，空仓等待为主。</strong>核心命题：退潮何时见底。观察三信号：①跌停家数收敛至 10 内（12-18 为 22）②成交重回 1.5 万亿上方放量 ③出现「10 亿级中军 + 机构席位确认」的成建制主线。满足前不抢反弹，仅对「有产业硬催化 + 有业绩支撑」的方向极小仓试错，不接高位算力/大消费/房地产/机器人飞刀。</div>
+      <div class="item"><div class="tag">⑨ 主升浪候选（观察池）</div>隔夜美股 AI 链续强（Anthropic +12.78% 市值破 2 万亿、英伟达 +2.50%、特斯拉 +4.6%、网络安全 CrowdStrike/飞塔 +5%）——<strong>关注周一「网安（隔夜美股网安大涨映射）+ 算力/AI应用（Anthropic 映射）」是否借外盘情绪企稳</strong>，但须清醒：外盘映射在 A 股缩量环境已失效，仅作情绪参考；真正的拐点仍看 A 股自身三信号。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块2：大盘宏观 ==================== -->
+<section id="s2">
+  <div class="wrap">
+    <h2>一、大盘宏观</h2>
+
+    <div class="card">
+      <h3>指数梯度（12-18 收盘）</h3>
+      <table>
+        <tr><th>指数</th><th>点位</th><th>涨跌幅</th><th>定位</th></tr>
+        <tr><td>上证指数</td><td>3619.74</td><td class="up">+0.10%</td><td>微涨，冲高3641后回落，权重托底</td></tr>
+        <tr><td>深证成指</td><td>10722.55</td><td class="down">-0.84%</td><td>午后跳水，映射反噬</td></tr>
+        <tr><td>创业板指</td><td>2338.39</td><td class="down">-1.19%</td><td>领跌，高开1.32%后翻绿</td></tr>
+        <tr><td>上证50</td><td>2779.52</td><td class="up">+0.26%</td><td>权重抗跌（银行/大行托底）</td></tr>
+        <tr><td>科创50</td><td>1343.90</td><td class="up">+0.28%</td><td>微涨，半导体映射打折</td></tr>
+        <tr><td>沪深300</td><td>3990.59</td><td class="down">-0.05%</td><td>微跌</td></tr>
+        <tr><td>中证500</td><td>6477.39</td><td class="down">-0.90%</td><td>中小盘杀跌</td></tr>
+        <tr><td>中证1000</td><td>6130.40</td><td class="down">-1.17%</td><td>小盘领跌，杀跌最重</td></tr>
+      </table>
+      <div class="chart" id="idxChart"></div>
+      <p class="tagline">「隔夜外盘逼空高开、午后震荡走弱」的缩量跳水延续：12-18 沪指 +0.10%（冲高 3641 回落 3619）、深成 -0.84%、创业板 -1.19% 领跌、中证1000 -1.17%。上涨占比仅 29%、跌停 22 家。<strong>「高开低走缩量」+「权重抗跌、越小越跌」= 增量资金缺失、退潮未出清，海南自贸政策主题与防御抱团是仅存的结构性机会，无攻击性主线。</strong></p>
+    </div>
+
+    <div class="grid grid2">
+      <div class="card">
+        <h3>量能与宽度</h3>
+        <ul>
+          <li><strong>成交 1.347 万亿</strong>，较上日 <span class="down">缩量 47 亿</span>（连续地量，仅 5 日均量 97%、10 日均量 90.5%）。</li>
+          <li><strong>上涨 1631（29%）/ 下跌 3726 / 平 226</strong>，宽度极弱，午后杀跌。</li>
+          <li>涨停 57 家（触及口径）/ 跌停 22 家，封死口径涨停 50、跌停 20-22。</li>
+          <li><strong>缩量退潮</strong>：指数靠银行/电力/海南防御撑住，机器人/算力/半导体成片补跌。</li>
+          <li>市场画像评分 20.68（偏弱）：量能「缩量下跌」、情绪「中性偏弱」、趋势「疲弱」、防御为主。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>板块涨跌（东财二级/概念）</h3>
+        <table>
+          <tr><th>涨幅居前</th><th>涨幅</th></tr>
+          <tr><td>海南自贸区</td><td class="up">+4.64%</td></tr>
+          <tr><td>海南概念</td><td class="up">+4.70%</td></tr>
+          <tr><td>旅游及景区</td><td class="up">+2.66%</td></tr>
+          <tr><td>航运港口</td><td class="up">+1.41%</td></tr>
+          <tr><td>饮料乳品</td><td class="up">+1.12%</td></tr>
+          <tr><td>国有大型银行Ⅱ</td><td class="up">+1.05%</td></tr>
+          <tr><th>跌幅居前</th><th>跌幅</th></tr>
+          <tr><td>电机Ⅱ</td><td class="down">-2.73%</td></tr>
+          <tr><td>元件</td><td class="down">-2.34%</td></tr>
+          <tr><td>汽车零部件</td><td class="down">-2.21%</td></tr>
+          <tr><td>人形机器人</td><td class="down">-2.09%</td></tr>
+          <tr><td>通信设备</td><td class="down">-1.99%</td></tr>
+          <tr><td>AI应用</td><td class="down">-1.73%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>健康度九维（雷达）</h3>
+      <div class="chart chart-sm" id="healthChart"></div>
+      <p class="tagline">量能支撑弱（1.347万亿缩量）、涨停质量中（涨停50/跌停22、炸板率25-31%）、主线清晰度弱（海南自贸无中军=政策脉冲）、赚钱效应弱（上涨29%）、情绪接力弱（高度断板4→3板+晋级率腰斩）。整体健康度较 12-17 继续走弱，退潮末段、混沌期特征，海南政策主题局部回暖但无攻击性，前期主线（机器人/算力/半导体）集体退潮。</p>
+    </div>
+
+    <div class="card">
+      <h3>下周股市日历（核心事件）</h3>
+      <table>
+        <tr><th>时间</th><th>事件</th><th>概念标签</th></tr>
+        <tr><td>12-18（上周五）</td><td>海南自贸港封关运作一周年 + 国家移民管理局 6 项出入境新政（新增 20 国免签入境海南）</td><td class="badge b-up">海南自贸/免税</td></tr>
+        <tr><td>12-19（美东）</td><td>Anthropic 市值突破 2 万亿美元、12-21 纳入纳斯达克100；隔夜网安股 CrowdStrike/飞塔/Okta 涨超 5%</td><td class="badge b-blue">AI算力/网络安全</td></tr>
+        <tr><td>12-18（美东）</td><td>美光 Q2 指引中值 680 亿略超预期但存储股大跌（美光 -6.22%）</td><td class="badge b-down">存储（映射失效）</td></tr>
+        <tr><td>12-21（周一）</td><td>Anthropic 正式纳入纳斯达克100（全球AI竞争格局升级）</td><td class="badge b-blue">AI算力/应用</td></tr>
+        <tr><td>2027-01-06~09</td><td>CES 2027（宇树/智元等人形机器人集中参展）</td><td class="badge b-up">机器人</td></tr>
+        <tr><td>持续</td><td>中美经贸安排延期两个月、临时关税暂停维持至 2027-01-10；对华 20% 关税草案仍在流程中</td><td class="badge b-gold">贸易/宏观</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块3：公告解读 ==================== -->
+<section id="s3">
+  <div class="wrap">
+    <h2>二、公告解读（12-18 收盘后巨潮全量）</h2>
+    <p class="tagline">巨潮资讯 12-18~12-19 全量采样（深沪 column 返回趋同，按关键词筛高辨识度公告，total=2711 条）。</p>
+
+    <h3>① 投资签约 / 重大合同</h3>
+    <ul>
+      <li><span class="hlword">东阳光</span>：<b>全资子公司拟签署液冷业务合同暨关联交易（修订版）</b>——数据中心液冷方向，呼应算力散热产业链，可作 AI 算力硬件配套观察。</li>
+      <li><span class="hlword">海航控股</span>：<b>拟购买 3 架飞机、飞机发动机、航材、海航货运股权等系列关联交易</b>——航空资产整合 + 货运布局，海南自贸区航运物流链标的，呼应海南主题。</li>
+    </ul>
+
+    <h3>② 融资 / 定增 / 重组</h3>
+    <ul>
+      <li><span class="hlword">珠免集团</span>：<b>重大资产重组进展公告</b>——免税龙头重组推进，直接呼应海南自贸/免税主线。</li>
+      <li><span class="hlword">银河微电</span>：<b>现金收购上海陆芯电子科技有限公司控制权并对其增资</b>——半导体功率器件并购，可作半导体并购重组主题观察。</li>
+      <li><span class="hlword">宁波能源</span>：<b>收购参股公司控股权 + 参与竞买阜南/宝泉岭齐耀新能源股权及债权</b>——能源资产整合，电力防御方向。</li>
+    </ul>
+
+    <h3>③ 增持 / 回购（护盘信号）</h3>
+    <ul>
+      <li><span class="hlword">深科达</span>：<b>以集中竞价方式回购股份的回购报告书</b>——回购护盘信号。</li>
+      <li><span class="hlword">晶澳科技</span>：<b>回购股份前十名股东持股情况 + 晶澳转债预计触发转股价格修正提示</b>——光伏龙头回购护盘，但光伏退潮中护盘力度有限。</li>
+    </ul>
+
+    <h3>④ 经营业绩 / 其他重要</h3>
+    <ul>
+      <li><span class="hlword">江淮汽车</span>：<b>关于相关事项的说明公告</b>——回应「芯片产自中国台湾」舆情（特朗普言论），汽车链舆情风险提示。</li>
+      <li><span class="hlword">*ST仕净</span>：<b>收到《行政处罚决定书》暨退市风险提示公告</b>——退市风险，坚决避雷。</li>
+      <li><span class="hlword">维信诺</span>：<b>向合肥建曙定向永续债权融资暨关联交易</b>——OLED 面板融资，消费电子链。</li>
+    </ul>
+
+    <div class="notice">公告小结：<strong>珠免集团重大资产重组进展</strong> 和 <strong>海航控股系列资产整合</strong> 是本周五收盘后与海南自贸/免税主线最直接呼应的公告；<strong>银河微电收购上海陆芯电子（半导体并购）</strong> 和 <strong>东阳光液冷合同</strong> 是算力/半导体产业链信号。<strong>关键提示：公告面「增持回购护盘信号仍弱」（深科达/晶澳科技，晶澳为退潮光伏），对应盘面缩量退潮、观望情绪；主线催化仍主要来自政策面（海南自贸）与海外（Anthropic/网安映射），公告面无「产业级大额订单」级硬催化。</strong></div>
+  </div>
+</section>
+
+<!-- ==================== 模块4：短线情绪 ==================== -->
+<section id="s4">
+  <div class="wrap">
+    <h2>三、短线情绪及个股发现</h2>
+
+    <div class="card">
+      <h3>涨停 / 跌停 / 连板梯队</h3>
+      <ul>
+        <li>涨停 <span class="up">50 家</span>（封死口径，触及口径 57）/ 跌停 <span class="down">20-22 家</span>，炸板 17-20 股、炸板率 25-31%（较 12-17 的 36% 改善但连板晋级率腰斩）。</li>
+        <li><strong>连板梯队（高度断板 4→3板、晋级率腰斩至 20.8%）</strong>：</li>
+      </ul>
+      <table>
+        <tr><th>板数</th><th>标的</th><th>方向</th></tr>
+        <tr><td>9天5板</td><td class="up">国光电器</td><td>端侧AI情绪总龙（封单0.35亿偏薄）</td></tr>
+        <tr><td>9天5板</td><td class="up">诚邦股份</td><td>芯片</td></tr>
+        <tr><td>7天4板</td><td class="up">电子城</td><td>芯片/地产</td></tr>
+        <tr><td>6天4板</td><td class="up">大连热电</td><td>电力（成建制）</td></tr>
+        <tr><td>5天3板</td><td class="up">海马汽车</td><td>海南自贸</td></tr>
+        <tr><td>3 板</td><td class="up">汇源通信 / 国光电器</td><td>光纤 / 端侧AI</td></tr>
+        <tr><td>2 板</td><td>海能达 / 茂硕电源 / 粤宏远A / 中广核技 / 海洋王 / 三星新材 / 三羊马 / 太极股份</td><td>量子/应急通信、机器人电源、机器人、可控核聚变、算力网</td></tr>
+        <tr><td>首板</td><td>康芝药业(20cm)/ 凯撒旅业 / 双成药业 / 海峡股份 / 欣龙控股 / 海汽集团 / 海南发展 / 海南海药 / 峨眉山A / 西安饮食 / 华电辽能 / 梅雁吉祥等</td><td>海南自贸 + 旅游 + 电力防御</td></tr>
+      </table>
+      <div class="notice"><strong>情绪链特征：</strong>「退潮末段、高度断板、混沌期」——国光电器 9天5板成情绪总龙但封单薄（0.35 亿）、首开股份昨 4连板今炸板未回封（+6.59% 换手 41.53% 放巨量）= 高度断板负反馈。<strong>跌停集中房地产/光伏/机器人/算力（金科股份 5连跌停、协鑫集成 3连跌停、北特科技跌停、*ST发展 7连跌停），涨停集中海南自贸/旅游/电力/可控核聚变。</strong>资金「弃前期主线、抱政策主题+防御」，短线生态极差，不接飞刀。</div>
+    </div>
+
+    <div class="card">
+      <h3>龙虎榜 / 主力资金（12-18 当日）</h3>
+      <p class="tagline">12-18 当日龙虎榜主力净买榜实取（jg/yzb/yyb 机构席位盘后空，历史规律一致），净买前五：康强电子 +2.58 亿、东信和平 +1.83 亿、荣联科技 +1.82 亿、顺灏股份 +1.81 亿、西安饮食 +1.47 亿；净卖前二：冰轮环境 -2.58 亿、二六三 -1.26 亿。</p>
+      <table>
+        <tr><th>主力净流入前列（龙虎榜）</th><th>净买额</th><th>主力净流出前列</th><th>净卖额</th></tr>
+        <tr><td class="up">康强电子（半导体/引线框架）</td><td>+2.58 亿</td><td class="down">冰轮环境</td><td>-2.58 亿</td></tr>
+        <tr><td class="up">东信和平（数字经济/后量子密码）</td><td>+1.83 亿</td><td class="down">二六三（网安）</td><td>-1.26 亿</td></tr>
+        <tr><td class="up">荣联科技（华为算力/数据安全）</td><td>+1.82 亿</td><td class="down">华东重机（算力）</td><td>-6.72 亿</td></tr>
+        <tr><td class="up">顺灏股份 / 西安饮食</td><td>+1.81 亿 / +1.47 亿</td><td class="down">证通电子（算力）</td><td>-5.95 亿</td></tr>
+      </table>
+      <p class="tagline"><strong>领先信号解读：</strong>①龙虎榜净买集中在「半导体（康强电子）+ 数据安全/算力（东信和平/荣联科技）+ 消费（西安饮食）」，净卖集中在「算力老龙（华东重机/证通电子/二六三）」，仍是存量高切低；②康强电子净买 2.58 亿全场第一（深股通 1.05 亿 + 机构 3930 万）是唯一「机构真金白银」确认的标的，但属半导体低位补涨而非新主线；③电力防御（超超临界发电净流入 5.28 亿）与海南自贸（9 股涨停）是散点抱团，无中军承接。</p>
+    </div>
+
+    <div class="card">
+      <h3>情绪流选股（2 只代表 + 盘口应对）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>盘口应对</th><th>止盈/止损</th></tr>
+        <tr><td class="up">康强电子（002119）</td><td>半导体/引线框架，龙虎榜净买 2.58 亿全场第一（深股通+机构双确认），唯一机构真金白银标的</td><td>回踩 5 日线低吸，看半导体低位补涨持续性，不追涨停</td><td>止盈 +15% / 止损 -7%</td></tr>
+        <tr><td class="up">大连热电（600719）</td><td>电力防御成建制龙头（6天4板），电改+供暖季催化，退潮期避风港</td><td>回踩 5 日线低吸，看电力防御持续性，不追高</td><td>止盈 +15% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>避雷/兑现监控：</strong>① 高位算力/旧题材（华东重机 -6.67%、证通电子续跌、二六三净卖 1.26 亿）；② 房地产（金科股份 5连跌停、绿地控股跌停、荣盛发展 -9.33%）；③ 光伏（协鑫集成 3连跌停、晶澳科技回购护盘但退潮）；④ 机器人（北特科技跌停、鸣志电器异常波动）；⑤ 首开股份（4连板炸板高度断板负反馈）；⑥ *ST仕净（行政处罚+退市风险，坚决避雷）；⑦ 海南自贸「政策主题脉冲、无中军」防一日游。</div>
+    </div>
+
+    <div class="card">
+      <h3>首板分析（封板时间 · 收盘口径）</h3>
+      <p class="tagline">收盘首封时间按「一字板 / 早盘快速封板 / 盘中拉升 / 午后」节奏重构（首封逐笔时间未全量实取，显式声明）。</p>
+      <h4>一字板（单独列出）</h4>
+      <p>海能达（2连板，09:25 一字涨停未开板，换手仅 1.70%、封单 2.97 亿，量子科技/应急通信/AI专网）；国光电器（3连板竞价涨停，09:25 一字封板，端侧AI情绪总龙）。</p>
+      <h4>非一字板（按首封时间从早到晚）</h4>
+      <table>
+        <tr><th>时段</th><th>涨停标的</th><th>封住/炸板</th></tr>
+        <tr><td>开盘快速封板</td><td>汇源通信（09:30:03 秒封，3板）、粤宏远A（09:30:03）、中广核技（09:30:09，2板）</td><td class="hl">汇源通信3次开板回封（换手24.96%分歧大）</td></tr>
+        <tr><td>早盘（10:00 前）</td><td>康芝药业（20cm）、凯撒旅业 / 双成药业 / 海南发展 / 海峡股份 / 欣龙控股（海南10cm）</td><td class="hl">部分炸板/回封（海南批量涨停）</td></tr>
+        <tr><td>盘中拉升（10:00-14:00）</td><td>太极股份（10:50:18 首封，2板，全天开板4次13:34回封）、三羊马（10:24:39）、海马汽车（5天3板）、巨轮智能</td><td class="hlg">封住为主（海南/算力网/机器人）</td></tr>
+        <tr><td>午后（14:00-15:00）</td><td>峨眉山A / 西安饮食（旅游，西安饮食成交15.96亿+龙虎榜1.47亿）、华电辽能 / 梅雁吉祥（电力）</td><td class="hl">午后异动/部分未封住</td></tr>
+      </table>
+      <p class="tagline">首板集中在「海南自贸（9股）+ 旅游（峨眉山A/西安饮食）+ 电力防御（华电辽能/梅雁吉祥）+ 可控核聚变（中广核技）」。海南自贸封板质量最高（早盘快速封板、批量涨停），但康芝药业 20cm 炸板、太极股份全天开板 4 次、首开股份 4连板炸板显示高位分歧严重。<strong>首板资金流向 = 政策硬催化（海南封关一周年）+ 防御方向（电力/旅游）+ 散点题材（可控核聚变/量子），印证「退潮期资金只认政策催化 + 防御抱团」，无攻击性主线。</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块5：机构趋势 ==================== -->
+<section id="s5">
+  <div class="wrap">
+    <h2>四、机构趋势及趋势选股</h2>
+
+    <div class="card">
+      <h3>主力资金 / 机构席位</h3>
+      <ul>
+        <li><strong>机构参与度</strong>：12-18 当日龙虎榜机构席位（jg）盘后空（历史规律），以主力净买榜 + 深股通席位代理。机构「做防御、避高位」，康强电子（深股通 1.05 亿 + 机构 3930 万）是唯一机构真金白银确认标的。</li>
+        <li><strong>资金性质</strong>：游资抱团政策主题高标（海马汽车 5天3板、康芝药业 20cm），机构配置银行/电力防御（国有大行 +1.05%、超超临界发电净流入 5.28 亿），量化在机器人/算力/半导体换手派发（北特科技跌停、华东重机 -6.67%、证通电子 -5.95 亿净卖）。</li>
+        <li><strong>资金流向（当日）</strong>：净流入海南自贸区 +4.64%、银行 +0.46%、旅游 +2.66%、电力 +0.44%；净流出元件 -2.34%、华为机器人 -4.41%、汽车零部件 -2.21%、通信设备 -1.99%。<strong>「弃前期主线，抱政策主题+防御」的存量高切低，成交 1.347 万亿缩量 = 存量博弈。</strong></li>
+        <li><strong>政策</strong>：海南自贸港封关运作一周年 + 国家移民管理局 6 项出入境新政；Anthropic 市值破 2 万亿（12-21 纳入纳斯达克100）；美光 Q2 指引略超预期但存储股大跌。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>核心宽基 + 行业 ETF 申赎（资金净流入代理）</h3>
+      <ul>
+        <li>核心宽基：上证50 +0.26% 抗跌（银行/权重托底）、科创50 +0.28%（半导体映射打折）、中证1000 -1.17% 领跌；宽基 ETF 护盘但指数仍缩量，属护盘而非增量。</li>
+        <li>行业方向：海南自贸/旅游/电力/银行相关 ETF 获资金流入；半导体/机器人/元件相关 ETF 净流出。<span class="down">资金从「前期主线（半导体/机器人）」切向「海南自贸政策主题 + 防御」，但缩量说明是存量高切低，退潮未结束。</span></li>
+        <li>跨境方向：纳指生物科技、美股等跨境 ETF 走强（美股三连涨映射），但属隔夜情绪传导，A 股本土主线未起。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>趋势选股（2 只趋势股 + 操作表）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>操作</th><th>止盈/止损</th></tr>
+        <tr><td class="up">康强电子（002119）</td><td>半导体/引线框架，龙虎榜净买 2.58 亿全场第一（深股通+机构双确认），低位补涨趋势候选</td><td>回踩 5 日线低吸，看半导体低位持续性，不追涨停</td><td>止盈 +15% / 止损 -7%</td></tr>
+        <tr><td class="up">大连热电（600719）</td><td>电力防御成建制龙头，6天4板，电改+供暖季催化，防御趋势候选</td><td>回踩 10 日线低吸，看电力防御持续性</td><td>止盈 +15% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>趋势逻辑：</strong>康强电子 = 「半导体低位 + 机构真金白银确认（龙虎榜净买 2.58 亿全场第一）」；大连热电 = 「电力防御成建制龙头 + 6天4板 + 电改/供暖季」。均属「低位 + 防御」方向，退潮末段只观察不重仓，等跌停收敛+放量确认，且需防海南政策主题一日游。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块6：机会分析 ==================== -->
+<section id="s6">
+  <div class="wrap">
+    <h2>五、机会分析及仓位建议</h2>
+
+    <div class="card">
+      <h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
+      <table>
+        <tr><th>方向</th><th>舆情热度</th><th>预期差</th><th>结论</th></tr>
+        <tr><td class="up">网络安全（隔夜映射）</td><td>中高（美股 CrowdStrike/飞塔/Okta 涨超5%）</td><td>中（外盘映射在A股缩量环境已失效，仅情绪参考）</td><td>观察周一网安低位（广和通/东信和平/三未信安），不追高标（二六三净卖1.26亿已派发）</td></tr>
+        <tr><td class="up">AI算力/应用（Anthropic映射）</td><td>高（Anthropic市值破2万亿+12-21纳指100）</td><td>中（隔夜美股AI链续强，但A股算力仍在退潮）</td><td>荣联科技（龙虎榜+1.82亿）观察，但华为算力老龙（华东重机/证通电子）仍净卖，不接飞刀</td></tr>
+        <tr><td class="up">海南自贸区</td><td>高（上周五最强主线）</td><td>中（封关一周年+新政，但无中军防一日游）</td><td>观察海马汽车/海峡股份，须等一进二换手晋级+次日续板</td></tr>
+        <tr><td class="up">电力防御</td><td>中高</td><td>中（电改+供暖季+超超临界发电净流入5.28亿）</td><td>大连热电6天4板/华电辽能，防御主线相对稳</td></tr>
+        <tr><td class="down">半导体/存储</td><td>中（美光映射）</td><td>高（映射反噬，存储股美股大跌）</td><td>美光-6.22%/闪迪-4.38%映射彻底失效，只做低位补涨（康强电子）不追高</td></tr>
+        <tr><td class="down">机器人/房地产/光伏</td><td>低（跌停潮）</td><td>高（退潮确认）</td><td>北特科技跌停/金科股份5连跌停/协鑫集成3连跌停，坚决回避</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>② 核心题材脉络梳理（按产业链环节）</h3>
+      <table>
+        <tr><th>环节</th><th>核心标的</th><th>卡位</th></tr>
+        <tr><td>海南自贸（交运）</td><td class="up">海峡股份 / 海汽集团 / 海航控股</td><td>涨停，封关一周年核心受益（海航系列资产整合公告）</td></tr>
+        <tr><td>海南自贸（本地消费/汽车）</td><td class="up">海马汽车 / 海南发展 / 欣龙控股</td><td>5天3板 / 涨停</td></tr>
+        <tr><td>海南自贸（医药/免税）</td><td>康芝药业（20cm）/ 凯撒旅业 / 双成药业 / 海南海药 / 珠免集团</td><td>20cm 涨停 / 涨停 / 免税重组进展</td></tr>
+        <tr><td>电力防御</td><td class="up">大连热电 / 华电辽能 / 梅雁吉祥</td><td>6天4板 / 涨停</td></tr>
+        <tr><td>半导体低位</td><td class="up">康强电子 / 东信和平 / 银河微电</td><td>龙虎榜净买2.58亿第一 / 并购</td></tr>
+        <tr><td>旅游/免税</td><td>峨眉山A / 西安饮食 / 海南机场</td><td>涨停 / 涨超5%</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>③ 最强板块辨识度定位表</h3>
+      <table>
+        <tr><th>定位</th><th>股票</th><th>周五状态</th><th>周一看点</th></tr>
+        <tr><td>一字先锋</td><td class="up">海能达 / 国光电器</td><td>09:25一字 / 3连板竞价涨停</td><td>量子/AI专网、端侧AI先锋，封单最厚</td></tr>
+        <tr><td>中军</td><td class="up">康强电子 / 荣联科技</td><td>龙虎榜净买2.58亿第一 / +1.82亿</td><td>半导体低位、华为算力/数据安全，唯一机构确认</td></tr>
+        <tr><td>异动标杆</td><td class="up">康芝药业 / 大连热电</td><td>20cm炸板又封 / 6天4板</td><td>海南医药弹性 / 电力防御成建制</td></tr>
+        <tr><td>临近异动高标</td><td>国光电器 / 汇源通信</td><td>9天5板 / 3连板</td><td>端侧AI情绪总龙 / 光纤，防断板</td></tr>
+        <tr><td>潜在弹性梯队</td><td>凯撒旅业 / 双成药业 / 海南海药 / 珠免集团</td><td>涨停 / 免税重组</td><td>海南自贸/免税低位弹性</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>④ 仓位建议（仓位档位循环表）</h3>
+      <table>
+        <tr><th>情绪周期位置</th><th>仓位档位</th><th>操作</th></tr>
+        <tr><td>缩量退潮末段（当前）</td><td class="down">0-2 成防守</td><td>空仓等待为主，不接飞刀，极小仓试错政策催化+防御方向</td></tr>
+        <tr><td>冰点拐点向上</td><td class="up">3-5 成做多</td><td>跌停收敛+放量+主线续板确认后上主升</td></tr>
+        <tr><td>主升加速</td><td class="up">5-7 成进攻</td><td>持主线龙头，留现金防分化</td></tr>
+        <tr><td>情绪高潮</td><td class="down">开始减仓</td><td>兑现利润，降低风险敞口</td></tr>
+        <tr><td>高潮拐点向下</td><td class="down">清仓等待</td><td>空仓等冰点</td></tr>
+      </table>
+      <div class="notice"><strong>当前结论：缩量退潮末段，维持 0-2 成防守。</strong>核心命题=退潮何时见底。观察三信号：①跌停家数收敛至 10 内（12-18 为 22）②成交重回 1.5 万亿上方放量 ③出现「10 亿级中军 + 机构席位确认」的成建制主线。满足前不抢反弹，仅对「有产业硬催化 + 有业绩支撑」的方向（康强电子/大连热电防御）极小仓试错，不接高位算力/大消费/房地产/机器人飞刀。</div>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 明日操作清单</h3>
+      <ul>
+        <li><strong>不接飞刀</strong>：高位算力/旧题材（华东重机/证通电子/二六三）、房地产（金科股份/绿地控股/荣盛发展）、光伏（协鑫集成）、机器人（北特科技/鸣志电器）。</li>
+        <li><strong>极小仓观察</strong>：海南自贸（海马汽车/海峡股份，但须等一进二换手晋级）、电力防御（大连热电/华电辽能，6天4板成建制）、半导体低位（康强电子，龙虎榜净买2.58亿唯一机构确认）、旅游/免税（峨眉山A/西安饮食）。</li>
+        <li><strong>隔夜美股映射（仅情绪参考）</strong>：网安（CrowdStrike/飞塔+5%映射）、AI算力/应用（Anthropic市值破2万亿映射），但外盘映射在A股缩量环境已失效，不据此抢反弹。</li>
+        <li><strong>方向切换</strong>：若跌停收敛+放量+成建制主线出现 → 加仓主升；若跌停续增+缩量延续 → 坚守空仓，等冰点确认。</li>
+        <li><strong>避雷</strong>：*ST仕净（行政处罚+退市风险）、首开股份（高度断板负反馈）、二六三/电科网安（网安中军派发）、金科股份/协鑫集成（连续跌停）。</li>
+        <li><strong>纪律</strong>：退潮末段，控制仓位空仓为主，等「跌停收敛10内 + 放量1.5万亿 + 成建制主线」三信号确认拐点。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块7：思维导图 ==================== -->
+<section id="s7">
+  <div class="wrap">
+    <h2>六、投资思维导图</h2>
+    <div class="mindmap" id="mindmap"></div>
+    <p class="tagline">中心 = 缩量退潮末段·高度断板混沌期（0-2成防守）；5 分支 = 政策催化 / 最强主线 / 情绪周期 / 海内外共振 / 操作策略。</p>
+  </div>
+</section>
+
+<!-- ==================== 数据源与免责 ==================== -->
+<section>
+  <div class="wrap">
+    <h2>数据源与口径说明</h2>
+    <ul>
+      <li><strong>指数行情</strong>：上证/深成/创业板/上证50/科创50/沪深300/中证500/中证1000 收盘数据，来自腾讯自选股 westock data_market_overview 实取（12-18 15:00 口径）。</li>
+      <li><strong>涨跌停家数/宽度</strong>：上涨 1631/下跌 3726/涨停 57（触及）/跌停 22/成交 1.347 万亿，来自 westock data_changedist 实取 + 证券时报数据宝/财联社交叉（封死口径涨停 50/跌停 20-22）。</li>
+      <li><strong>连板梯队/封板率</strong>：国光电器9天5板/诚邦股份9天5板/大连热电6天4板/海马汽车5天3板/汇源通信3连板，封板率约 75%（财联社口径），来自财联社/淘股吧/韭研公社交叉。</li>
+      <li><strong>板块热度/资金流</strong>：海南自贸区+4.64%/海南概念+4.70%/旅游+2.66%/元件-2.34%，来自 westock data_hot(board) 实取；龙虎榜主力净买榜（康强电子+2.58亿居首）来自 westock data_lhb 12-18 实取。</li>
+      <li><strong>隔夜美股</strong>：12-19 美东收盘三大指数全线上涨（道指+1.23%/纳指+1.92%/标普+1.46%），Anthropic +12.78% 市值破 2 万亿、网安股涨超 5%、存储股大跌（美光 -6.22%），来自 mx-ds 多源交叉（财联社/中新经纬/新浪/钛媒体）。</li>
+      <li><strong>公告</strong>：巨潮资讯网 12-18~12-19 全量采样（total=2711 条），按关键词定向检索「收购/重组/增持/回购」抓高辨识度公告。</li>
+      <li><strong>数据缺口（显式声明）</strong>：①12-18 当日龙虎榜 jg/yzb/yyb 席位盘后空，以主力净买榜 + 深股通席位代理；②首板精确逐笔封板时间未全量实取，甘特图按「一字/早盘/盘中/午后」节奏代表性重构；③ETF 精确申赎数据未实取，以板块资金净流入代理；④涨停口径差异（触及 57 vs 封死 50），正文采用封死口径并显式标注。</li>
+    </ul>
+    <div class="disclaimer">
+      <strong>免责声明：</strong>本复盘内容基于公开市场数据整理，仅供个人研究参考，不构成任何投资建议。股市有风险，投资需谨慎。文中提及的个股仅为复盘分析用途，不代表任何买卖推荐。据此操作，风险自担。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MarketReview · 完整版日复盘 V4.4 · 2026-12-21（周一）· 盘前夜版（周日 22:00）</div>
+</footer>
+
+<script>
+// 指数涨跌柱状图
+(function(){
+  var el=document.getElementById('idxChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis'},
+    grid:{left:50,right:20,top:30,bottom:40},
+    xAxis:{type:'category',data:['上证指数','深证成指','创业板指','上证50','科创50','沪深300','中证500','中证1000'],axisLabel:{color:'#8b949e',rotate:0,fontSize:10}},
+    yAxis:{type:'value',axisLabel:{color:'#8b949e',formatter:'{value}%'},splitLine:{lineStyle:{color:'#30363d'}}},
+    series:[{type:'bar',data:[
+      {value:0.10,itemStyle:{color:'#f85149'}},
+      {value:-0.84,itemStyle:{color:'#3fb950'}},
+      {value:-1.19,itemStyle:{color:'#3fb950'}},
+      {value:0.26,itemStyle:{color:'#f85149'}},
+      {value:0.28,itemStyle:{color:'#f85149'}},
+      {value:-0.05,itemStyle:{color:'#3fb950'}},
+      {value:-0.90,itemStyle:{color:'#3fb950'}},
+      {value:-1.17,itemStyle:{color:'#3fb950'}}
+    ],label:{show:true,position:'bottom',color:'#e6edf3',formatter:'{c}%'}}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 健康度九维雷达
+(function(){
+  var el=document.getElementById('healthChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{},
+    radar:{
+      indicator:[
+        {name:'量能支撑',max:10},{name:'涨停质量',max:10},{name:'主线清晰',max:10},
+        {name:'赚钱效应',max:10},{name:'情绪接力',max:10},{name:'游资活跃',max:10},
+        {name:'机构参与',max:10},{name:'外资态度',max:10},{name:'估值安全',max:10}
+      ],
+      axisName:{color:'#8b949e'},
+      splitLine:{lineStyle:{color:'#30363d'}},
+      splitArea:{areaStyle:{color:['rgba(255,255,255,.02)','rgba(255,255,255,.04)']}},
+      axisLine:{lineStyle:{color:'#30363d'}}
+    },
+    series:[{type:'radar',data:[{value:[2,3,4,3,3,4,3,3,5],name:'健康度',areaStyle:{color:'rgba(88,166,255,.25)'},lineStyle:{color:'#58a6ff'},itemStyle:{color:'#58a6ff'}}]}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 思维导图（SVG 放射状）
+(function(){
+  var el=document.getElementById('mindmap');
+  if(!el) return;
+  var W=1160,H=620,cx=W/2,cy=H/2;
+  var branches=[
+    {label:'政策催化',color:'#d29922',items:['海南自贸港封关\n运作一周年','国家移民管理局\n6项出入境新政','珠免集团免税\n重大资产重组']},
+    {label:'最强主线',color:'#f85149',items:['海南自贸区+4.64%\n9股涨停无中军','电力防御大连热电\n6天4板成建制','半导体低位康强电子\n龙虎榜净买2.58亿']},
+    {label:'情绪周期',color:'#f0883e',items:['缩量退潮末段\n成交1.347万亿','高度断板4→3板\n晋级率腰斩','涨停50/跌停22\n上涨占比29%']},
+    {label:'海内外共振',color:'#bc8cff',items:['隔夜美股三连涨\n纳指+1.92%','Anthropic市值\n破2万亿美元','存储股大跌\n映射失效']},
+    {label:'操作策略',color:'#58a6ff',items:['0-2成防守\n空仓不接飞刀','极小仓试错\n康强电子/电力防御','等跌停收敛+放量\n成建制主线再进攻']}
+  ];
+  var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  svg+='<defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2128"/><stop offset="100%" stop-color="#0d1117"/></radialGradient></defs>';
+  svg+='<rect width="'+W+'" height="'+H+'" fill="url(#cg)"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#161b22" stroke="#f0883e" stroke-width="2.5"/>';
+  svg+='<text x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="700">缩量退潮末段</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" fill="#f0883e" font-size="13" font-weight="700">0-2成防守</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" fill="#8b949e" font-size="11">高度断板混沌期 · 不接飞刀</text>';
+  var n=branches.length;
+  var angStep=2*Math.PI/n;
+  branches.forEach(function(b,i){
+    var ang=-Math.PI/2+i*angStep;
+    var bx=cx+Math.cos(ang)*250, by=cy+Math.sin(ang)*250;
+    svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+bx+'" y2="'+by+'" stroke="'+b.color+'" stroke-width="1.5" opacity="0.5"/>';
+    svg+='<circle cx="'+bx+'" cy="'+by+'" r="42" fill="#161b22" stroke="'+b.color+'" stroke-width="2"/>';
+    svg+='<text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" fill="'+b.color+'" font-size="14" font-weight="700">'+b.label+'</text>';
+    b.items.forEach(function(t,j){
+      var offx=Math.cos(ang)*95, offy=Math.sin(ang)*95;
+      var tx=bx+offx+Math.cos(ang)*60*(j-1);
+      var ty=by+offy+Math.sin(ang)*60*(j-1);
+      var lines=t.split('\n');
+      var s='<text x="'+tx+'" y="'+(ty-10)+'" text-anchor="middle" fill="#8b949e" font-size="11">';
+      lines.forEach(function(ln,k){s+='<tspan x="'+tx+'" dy="'+(k===0?0:14)+'">'+ln+'</tspan>';});
+      s+='</text>';
+      svg+=s;
+    });
+  });
+  svg+='</svg>';
+  el.innerHTML=svg;
+})();
+</script>
+</body>
+</html>
