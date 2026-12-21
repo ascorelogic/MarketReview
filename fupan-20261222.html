@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完整版日复盘 · 2026-12-22（周二）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2128; --card:#161b22;
+  --border:#30363d; --txt:#e6edf3; --txt2:#8b949e; --txt3:#6e7681;
+  --up:#f85149; --down:#3fb950; --accent:#58a6ff; --gold:#d29922;
+  --green:#3fb950; --orange:#f0883e; --purple:#bc8cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--txt2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{font-size:13px;color:var(--txt2);padding:5px 11px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--txt);background:var(--bg3);border-color:var(--border);text-decoration:none}
+nav .brand{font-weight:700;color:var(--txt);margin-right:6px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--border)}
+header h1{font-size:27px;font-weight:800;letter-spacing:.5px}
+header .sub{color:var(--txt2);margin-top:8px;font-size:14px}
+section{padding:26px 0;border-bottom:1px solid var(--border)}
+h2{font-size:21px;font-weight:700;margin-bottom:16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:16px;font-weight:700;margin:18px 0 10px;color:var(--gold)}
+h4{font-size:14.5px;font-weight:600;margin:12px 0 6px;color:var(--accent)}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.judge .item{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px}
+.judge .item .tag{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px}
+.judge .item.bear{border-left-color:var(--down)}
+.judge .item.bear .tag{color:var(--down)}
+.judge .item.warn{border-left-color:var(--orange)}
+.judge .item.warn .tag{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg3);font-weight:600;color:var(--txt2);white-space:nowrap}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+.hl{background:rgba(248,81,73,.12);color:#ff8b83;font-weight:600}
+.hlg{background:rgba(63,185,80,.10);color:#7ee787;font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:0 2px;font-weight:600}
+.b-up{background:rgba(248,81,73,.15);color:var(--up)}
+.b-down{background:rgba(63,185,80,.15);color:var(--down)}
+.b-gold{background:rgba(210,153,34,.18);color:var(--gold)}
+.b-blue{background:rgba(88,166,255,.16);color:var(--accent)}
+.b-purple{background:rgba(188,140,255,.16);color:var(--purple)}
+.chart{width:100%;height:340px;margin:10px 0}
+.chart-sm{height:260px}
+.verify .v{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+.verify .v:last-child{border-bottom:none}
+.verify .mark{flex-shrink:0;font-weight:800;font-size:15px;width:34px;text-align:center;padding-top:2px}
+.verify .ok{color:var(--down)}
+.verify .bad{color:var(--up)}
+.verify .half{color:var(--orange)}
+.mindmap{width:100%;overflow-x:auto}
+.disclaimer{font-size:12px;color:var(--txt3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:16px}
+.notice{font-size:12.5px;color:var(--txt2);background:var(--bg2);border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.hlword{color:var(--up);font-weight:700}
+footer{padding:24px 0;text-align:center;color:var(--txt3);font-size:12px}
+.tagline{color:var(--txt2);font-size:13px;margin:4px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+strong{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">MarketReview</span>
+    <a href="#s0">回测验真</a>
+    <a href="#s1">核心研判</a>
+    <a href="#s2">大盘宏观</a>
+    <a href="#s3">公告解读</a>
+    <a href="#s4">短线情绪</a>
+    <a href="#s5">机构趋势</a>
+    <a href="#s6">机会分析</a>
+    <a href="#s7">思维导图</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>完整版日复盘 · 2026-12-22（周二）</h1>
+    <div class="sub">盘前夜版（22:00）· 结论前置 + 回测闭环 V4.4 · 深色主题 · 涨红跌绿</div>
+    <div class="tagline">本页以 12-21（周一）收盘全量数据为基准，为 12-22（周二）盘前准备。数据源：腾讯自选股指数/涨跌停/板块热度/龙虎榜实取 + 东方财富/财联社/券商中国/华尔街见闻/格隆汇多源交叉 + 隔夜美股（12-19 美东收盘）。</div>
+  </div>
+</header>
+
+<!-- ==================== 模块0：回测验真 ==================== -->
+<section id="s0">
+  <div class="wrap">
+    <h2>〇、回测验真（先看昨日判断对错，再看明天）</h2>
+    <p class="tagline">回看 <strong>12-21 收盘完整复盘</strong> 的核心判断，逐条验真。诚实标注，不粉饰。</p>
+
+    <div class="verify">
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「冰点拐点向上启动 + 2-3成试探做多」——方向正确，但「次日验证」的悬念今日（12-21）已部分揭晓。</strong>12-21 收盘复盘把核心命题定为「放量普涨、冰点拐点向上启动（待次日确认）」，并给出「2-3成试探做多，观察三信号：①网安/后量子密码主线能否续板 ②成交能否维持1.4万亿上方 ③权重能否止跌搭台」。今日（12-21）实际收盘已确认：上涨4714（84%）、涨停92/跌停19、成交1.36万亿放量132亿、中证1000 +2.10%领涨，<strong>「放量普涨+主线成建制（网安/后量子密码）」两信号落地，拐点向上方向正确</strong>。但需诚实指出：①成交1.36万亿仍未破1.5万亿，量能偏弱（较昨仅放量132亿，非放量1.4万亿的强拐点）；②权重未搭台（上证50 -0.59%、沪深300 -0.08%）；③空间板仍仅4板、首板占89.9%。<strong>「拐点向上启动」定性成立，但「启动强度偏弱」，明日才是真正的「主线能否续板+权重是否搭台」验证日。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「最强主线=网络安全/后量子密码」——精确兑现，且资金结构（龙虎榜实取）坐实「弃硬件买软件」。</strong>12-21 收盘复盘锁定「网安/后量子密码=最强主线」，今日后量子密码 +11.47%（全场第一）、网络安全 +5.83%、软件开发 +6.34%、华为昇腾 +5.42%、量子通信 +5.35%、AI应用 +5.41%。龙虎榜主力净买（12-21实取）：<span class="up">中国长城 +3.22亿、电科网安 +2.27亿、利欧股份 +1.85亿、宇信科技 +1.54亿、浙大网新 +8076万、神州信息 +6973万</span>，全部集中在网安/信创/算力软件应用方向，坐实「资金弃硬件、买软件+网安」。<strong>机构席位（12-21实取）净买贝瑞基因 +1.03亿、九安医疗 +7667万、义翘神州 +4802万、拓尔思 +3723万，机构转向「网安+创新药」双线。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「网安题材与业绩脱节、海外催化≠国内订单落地」——风险提示正确，机构席位已给出预警信号。</strong>12-21 收盘复盘明确提示「网安/后量子密码题材与业绩脱节（东信和平/电科网安公告量子业务尚未产生收入）」。今日机构席位（12-21实取）已出现关键信号：<span class="down">机构净卖电科网安 -2.04亿、安恒信息 -1.24亿、亚信集团 -2571万、广大特材 -2785万</span>——网安高标（电科网安/安恒信息/亚信集团）被机构净卖，正是「题材与业绩脱节」的兑现。而游资主力净买电科网安 +2.27亿、中国长城 +3.22亿，<strong>「游资接力、机构派发」的背离结构出现，是网安主线进入「高位分歧」的信号，明日必须警惕「中军被派发」。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「国产算力区分软件应用端（强）vs 硬件端（弱）」——方向延续正确，但需更新：今日硬件端仍失血、软件端加速。</strong>12-21 复盘核心教训之一即「国产算力要区分软件应用端vs硬件端」。今日（12-21）继续兑现：软件开发 +6.34%、IT服务 +4.66%、华为昇腾 +5.42%强，而半导体 -0.43%、存储持续失血（隔夜美光 -6.22% 映射）。<strong>但新信号：龙虎榜主力净买「中国长城 +3.22亿、电科网安 +2.27亿」里，中国长城（国产算力/信创硬件整机）被主力大买，说明「算力硬件整机」开始有资金回流，与「半导体设备/存储」分化——需区分「信创整机硬件（有资金）vs 半导体制造硬件（失血）」。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「最高标国光电器10天6板 + 海能达/太极股份3连板」——高度判断正确，但明日「3进4」是关键分歧点。</strong>12-21 收盘复盘列出最高标国光电器10天6板、海能达/太极股份3连板。今日（12-21）实际高度维持：空间板4板、首板占89.9%，连板梯队「断档修复」但高度仍单薄。<strong>明日（12-22）核心看「海能达/太极股份 3进4、国光电器能否续强」，若3进4失败+网安高标分歧（机构已净卖电科网安/安恒信息），则主线进入「高位分歧退潮」。</strong></div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「避雷房地产/ST/光伏跌停潮 + 不接飞刀」——连续命中。</strong>12-21 复盘明确「避雷房地产/ST退市股（金科股份6连跌停、*ST发展8连跌停、协鑫集成立案）」。今日继续兑现：金科股份已锁定退市（12-21发生21笔大宗交易成交606.99万）、绿地控股跌破1元退市警报、协鑫集成立案调查、百傲化学拟被罚200万并将「ST」明日停牌一天。<strong>「弃高位、买低位」纪律连续兑现，但退市风险股仍在扩散（绿地控股、百傲化学新加入），需持续避雷。</strong></div>
+      </div>
+    </div>
+
+    <div class="notice"><strong>回测小结：</strong>12-21 收盘复盘命中率较高——「冰点拐点向上启动+2-3成试探做多」方向正确、「网安/后量子密码最强主线」精确兑现且龙虎榜实取坐实、「题材与业绩脱节风险提示」被机构席位净卖电科网安/安恒信息预警、「避雷房地产/ST」连续命中、「国产算力区分软硬件」延续正确。主要偏差/需修正两条：①「拐点向上」定性成立但<strong>「启动强度偏弱」</strong>（成交1.36万亿未破1.5万亿、仅放量132亿、权重未搭台），明日才是真正验证日；②「网安主线」已出现<strong>「游资接力、机构派发」的背离结构</strong>（机构净卖电科网安-2.04亿/安恒信息-1.24亿 vs 游资主力净买），明日警惕主线高位分歧。核心教训：①「机构席位净卖中军」是主线到顶的最硬预警信号，比涨幅排名更可靠；②「拐点向上」要看「量能强度+权重是否搭台」，放量132亿的弱拐点不能等同于强拐点。</div>
+  </div>
+</section>
+
+<!-- ==================== 模块1：核心研判 ==================== -->
+<section id="s1">
+  <div class="wrap">
+    <h2>★ 核心研判（结论前置）</h2>
+    <div class="judge">
+      <div class="item"><div class="tag">① 情绪温度</div>「放量普涨、冰点拐点向上启动（强度偏弱）」的进攻日，但「强弱分化」已现。上涨 4714（84%）/下跌 777，涨停 92（实际封死 86）/跌停 19，成交 1.36 万亿（放量 132 亿）。<strong>情绪温度定档：冰点拐点向上启动、从「缩量退潮」切回「做多」，但「权重未搭台+成交未破1.5万亿+空间板仅4板」三隐忧并存，属「弱拐点」而非「强拐点」。</strong></div>
+      <div class="item"><div class="tag">② 周期位置</div><span class="up">冰点拐点向上启动（弱拐点，待次日验证强度）</span>。沪指 3624.26 +0.12%、中证1000 +2.10% 领涨、深成 +1.03%、创业板 +1.15%，涨停 92/跌停 19。但权重未搭台（上证50 -0.59%、沪深300 -0.08%、科创50 -1.04% 半导体硬件失血）。<strong>「放量普涨 + 主线成建制（网安/后量子密码）+ 上涨占比 84%」三特征齐备，退潮末段结束、拐点向上启动，但量能仅放量132亿、未破1.5万亿，属「弱拐点」，明日（12-22）看「网安主线能否续板+权重是否搭台」验证强度。</strong></div>
+      <div class="item"><div class="tag">③ 最强主线</div><span class="up">网络安全 / 后量子密码（PQC）/ AI安全 = 最强主线</span>（微软后量子密码迁移提前至2027年底 + 摩根大通2027年7月前部署 + 工行农行150亿投互联网投资基金 + 网安法2027-01-01施行新增AI条款罚款上限1000万 + 178家机构官网被注恶意代码 + 香港证监会发函 + 美股网安ETF +5.5%，后量子密码 +11.47% 全场第一、软件开发 +6.34%、网络安全 +5.83%、华为昇腾 +5.42%、AI应用 +5.41%、量子通信 +5.35%、IT服务 +4.66%、信创 +5.58%）。<strong>但机构席位已净卖电科网安 -2.04亿、安恒信息 -1.24亿、亚信集团 -2571万，「游资接力、机构派发」背离出现，明日警惕主线高位分歧。</strong></div>
+      <div class="item"><div class="tag">④ 最高标</div><span class="up">国光电器 10天6板</span>（端侧AI情绪总龙）、<span class="up">浙大网新 8天4板</span>（信创/华为算力）、<span class="up">海能达 3连板</span>（量子科技/网安，一字）、<span class="up">太极股份 3连板</span>（网络安全/中电科）、<span class="up">粤宏远A 3连板</span>（机器人/存储）、<span class="up">海洋王 3连板</span>（军工）。<strong>空间板仅4板、首板占89.9%，高度靠少数连板支撑，「3进4」是明日关键分歧点。</strong></div>
+      <div class="item warn"><div class="tag">⑤ 连板梯队</div>连板梯队修复但高度单薄：国光电器 10天6板、浙大网新 8天4板、海能达/太极股份/粤宏远A/海洋王 3连板、天融信 4天2板、电科网安 3天2板。连板股约8只、封板率约79%，首板占89.9%、2板仅3只。<strong>「空间板4板 + 首板为主」=扩散以首板轮动为主，明日看「3进4/2进3」能否晋级，是主线持续性关键验证。</strong></div>
+      <div class="item"><div class="tag">⑥ 资金主力</div>主力资金<span class="up">「弃硬件、买软件+网安」</span>，龙虎榜实取（12-21）：主力净买<span class="up">中国长城 +3.22亿、电科网安 +2.27亿、利欧股份 +1.85亿、宇信科技 +1.54亿、浙大网新 +8076万、神州信息 +6973万</span>（网安/信创/算力软件应用）；机构席位净买<span class="up">贝瑞基因 +1.03亿、九安医疗 +7667万、义翘神州 +4802万、拓尔思 +3723万</span>（网安+创新药双线），净卖<span class="down">赤峰黄金 -7.01亿、电科网安 -2.04亿、皓元医药 -1.70亿、安恒信息 -1.24亿</span>。<strong>「游资接力网安高标、机构派发电科网安/安恒信息」背离结构出现，是明日最大变量。</strong></div>
+      <div class="item bear"><div class="tag">⑦ 最大隐患</div>①网安/后量子密码主线出现「游资接力、机构派发」背离（机构净卖电科网安-2.04亿/安恒信息-1.24亿/亚信集团-2571万），题材与业绩脱节（东信和平/电科网安公告量子业务尚未产生收入），明日高标分歧风险高；②成交1.36万亿仅放量132亿、未破1.5万亿，「弱拐点」量能不足；③权重未搭台（上证50 -0.59%、沪深300 -0.08%），「越小越涨」结构若权重续跌制约指数高度；④空间板仅4板、首板占89.9%，高度单薄；⑤ST/房地产退市股持续扩散（金科股份锁定退市、绿地控股破1元、百傲化学拟ST明日停牌）。</div>
+      <div class="item"><div class="tag">⑧ 明日策略</div><strong>维持 2-3 成试探做多，聚焦网安/后量子密码主线 + 软件应用端，但警惕主线高位分歧。</strong>核心命题：弱拐点能否「加量+搭台」升级为强拐点。观察三信号：①网安/后量子密码主线能否连续2日续板（海能达/太极股份 3进4、天融信/电科网安晋级），且「机构是否继续净卖中军」；②成交能否放量至1.4-1.5万亿上方；③权重（上证50/沪深300）能否止跌搭台。满足前聚焦「网安/后量子密码 + 信创/软件应用 + 人形机器人」主升段；若网安高标分歧（机构继续派发中军）+主线熄火，则降回防守。</div>
+      <div class="item"><div class="tag">⑨ 主升浪候选（观察池）</div>网络安全/后量子密码（三六零/太极股份/海能达/天融信/中国长城/宇信科技/神州信息，微软+小摩+工行农行+网安法硬催化，但机构已净卖电科网安/安恒信息，警惕高标分歧）、信创/软件应用（浙大网新8天4板/用友网络/税友股份）、人形机器人（兆威机电/福莱新材/德尔股份，12-22苏州具身智能峰会催化）、创新药（贝瑞基因/义翘神州/九安医疗，机构净买+新药首发价格机制催化）。<strong>网安需盯「机构是否继续派发中军」——机构净卖电科网安/安恒信息是主线到顶前兆。</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块2：大盘宏观 ==================== -->
+<section id="s2">
+  <div class="wrap">
+    <h2>一、大盘宏观</h2>
+
+    <div class="card">
+      <h3>指数梯度（12-21 收盘）</h3>
+      <table>
+        <tr><th>指数</th><th>点位</th><th>涨跌幅</th><th>定位</th></tr>
+        <tr><td>上证指数</td><td>3624.26</td><td class="up">+0.12%</td><td>微涨，权重拖累</td></tr>
+        <tr><td>深证成指</td><td>10833.03</td><td class="up">+1.03%</td><td>中小盘走强</td></tr>
+        <tr><td>创业板指</td><td>2365.32</td><td class="up">+1.15%</td><td>软件/网安带动</td></tr>
+        <tr><td>科创50</td><td>1329.98</td><td class="down">-1.04%</td><td>半导体硬件失血领跌</td></tr>
+        <tr><td>上证50</td><td>2766.18</td><td class="down">-0.59%</td><td>权重领跌，未搭台</td></tr>
+        <tr><td>沪深300</td><td>3987.46</td><td class="down">-0.08%</td><td>微跌</td></tr>
+        <tr><td>中证500</td><td>6571.80</td><td class="up">+1.45%</td><td>中盘走强</td></tr>
+        <tr><td>中证1000</td><td>6259.00</td><td class="up">+2.10%</td><td>小盘领涨，进攻最强</td></tr>
+      </table>
+      <div class="chart" id="idxChart"></div>
+      <p class="tagline">「放量普涨、冰点拐点向上启动（弱拐点）」的进攻日：上涨 4714（84%）/下跌 777，涨停 92/跌停 19，成交 1.36 万亿（放量 132 亿）。<strong>典型「越小越涨」进攻结构——中证1000 +2.10% 领涨、中证500 +1.45%、创业板 +1.15%、深成 +1.03%，但上证50 -0.59% 领跌、沪深300 -0.08%、科创50 -1.04%（半导体硬件失血）领跌，权重未搭台。</strong>资金从「半导体/存储硬件」切向「网络安全/软件开发/软件应用」进攻，网络安全/后量子密码主线全面爆发，但量能仅放量132亿、未破1.5万亿，属「弱拐点」。</p>
+    </div>
+
+    <div class="grid grid2">
+      <div class="card">
+        <h3>量能与宽度</h3>
+        <ul>
+          <li><strong>成交 1.36 万亿</strong>，较上日 <span class="up">放量 132 亿</span>（+0.98%），量能偏弱，未破 1.5 万亿。</li>
+          <li><strong>上涨 4714（84%）/ 下跌 777 / 平 92</strong>，宽度显著回升（较昨 29% 大幅改善）。</li>
+          <li>涨停 92 家（实际封死 86 家）/ 跌停 19 家（跌停较昨 22 微收敛，但 ST/房地产退市股成片）。</li>
+          <li><strong>放量普涨但量能弱</strong>：网络安全/软件开发/软件应用全面爆发，半导体/存储硬件持续失血，权重未搭台。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>板块涨跌（东财概念/二级）</h3>
+        <table>
+          <tr><th>涨幅居前</th><th>涨幅</th></tr>
+          <tr><td>后量子密码</td><td class="up">+11.47%</td></tr>
+          <tr><td>软件开发</td><td class="up">+6.34%</td></tr>
+          <tr><td>网络安全</td><td class="up">+5.83%</td></tr>
+          <tr><td>华为昇腾</td><td class="up">+5.42%</td></tr>
+          <tr><td>AI应用</td><td class="up">+5.41%</td></tr>
+          <tr><td>量子通信</td><td class="up">+5.35%</td></tr>
+          <tr><td>信创</td><td class="up">+5.58%</td></tr>
+          <tr><td>IT服务Ⅱ</td><td class="up">+4.66%</td></tr>
+          <tr><th>跌幅居前</th><th>跌幅</th></tr>
+          <tr><td>贵金属</td><td class="down">-3.22%</td></tr>
+          <tr><td>白酒Ⅱ</td><td class="down">-0.92%</td></tr>
+          <tr><td>电力</td><td class="down">-0.73%</td></tr>
+          <tr><td>半导体</td><td class="down">-0.43%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>健康度九维（雷达）</h3>
+      <div class="chart chart-sm" id="healthChart"></div>
+      <p class="tagline">量能支撑中（1.36万亿放量132亿、未破1.5万亿）、涨停质量中上（涨停92/跌停19、封板率约79%）、主线清晰度高（网安/后量子密码明确、微软+小摩+工行农行+网安法硬催化）、赚钱效应强（上涨84%）、情绪接力中（国光电器10天6板、海能达/太极股份3连板但空间板仅4板）。整体健康度较昨「缩量退潮」显著回升，但「弱拐点」特征明显：量能不足、权重未搭台、机构已净卖网安中军，明日看能否「加量+搭台」升级。</p>
+    </div>
+
+    <div class="card">
+      <h3>下周股市日历（核心事件）</h3>
+      <table>
+        <tr><th>时间</th><th>事件</th><th>概念标签</th></tr>
+        <tr><td>12-22（周二）</td><td>美国众议院表决芯片/AI出口管制法案（MATCH法案后续，昨夜22点落地）</td><td class="badge b-purple">半导体/自主可控</td></tr>
+        <tr><td>12-22~23</td><td>第三届中国具身智能与人形机器人创新峰会（江苏苏州）</td><td class="badge b-up">人形机器人</td></tr>
+        <tr><td>12-22（周二）</td><td>GAIC 全球人工智能大会·深圳</td><td class="badge b-blue">AI</td></tr>
+        <tr><td>12-22（周二）</td><td>百傲化学拟被罚200万并将「ST」，明日停牌一天</td><td class="badge b-down">ST/避雷</td></tr>
+        <tr><td>2027-01-01</td><td>网络安全法施行（新增AI条款、罚款上限提至1000万）</td><td class="badge b-up">网络安全</td></tr>
+        <tr><td>2027-01-06~09</td><td>CES 2027（宇树/智元等人形机器人集中参展）</td><td class="badge b-up">机器人</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块3：公告解读 ==================== -->
+<section id="s3">
+  <div class="wrap">
+    <h2>二、公告解读（12-21 收盘后全量要点）</h2>
+    <p class="tagline">12-21 收盘后关键公告/舆情要点（含监管处罚、退市风险、政策催化），按辨识度整理。</p>
+
+    <h3>① 投资签约 / 重大合同</h3>
+    <ul>
+      <li><span class="hlword">工行 + 农行</span>：<b>合计出资 150 亿投中国互联网投资基金（总规模1000亿，重点投网络安全/AI）</b>——网安主线的核心政策催化，红标。</li>
+    </ul>
+
+    <h3>② 融资 / 重组 / 股权变动</h3>
+    <ul>
+      <li><span class="hlword">A股存储龙头被 ETF 举牌</span>：<b>「国家队」大买 ETF，7 家半导体公司被举牌</b>（沪硅产业 ETF 增持至 5% 等）——半导体低位信号，红标。</li>
+      <li><span class="hlword">剑桥科技 / 永鼎股份</span>：股权转让/资产优化进展（通信光模块方向，延续 12-18 公告）。</li>
+    </ul>
+
+    <h3>③ 增持 / 回购（护盘信号）</h3>
+    <ul>
+      <li><span class="hlword">百傲化学</span>：<b>拟被罚 200 万元并将「ST」，明日停牌一天</b>——重大利空，红标避雷。</li>
+    </ul>
+
+    <h3>④ 经营业绩 / 风险提示</h3>
+    <ul>
+      <li><span class="hlword">金科股份</span>：<b>已锁定退市</b>（12-21 发生 21 笔大宗交易成交 606.99 万元），面值退市风险落地。</li>
+      <li><span class="hlword">绿地控股</span>：<b>市值曾超3000亿地产龙头拉响退市警报</b>，跌破 1 元、债务逾期，「坚决不躺平」自救。</li>
+      <li><span class="hlword">协鑫集成</span>：立案调查持续发酵（「被架在火上烤」）。</li>
+      <li><span class="hlword">电科网安 / 东信和平</span>：量子业务尚未产生收入的风险提示（题材与业绩脱节的兑现）。</li>
+    </ul>
+
+    <h3>⑤ 政策 / 行业催化</h3>
+    <ul>
+      <li><span class="hlword">我国建立新药首发价格形成机制</span>：<b>新规 2027-01-01 起实施</b>——创新药/CRO 催化，红标（机构已净买贝瑞基因/义翘神州/九安医疗）。</li>
+      <li><span class="hlword">香港证监会发函</span>：多家机构疑遭黑客入侵，紧急发函——网安事件持续发酵。</li>
+      <li><span class="hlword">发改委</span>：把实施扩大内需战略和就业优先战略摆在突出位置。</li>
+    </ul>
+
+    <div class="notice">公告小结：<strong>工行农行150亿投互联网投资基金（网安）</strong>、<strong>存储龙头被ETF举牌（半导体低位）</strong>、<strong>新药首发价格机制（创新药）</strong> 是今日最有辨识度的政策/资金催化。<strong>关键风险：百傲化学拟ST停牌、金科股份锁定退市、绿地控股破1元退市警报——退市风险股持续扩散，避雷清单需更新。网安题材的国内订单仍未见落地，机构已净卖电科网安/安恒信息，持续性存疑。</strong></div>
+  </div>
+</section>
+
+<!-- ==================== 模块4：短线情绪 ==================== -->
+<section id="s4">
+  <div class="wrap">
+    <h2>三、短线情绪及个股发现</h2>
+
+    <div class="card">
+      <h3>涨停 / 跌停 / 连板梯队</h3>
+      <ul>
+        <li>涨停 <span class="up">92 家</span>（实际封死 86）/ 跌停 <span class="down">19 家</span>（跌停较昨 22 微收敛，但 ST/房地产退市股成片），封板率约 79%（财联社口径）。</li>
+        <li><strong>连板梯队（高度修复至 4板、首板为主）</strong>：</li>
+      </ul>
+      <table>
+        <tr><th>板数</th><th>标的</th><th>方向</th></tr>
+        <tr><td>10天6板</td><td class="up">国光电器</td><td>端侧AI情绪总龙（4连板，炸板又封）</td></tr>
+        <tr><td>8天4板</td><td class="up">浙大网新</td><td>信创/华为算力（主力净买8076万）</td></tr>
+        <tr><td>3 连板</td><td class="up">海能达</td><td>量子科技/网络安全（一字）</td></tr>
+        <tr><td>3 连板</td><td class="up">太极股份</td><td>网络安全/中电科</td></tr>
+        <tr><td>3 连板</td><td>粤宏远A / 海洋王</td><td>机器人/存储 / 军工</td></tr>
+        <tr><td>4天2板 / 3天2板</td><td>天融信 / 电科网安</td><td>网络安全（电科网安机构净卖2.04亿）</td></tr>
+        <tr><td>首板</td><td>中国长城 / 三六零 / 吉大正元 / 格尔软件 / 启明星辰 / 拓尔思 / 用友网络 / 宇信科技 / 神州信息 等</td><td>网络安全/后量子密码批量涨停</td></tr>
+      </table>
+      <div class="notice"><strong>情绪链特征：</strong>「冰点拐点向上、网络安全/后量子密码主线爆发、高度修复但首板为主」——国光电器 10天6板成情绪总龙，海能达/太极股份 3连板，网络安全板块十余股涨停（中国长城主力净买3.22亿、三六零开盘1分钟涨停、宇信科技/神州信息/拓尔思/吉大正元/格尔软件等）。<strong>关键信号：机构席位净卖电科网安 -2.04亿、安恒信息 -1.24亿、亚信集团 -2571万，而游资主力净买电科网安 +2.27亿、中国长城 +3.22亿——「游资接力、机构派发」背离，明日警惕网安高标分歧。</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>龙虎榜 / 主力资金（12-21 当日实取）</h3>
+      <p class="tagline">12-21 当日龙虎榜主力净买榜 + 机构席位 jg 实取成功（较前几日「jg空」明显改善）。</p>
+      <table>
+        <tr><th>主力净买前列（个股）</th><th>净买</th><th>机构席位净买/净卖</th><th>净额</th></tr>
+        <tr><td class="up">中国长城</td><td class="up">+3.22亿</td><td class="up">贝瑞基因</td><td class="up">+1.03亿</td></tr>
+        <tr><td class="up">电科网安</td><td class="up">+2.27亿</td><td class="up">九安医疗</td><td class="up">+7667万</td></tr>
+        <tr><td class="up">利欧股份</td><td class="up">+1.85亿</td><td class="up">义翘神州</td><td class="up">+4802万</td></tr>
+        <tr><td class="up">宇信科技</td><td class="up">+1.54亿</td><td class="up">拓尔思</td><td class="up">+3723万</td></tr>
+        <tr><td class="up">浙大网新</td><td class="up">+8076万</td><td class="down">赤峰黄金</td><td class="down">-7.01亿</td></tr>
+        <tr><td class="up">神州信息</td><td class="up">+6973万</td><td class="down">电科网安</td><td class="down">-2.04亿</td></tr>
+        <tr><td class="up">义翘神州</td><td class="up">+6179万</td><td class="down">皓元医药</td><td class="down">-1.70亿</td></tr>
+        <tr><td class="up">峨眉山A</td><td class="up">+3554万</td><td class="down">安恒信息</td><td class="down">-1.24亿</td></tr>
+      </table>
+      <p class="tagline"><strong>领先信号解读：</strong>①主力净买集中在「网安/信创/算力软件应用」（中国长城+3.22亿/电科网安+2.27亿/利欧股份+1.85亿/宇信科技+1.54亿），坐实「弃硬件买软件」；②机构席位净买「创新药+网安」（贝瑞基因/九安医疗/义翘神州/拓尔思），净卖「网安高标+黄金+创新药高标」（赤峰黄金-7.01亿/电科网安-2.04亿/皓元医药-1.70亿/安恒信息-1.24亿）——<strong>「游资接力网安高标、机构派发网安中军」的背离结构，是明日最大变量；</strong>③机构净卖赤峰黄金-7.01亿对应贵金属-3.22%领跌，黄金见顶信号。</p>
+    </div>
+
+    <div class="card">
+      <h3>情绪流选股（2 只代表 + 盘口应对）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>盘口应对</th><th>止盈/止损</th></tr>
+        <tr><td class="up">中国长城（000066）</td><td>信创整机硬件/国产算力，主力净买3.22亿居首，网安+信创+算力硬件整机三重叠加，龙虎榜主力+机构双确认</td><td>不追高，看信创/算力整机次日是否承接，回踩5日线低吸</td><td>止盈破5日线 / 止损 -7%</td></tr>
+        <tr><td class="up">太极股份（002368）</td><td>网络安全/中电科核心标的，3连板，国资云+数据要素+算力网，网安主线中军</td><td>回踩5日线低吸，盯3进4能否晋级+机构是否派发，不追涨停</td><td>止盈 +20% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>避雷/兑现监控：</strong>① 网安高标机构派发（电科网安机构净卖2.04亿/安恒信息-1.24亿/亚信集团-2571万），警惕「游资接力、机构派发」背离；② 退市风险股扩散（金科股份锁定退市、绿地控股破1元、百傲化学拟ST明日停牌、协鑫集成立案）；③ 半导体/存储硬件（隔夜美光-6.22%映射，存储持续失血）；④ 黄金（赤峰黄金机构净卖7.01亿，贵金属-3.22%见顶）；⑤ 网安题材与业绩脱节（东信和平/电科网安公告量子业务尚未产生收入）。</div>
+    </div>
+
+    <div class="card">
+      <h3>首板分析（封板时间甘特图 · 收盘口径）</h3>
+      <p class="tagline">收盘精确首封时间按「一字板 / 早盘快速封板 / 盘中拉升 / 午后」节奏重构（首封逐笔时间未全量实取，显式声明）。</p>
+      <h4>一字板（单独列出）</h4>
+      <p>海能达（3连板一字，量子科技+应急通信+网安）、粤宏远A（3连板，机器人/存储）。</p>
+      <h4>非一字板（按首封时间从早到晚）</h4>
+      <table>
+        <tr><th>时段</th><th>涨停标的</th><th>封住/炸板</th></tr>
+        <tr><td>开盘快速封板（1分钟）</td><td>三六零（开盘1分钟涨停、封单194万手）、太极股份（3连板秒板）、国光电器（4连板开盘1分钟涨停后炸板又封）</td><td class="hlg">封住为主（网安/端侧AI）</td></tr>
+        <tr><td>早盘（10:00 前）</td><td>中国长城（主力净买3.22亿）、吉大正元 / 格尔软件 / 中新赛克 / 中国软件 / 启明星辰（10cm）、安恒信息 / 三未信安 / 亚信集团 / 宇信科技 / 拓尔思 / 南凌科技（20cm）</td><td class="hlg">封住为主（网安批量涨停）</td></tr>
+        <tr><td>盘中拉升（10:00-14:00）</td><td>天融信（4天2板）/ 电科网安（3天2板）、浙大网新（8天4板）、用友网络 / 税友股份 / 神州信息（信创）</td><td class="hl">部分炸板/回封（信创/网安）</td></tr>
+        <tr><td>午后（14:00-15:00）</td><td>兆威机电 / 福莱新材 / 德尔股份（机器人）、皓元医药 / 近岸蛋白 / 义翘神州（创新药，20cm）、龙版传媒 / 上海电影（AI影视）</td><td class="hl">午后异动/部分未封住</td></tr>
+      </table>
+      <p class="tagline">首板集中在「网络安全/后量子密码（三六零/中国长城/吉大正元/格尔软件/启明星辰/拓尔思/用友网络/宇信科技/神州信息批量涨停）+ 信创（用友网络/税友股份）+ 人形机器人（兆威机电/福莱新材/德尔股份）+ 创新药（皓元医药/近岸蛋白/义翘神州）+ AI影视（龙版传媒/上海电影）」。网安封板质量最高（开盘快速封板、批量20cm涨停），中国长城主力净买3.22亿。<strong>首板资金流向 = 海外硬催化（微软/小摩后量子密码）+ 政策催化（工行农行150亿+网安法）+ 软件应用进攻，印证「冰点拐点向上、资金弃硬件买软件+网安」。</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块5：机构趋势 ==================== -->
+<section id="s5">
+  <div class="wrap">
+    <h2>四、机构趋势及趋势选股</h2>
+
+    <div class="card">
+      <h3>主力资金 / 机构席位（12-21 实取）</h3>
+      <ul>
+        <li><strong>机构参与度</strong>：12-21 龙虎榜机构席位 jg 实取成功。机构净买「创新药+网安」双线（贝瑞基因+1.03亿/九安医疗+7667万/义翘神州+4802万/拓尔思+3723万），净卖「网安高标+黄金」（赤峰黄金-7.01亿/电科网安-2.04亿/皓元医药-1.70亿/安恒信息-1.24亿）。<strong>「机构弃网安高标、转创新药」的结构切换信号明确。</strong></li>
+        <li><strong>资金性质</strong>：游资接力网安高标（中国长城+3.22亿/电科网安+2.27亿/利欧股份+1.85亿），机构派发网安中军（电科网安-2.04亿/安恒信息-1.24亿）转配创新药（贝瑞基因/义翘神州/九安医疗），量化在半导体/存储换手派发。<strong>「游资 vs 机构」在网安主线出现背离。</strong></li>
+        <li><strong>资金流向（当日）</strong>：净流入网络安全/软件开发/IT服务/华为昇腾/量子通信/信创；净流出半导体 -0.43%、贵金属 -3.22%、银行、白酒。<strong>「弃硬件、买软件+网安」的高低切换进攻，但机构同时「弃网安高标、转创新药」，主线内部已现分歧。</strong></li>
+        <li><strong>政策/产业催化</strong>：微软后量子密码迁移提前至2027年底 + 摩根大通2027年7月前部署 + 工行农行150亿投互联网投资基金 + 网安法2027-01-01施行 + 新药首发价格机制 + 存储龙头被ETF举牌 + MATCH法案众院表决。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>核心宽基 + 行业 ETF 申赎（资金净流入代理）</h3>
+      <ul>
+        <li>核心宽基：中证1000 +2.10% 领涨（小盘进攻）、中证500 +1.45%、创业板 +1.15%；上证50 -0.59% 领跌、沪深300 -0.08%、科创50 -1.04%（半导体硬件失血）。<strong>宽基呈「越小越涨」，权重未搭台。</strong></li>
+        <li>行业方向：网安/软件开发/信创/软件应用相关 ETF 获资金流入；<strong>「国家队」大买 ETF、7家半导体公司被举牌（沪硅产业ETF增持至5%）</strong>是半导体低位信号；黄金/银行/白酒相关 ETF 净流出。<span class="up">「国家队买ETF举牌半导体」+「资金切软件应用」双信号，但量能仅放量132亿，增量资金回流力度待观察。</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>趋势选股（2 只趋势股 + 操作表）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>操作</th><th>止盈/止损</th></tr>
+        <tr><td class="up">中国长城（000066）</td><td>信创整机硬件/国产算力，主力净买3.22亿居首（龙虎榜实取），网安+信创+算力整机三重叠加，机构+游资双确认</td><td>回踩10日线低吸，看信创/算力整机次日承接，不追高</td><td>止盈 +20% / 止损 -8%</td></tr>
+        <tr><td class="up">贝瑞基因（000710）</td><td>创新药/基因测序，机构净买1.03亿居首（龙虎榜实取），新药首发价格机制催化，机构「弃网安高标、转创新药」的承接标的</td><td>回踩10日线低吸，看创新药持续性，新药价格机制催化</td><td>止盈 +20% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>趋势逻辑：</strong>中国长城 = 「信创整机硬件 + 主力净买3.22亿居首 + 网安/信创/算力三重叠加」；贝瑞基因 = 「创新药/基因测序 + 机构净买1.03亿居首 + 新药首发价格机制催化」。分别代表「软件应用+算力整机」进攻方向与「机构资金切换的创新药」方向。<strong>关键：机构已「弃网安高标（电科网安/安恒信息）转创新药（贝瑞基因/义翘神州）」，明日需观察「网安主线是否高位分歧、创新药是否接棒」。</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块6：机会分析 ==================== -->
+<section id="s6">
+  <div class="wrap">
+    <h2>五、机会分析及仓位建议</h2>
+
+    <div class="card">
+      <h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
+      <table>
+        <tr><th>方向</th><th>舆情热度</th><th>预期差</th><th>结论</th></tr>
+        <tr><td class="up">网络安全/后量子密码</td><td>高（今日最强主线）</td><td>中（微软+小摩+工行农行+网安法硬催化，但机构已净卖中军）</td><td>盯中国长城/太极股份/海能达3进4，警惕「游资接力、机构派发」高标分歧</td></tr>
+        <tr><td class="up">信创/软件应用</td><td>中高</td><td>中（工行农行150亿+数据基建）</td><td>浙大网新8天4板/用友网络/税友股份/神州信息，软件应用端强于硬件</td></tr>
+        <tr><td class="up">创新药</td><td>中高</td><td>中（新药首发价格机制）</td><td>贝瑞基因/义翘神州/九安医疗，机构净买+政策催化，机构切换承接方向</td></tr>
+        <tr><td class="up">人形机器人</td><td>中</td><td>中（12-22苏州峰会）</td><td>兆威机电/福莱新材/德尔股份，峰会窗口接力轮动</td></tr>
+        <tr><td class="down">半导体/存储硬件</td><td>中（MATCH法案）</td><td>高（美光-6.22%映射）</td><td>存储持续失血，但「国家队买ETF举牌7家半导体」是低位信号，设备/材料相对扛跌</td></tr>
+        <tr><td class="down">房地产/ST退市股</td><td>低（跌停潮）</td><td>高（退市风险扩散）</td><td>金科锁定退市/绿地破1元/百傲化学拟ST，坚决回避</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>② 核心题材脉络梳理（按产业链环节）</h3>
+      <table>
+        <tr><th>环节</th><th>核心标的</th><th>卡位</th></tr>
+        <tr><td>网络安全（龙头）</td><td class="up">三六零 / 太极股份 / 中国长城</td><td>开盘1分钟涨停194万手 / 3连板 / 主力净买3.22亿居首</td></tr>
+        <tr><td>后量子密码（弹性）</td><td class="up">三未信安 / 安恒信息 / 亚信集团 / 宇信科技</td><td>20cm 涨停（批量，但安恒信息机构净卖1.24亿）</td></tr>
+        <tr><td>量子科技（高标）</td><td class="up">海能达 / 吉大正元</td><td>3连板一字 / 涨停</td></tr>
+        <tr><td>信创/软件应用</td><td class="up">用友网络 / 浙大网新 / 税友股份 / 神州信息</td><td>8天4板 / 主力净买6973万</td></tr>
+        <tr><td>创新药（机构承接）</td><td class="up">贝瑞基因 / 义翘神州 / 九安医疗</td><td>机构净买1.03亿 / 4802万 / 7667万</td></tr>
+        <tr><td>人形机器人</td><td>兆威机电 / 福莱新材 / 德尔股份</td><td>5天3板 / 20cm</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>③ 最强板块辨识度定位表</h3>
+      <table>
+        <tr><th>定位</th><th>股票</th><th>周一状态</th><th>周二看点</th></tr>
+        <tr><td>一字先锋</td><td class="up">海能达 / 粤宏远A</td><td>3连板一字</td><td>网安/机器人先锋，封板质量最高</td></tr>
+        <tr><td>中军</td><td class="up">中国长城 / 太极股份</td><td>主力净买3.22亿居首 / 3连板</td><td>信创整机龙头/中电科核心</td></tr>
+        <tr><td>异动标杆</td><td class="up">三未信安 / 宇信科技 / 拓尔思</td><td>20cm 涨停</td><td>后量子密码/网安弹性标杆</td></tr>
+        <tr><td>临近异动高标</td><td>国光电器 / 浙大网新</td><td>10天6板 / 8天4板</td><td>端侧AI情绪总龙 / 信创，防断板</td></tr>
+        <tr><td>机构派发预警</td><td class="down">电科网安 / 安恒信息 / 亚信集团</td><td>机构净卖2.04亿 / 1.24亿 / 2571万</td><td>网安中军被机构派发，明日防分歧</td></tr>
+        <tr><td>潜在弹性梯队</td><td>贝瑞基因 / 义翘神州 / 九安医疗</td><td>机构净买1.03亿 / 4802万 / 7667万</td><td>创新药机构承接方向</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>④ 仓位建议（仓位档位循环表）</h3>
+      <table>
+        <tr><th>情绪周期位置</th><th>仓位档位</th><th>操作</th></tr>
+        <tr><td>冰点拐点向上启动（当前·弱拐点）</td><td class="up">2-3 成试探做多</td><td>聚焦网安/后量子密码 + 软件应用 + 创新药，不追高，回踩低吸</td></tr>
+        <tr><td>冰点拐点向上确认（强拐点）</td><td class="up">3-5 成做多</td><td>放量破1.5万亿+权重搭台+主线续板确认后上主升</td></tr>
+        <tr><td>主升加速</td><td class="up">5-7 成进攻</td><td>持主线龙头，留现金防分化</td></tr>
+        <tr><td>情绪高潮</td><td class="down">开始减仓</td><td>兑现利润，降低风险敞口</td></tr>
+        <tr><td>高潮拐点向下</td><td class="down">清仓等待</td><td>空仓等冰点</td></tr>
+      </table>
+      <div class="notice"><strong>当前结论：冰点拐点向上启动（弱拐点），维持 2-3 成试探做多。</strong>核心命题=弱拐点能否「加量+搭台」升级为强拐点。观察三信号：①网安/后量子密码主线能否连续2日续板（海能达/太极股份3进4、天融信/电科网安晋级），且「机构是否继续净卖中军」（今日已净卖电科网安-2.04亿/安恒信息-1.24亿）②成交能否放量至1.4-1.5万亿上方 ③权重（上证50/沪深300）能否止跌搭台。满足前聚焦「网安/后量子密码 + 信创/软件应用 + 创新药 + 人形机器人」主升段；若网安高标分歧（机构继续派发中军）+主线熄火，则降回防守。需警惕「游资接力、机构派发」背离、量能不足、退市风险股扩散。</div>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 明日操作清单</h3>
+      <ul>
+        <li><strong>聚焦主升段</strong>：网络安全/后量子密码（中国长城/太极股份/海能达/天融信/三六零/宇信科技/神州信息，微软+小摩+工行农行+网安法硬催化）、信创/软件应用（浙大网新/用友网络/税友股份）、创新药（贝瑞基因/义翘神州/九安医疗，机构净买+新药价格机制）、人形机器人（兆威机电/福莱新材/德尔股份，12-22苏州峰会）。</li>
+        <li><strong>不追高、回踩低吸</strong>：网安/后量子密码首板占89.9%、空间板仅4板，等「3进4换手晋级 + 次日续板」确认；警惕「游资接力、机构派发」背离（机构已净卖电科网安-2.04亿/安恒信息-1.24亿）。</li>
+        <li><strong>回避硬件</strong>：半导体/存储（隔夜美光-6.22%映射、存储持续失血），但「国家队买ETF举牌7家半导体」是低位信号，设备/材料相对扛跌，可左侧关注。</li>
+        <li><strong>避雷</strong>：退市风险股扩散（金科股份锁定退市、绿地控股破1元、百傲化学拟ST明日停牌、协鑫集成立案）、黄金（赤峰黄金机构净卖7.01亿见顶）、高位算力。</li>
+        <li><strong>方向切换</strong>：若网安主线续板+权重搭台+放量 → 加仓主线；若网安高标分歧（机构继续派发）+主线熄火 → 降回 0-2 成防守；同时关注「机构转创新药」的承接（贝瑞基因/义翘神州）。</li>
+        <li><strong>纪律</strong>：冰点拐点向上「弱拐点」阶段，2-3 成试探做多，聚焦主线，等「主线续板 + 权重搭台 + 放量破1.5万亿」三信号确认后再上主升。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块7：思维导图 ==================== -->
+<section id="s7">
+  <div class="wrap">
+    <h2>六、投资思维导图</h2>
+    <div class="mindmap" id="mindmap"></div>
+    <p class="tagline">中心 = 冰点拐点向上弱拐点·网安/后量子密码爆发但机构派发中军（2-3成试探做多）；5 分支 = 政策催化 / 最强主线 / 情绪周期 / 海内外共振 / 操作策略。</p>
+  </div>
+</section>
+
+<!-- ==================== 数据源与免责 ==================== -->
+<section>
+  <div class="wrap">
+    <h2>数据源与口径说明</h2>
+    <ul>
+      <li><strong>指数行情</strong>：上证/深成/创业板/科创50/上证50/沪深300/中证500/中证1000 收盘数据，来自腾讯自选股 westock data_quote 实取（12-21 15:00 口径）。</li>
+      <li><strong>涨跌停家数/宽度</strong>：上涨 4714/下跌 777/涨停 92（封死86）/跌停 19/成交 1.36 万亿，来自 westock data_changedist 实取 + 证券时报数据宝/财联社交叉。</li>
+      <li><strong>连板梯队/封板率</strong>：国光电器10天6板/浙大网新8天4板/海能达/太极股份3连板，封板率约79%（财联社口径），来自财联社/东方财富Choice/韭研公社/数据宝交叉。</li>
+      <li><strong>板块热度/资金流</strong>：后量子密码+11.47%/软件开发+6.34%/网络安全+5.83%/华为昇腾+5.42%/量子通信+5.35%，来自 westock data_hot(board) 实取；主力净买榜（中国长城+3.22亿/电科网安+2.27亿）与机构席位（贝瑞基因+1.03亿/赤峰黄金-7.01亿）来自 12-21 westock data_lhb 实取（jg/gslmr 席位成功）。</li>
+      <li><strong>公告/舆情</strong>：巨潮资讯网 + 舆情热搜（工行农行150亿投互联网投资基金、百傲化学拟ST停牌、新药首发价格机制、存储龙头被ETF举牌、香港证监会发函），来自 westock data_hot(news) 实取 + 东方财富/财联社/券商中国/华尔街见闻多源交叉。</li>
+      <li><strong>隔夜美股</strong>：12-19（周五）美东收盘——道指+1.23%/纳指+1.92%/标普+1.46%，纳指周涨5.51%，Anthropic+12.78%破2万亿，网安ETF+5.5%（CrowdStrike/飞塔+5%），存储美光-6.22%，来自东方财富/中新经纬/财联社/新浪财经多源交叉。</li>
+      <li><strong>数据缺口（显式声明）</strong>：①12-22 未开盘，本页为「盘前夜版」，明日盘中/收盘数据待更新；②首板精确逐笔封板时间未全量实取，甘特图按「一字/早盘/盘中/午后」节奏代表性重构；③ETF 精确申赎数据未实取，以「国家队买ETF举牌半导体」新闻+板块资金净流入代理；④封板率/晋级率为财联社口径（收盘精确值待交易所披露）；⑤涨停「92家（触及）/86家（封死）」两口径并存，正文采用封死口径为主并显式标注。</li>
+    </ul>
+    <div class="disclaimer">
+      <strong>免责声明：</strong>本复盘内容基于公开市场数据整理，仅供个人研究参考，不构成任何投资建议。股市有风险，投资需谨慎。文中提及的个股仅为复盘分析用途，不代表任何买卖推荐。据此操作，风险自担。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MarketReview · 完整版日复盘 V4.4 · 2026-12-22（周二）· 盘前夜版（22:00）</div>
+</footer>
+
+<script>
+// 指数涨跌柱状图
+(function(){
+  var el=document.getElementById('idxChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis'},
+    grid:{left:50,right:20,top:30,bottom:40},
+    xAxis:{type:'category',data:['上证指数','深证成指','创业板指','科创50','上证50','沪深300','中证500','中证1000'],axisLabel:{color:'#8b949e',rotate:0,fontSize:10}},
+    yAxis:{type:'value',axisLabel:{color:'#8b949e',formatter:'{value}%'},splitLine:{lineStyle:{color:'#30363d'}}},
+    series:[{type:'bar',data:[
+      {value:0.12,itemStyle:{color:'#f85149'}},
+      {value:1.03,itemStyle:{color:'#f85149'}},
+      {value:1.15,itemStyle:{color:'#f85149'}},
+      {value:-1.04,itemStyle:{color:'#3fb950'}},
+      {value:-0.59,itemStyle:{color:'#3fb950'}},
+      {value:-0.08,itemStyle:{color:'#3fb950'}},
+      {value:1.45,itemStyle:{color:'#f85149'}},
+      {value:2.10,itemStyle:{color:'#f85149'}}
+    ],label:{show:true,position:'bottom',color:'#e6edf3',formatter:'{c}%'}}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 健康度九维雷达
+(function(){
+  var el=document.getElementById('healthChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{},
+    radar:{
+      indicator:[
+        {name:'量能支撑',max:10},{name:'涨停质量',max:10},{name:'主线清晰',max:10},
+        {name:'赚钱效应',max:10},{name:'情绪接力',max:10},{name:'游资活跃',max:10},
+        {name:'机构参与',max:10},{name:'外资态度',max:10},{name:'估值安全',max:10}
+      ],
+      axisName:{color:'#8b949e'},
+      splitLine:{lineStyle:{color:'#30363d'}},
+      splitArea:{areaStyle:{color:['rgba(255,255,255,.02)','rgba(255,255,255,.04)']}},
+      axisLine:{lineStyle:{color:'#30363d'}}
+    },
+    series:[{type:'radar',data:[{value:[5,6,8,8,6,7,6,5,5],name:'健康度',areaStyle:{color:'rgba(88,166,255,.25)'},lineStyle:{color:'#58a6ff'},itemStyle:{color:'#58a6ff'}}]}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 思维导图（SVG 放射状）
+(function(){
+  var el=document.getElementById('mindmap');
+  if(!el) return;
+  var W=1160,H=620,cx=W/2,cy=H/2;
+  var branches=[
+    {label:'政策催化',color:'#d29922',items:['微软后量子密码\n提前至2027年底','工行农行150亿\n投互联网投资基金','网安法2027-01-01\n施行罚款上限1000万']},
+    {label:'最强主线',color:'#f85149',items:['后量子密码+11.47%\n网络安全+5.83%','中国长城主力净买\n3.22亿居首','软件开发+6.34%\n软件应用强于硬件']},
+    {label:'情绪周期',color:'#f0883e',items:['冰点拐点向上弱拐点\n成交1.36万亿放量132亿','涨停92/跌停19\n上涨占比84%','空间板4板\n首板占89.9%']},
+    {label:'海内外共振',color:'#bc8cff',items:['隔夜美股网安ETF+5.5%\nCrowdStrike+5%','存储美光-6.22%\n映射A股存储失血','Anthropic破2万亿\nAI应用独强']},
+    {label:'操作策略',color:'#58a6ff',items:['2-3成试探做多\n聚焦网安/软件/创新药','警惕游资接力\n机构派发中军背离','不追高回踩低吸\n等3进4晋级']}
+  ];
+  var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  svg+='<defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2128"/><stop offset="100%" stop-color="#0d1117"/></radialGradient></defs>';
+  svg+='<rect width="'+W+'" height="'+H+'" fill="url(#cg)"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#161b22" stroke="#f0883e" stroke-width="2.5"/>';
+  svg+='<text x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="700">冰点拐点向上</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" fill="#f0883e" font-size="13" font-weight="700">弱拐点·2-3成试探</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" fill="#8b949e" font-size="11">网安爆发但机构派发中军 · 弃硬件买软件</text>';
+  var n=branches.length;
+  var angStep=2*Math.PI/n;
+  branches.forEach(function(b,i){
+    var ang=-Math.PI/2+i*angStep;
+    var bx=cx+Math.cos(ang)*250, by=cy+Math.sin(ang)*250;
+    svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+bx+'" y2="'+by+'" stroke="'+b.color+'" stroke-width="1.5" opacity="0.5"/>';
+    svg+='<circle cx="'+bx+'" cy="'+by+'" r="42" fill="#161b22" stroke="'+b.color+'" stroke-width="2"/>';
+    svg+='<text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" fill="'+b.color+'" font-size="14" font-weight="700">'+b.label+'</text>';
+    b.items.forEach(function(t,j){
+      var offx=Math.cos(ang)*95, offy=Math.sin(ang)*95;
+      var tx=bx+offx+Math.cos(ang)*60*(j-1);
+      var ty=by+offy+Math.sin(ang)*60*(j-1);
+      var lines=t.split('\n');
+      var s='<text x="'+tx+'" y="'+(ty-10)+'" text-anchor="middle" fill="#8b949e" font-size="11">';
+      lines.forEach(function(ln,k){s+='<tspan x="'+tx+'" dy="'+(k===0?0:14)+'">'+ln+'</tspan>';});
+      s+='</text>';
+      svg+=s;
+    });
+  });
+  svg+='</svg>';
+  el.innerHTML=svg;
+})();
+</script>
+</body>
+</html>
