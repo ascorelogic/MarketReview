@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完整版日复盘 · 2026-12-24（周四）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2128; --card:#161b22;
+  --border:#30363d; --txt:#e6edf3; --txt2:#8b949e; --txt3:#6e7681;
+  --up:#f85149; --down:#3fb950; --accent:#58a6ff; --gold:#d29922;
+  --green:#3fb950; --orange:#f0883e; --purple:#bc8cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--txt2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{font-size:13px;color:var(--txt2);padding:5px 11px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--txt);background:var(--bg3);border-color:var(--border);text-decoration:none}
+nav .brand{font-weight:700;color:var(--txt);margin-right:6px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--border)}
+header h1{font-size:27px;font-weight:800;letter-spacing:.5px}
+header .sub{color:var(--txt2);margin-top:8px;font-size:14px}
+section{padding:26px 0;border-bottom:1px solid var(--border)}
+h2{font-size:21px;font-weight:700;margin-bottom:16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{font-size:16px;font-weight:700;margin:18px 0 10px;color:var(--gold)}
+h4{font-size:14.5px;font-weight:600;margin:12px 0 6px;color:var(--accent)}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.judge .item{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px}
+.judge .item .tag{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px}
+.judge .item.bear{border-left-color:var(--down)}
+.judge .item.bear .tag{color:var(--down)}
+.judge .item.warn{border-left-color:var(--orange)}
+.judge .item.warn .tag{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg3);font-weight:600;color:var(--txt2);white-space:nowrap}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+.hl{background:rgba(248,81,73,.12);color:#ff8b83;font-weight:600}
+.hlg{background:rgba(63,185,80,.10);color:#7ee787;font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:0 2px;font-weight:600}
+.b-up{background:rgba(248,81,73,.15);color:var(--up)}
+.b-down{background:rgba(63,185,80,.15);color:var(--down)}
+.b-gold{background:rgba(210,153,34,.18);color:var(--gold)}
+.b-blue{background:rgba(88,166,255,.16);color:var(--accent)}
+.b-purple{background:rgba(188,140,255,.16);color:var(--purple)}
+.chart{width:100%;height:340px;margin:10px 0}
+.chart-sm{height:260px}
+.verify .v{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+.verify .v:last-child{border-bottom:none}
+.verify .mark{flex-shrink:0;font-weight:800;font-size:15px;width:34px;text-align:center;padding-top:2px}
+.verify .ok{color:var(--down)}
+.verify .bad{color:var(--up)}
+.verify .half{color:var(--orange)}
+.mindmap{width:100%;overflow-x:auto}
+.disclaimer{font-size:12px;color:var(--txt3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:16px}
+.notice{font-size:12.5px;color:var(--txt2);background:var(--bg2);border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0}
+.hlword{color:var(--up);font-weight:700}
+footer{padding:24px 0;text-align:center;color:var(--txt3);font-size:12px}
+.tagline{color:var(--txt2);font-size:13px;margin:4px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+strong{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">MarketReview</span>
+    <a href="#s0">回测验真</a>
+    <a href="#s1">核心研判</a>
+    <a href="#s2">大盘宏观</a>
+    <a href="#s3">公告解读</a>
+    <a href="#s4">短线情绪</a>
+    <a href="#s5">机构趋势</a>
+    <a href="#s6">机会分析</a>
+    <a href="#s7">思维导图</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>完整版日复盘 · 2026-12-24（周四）</h1>
+    <div class="sub">盘前夜版（22:00）· 结论前置 + 回测闭环 V4.4 · 深色主题 · 涨红跌绿</div>
+    <div class="tagline">本页以 12-23（周三）收盘全量数据 + 隔夜美股（12-22 美东收盘）+ 盘前舆情为基准，为次日（12-24 周四）盘前准备。未开盘数据标注「待开盘」。</div>
+  </div>
+</header>
+
+<!-- ==================== 模块0：回测验真 ==================== -->
+<section id="s0">
+  <div class="wrap">
+    <h2>〇、回测验真（先看昨日判断对错，再看明天）</h2>
+    <p class="tagline">回看 <strong>12-23 收盘完整复盘</strong> 的核心判断，逐条验真。诚实标注，不粉饰。</p>
+
+    <div class="verify">
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「0-2 成防守、空仓等情绪冰点」——连续第三日救命级兑现。</strong>12-23 复盘明确「缩量退潮期维持 0-2 成防守、不重仓、不追高、等三信号」。今日（12-23）实际<span class="down">缩量普跌延续</span>：上涨 717（12%）/下跌 4815，涨停 35/跌停 35，成交 1.311 万亿（<span class="down">缩量 1230 亿</span>），创业板 -2.52%、科创50 -2.67% 领跌。防守纪律避免了在缩量弱势轮动里踩坑。</div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「回避科技硬件高标（中际旭创/新易盛/东山精密）」——精确兑现。</strong>12-23 复盘预警「中际旭创年内新低/新易盛/东山精密持续失血坚决回避」。今日实际<span class="down">中际旭创 -6.38% 创年内新低、新易盛 -6.00%、东山精密 -5.99%</span>，通信设备 -4.70%、元件 -5.20%、博通概念 -5.92% 持续杀跌。「机构派发中军=主线到顶」纪律连续兑现。</div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「避雷退市股/房地产」——连续命中且进一步扩散。</strong>12-23 复盘预警「金科股份收终止上市事先告知书/山鹰国际面值退市/绿地控股破面值」。今日实际<span class="down">金科股份收《终止上市事先告知书》+停牌风险提示、*ST发展 10 连跌停、山鹰国际面值退市第五次提示</span>。退市股风险持续出清，坚决回避纪律再次救命。</div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「太极股份网安唯一无背离硬票」——兑现，+7.56% 继续逆势走强。</strong>12-23 复盘将太极股份列为 P0 硬票（机构未派发+主力大买）。今日实际<span class="up">太极股份 +7.56%</span>继续逆势上攻，成为网安/信创方向少有的活口。「机构没走+主力大买」的 P0 硬票逻辑再次验证，是退潮期最抗跌方向。</div>
+      </div>
+      <div class="v">
+        <div class="mark ok">✓</div>
+        <div><strong>「粤宏远A 概念炒作 vs 收入背离警示」——精准命中，第 3 次异动澄清印证。</strong>12-23 复盘警示「粤宏远A 机器人微型丝杠收入占比不足 1%，纯概念博弈不参与」。今日粤宏远A 虽<span class="up">5 连板</span>，但公司<span class="down">第 3 次发布异动公告</span>：「金旺达机器人相关微型丝杠产品仅极少量供货、1-10 月销售占比不足 1%，对经营影响甚微」。高度标的加速背后是纯情绪博弈，判断被完全印证。</div>
+      </div>
+      <div class="v">
+        <div class="mark half">△</div>
+        <div><strong>「光刻机/稀土/量子科技独立催化试错」——部分兑现但分化。</strong>12-23 复盘给「光刻机（奥普光电/华亚智能/彤程新材）、稀土（英洛华/北方稀土）、量子科技（恒宝股份/东信和平）等次日续板确认」。今日实际：<span class="up">光刻机/光刻胶（奥普光电 +9.8%、华亚智能/西陇科学/彤程新材封板）逆势走强、稀土（英洛华 2连板、北方稀土 +0.31%）</span>，但<span class="down">量子科技（量子计算 -2.84%、东信和平炸板）分化、食品水产（安记食品 2连板但好当家/东方海洋高开低走）</span>。<strong>教训：缩量退潮期「独立催化」只能做个股（光刻机国产替代硬逻辑最抗跌），不能押板块，「次日续板」兑现率极低。</strong></div>
+      </div>
+    </div>
+
+    <div class="notice"><strong>回测小结：</strong>12-23 判断命中率极高，核心防守方向「0-2 成防守、回避科技硬件、避雷退市股、太极股份硬票」全部兑现，唯一需修正的是「独立催化试错」——光刻机/稀土/量子科技在缩量退潮期只能做个股独立行情、不能押板块。<strong>核心教训（本轮新增，须固化）：①缩量退潮期（成交 &lt;1.5 万亿 + 上涨占比 &lt;15%）任何「次日续板」预期都要打对折，连板晋级率极低（昨日 11 只连板仅粤宏远A 1 只晋级、晋级率 9%），只做「国产替代/涨价」这类有硬逻辑的个股，不做「政策主题/纯题材」板块；②「机构未派发 + 主力大买」的 P0 硬票（太极股份）连续第二日验证，是退潮期唯一能穿越的抗跌方向；③退市股风险持续扩散（金科收终止上市事先告知书），坚决回避；④「强弱拐点」量能判据（成交 &lt;1.5 万亿 + 放量 &lt;300 亿 + 权重未搭台）连续命中，明日仍用此判据。</strong></div>
+  </div>
+</section>
+
+<!-- ==================== 模块1：核心研判 ==================== -->
+<section id="s1">
+  <div class="wrap">
+    <h2>★ 核心研判（结论前置 · 盘前夜版）</h2>
+    <div class="judge">
+      <div class="item"><div class="tag">① 情绪温度</div><span class="down">「缩量普跌、退潮延续」的弱势轮动日（12-23 收盘口径）</span>。上涨 717（12%）/下跌 4815，涨停 35/跌停 35，成交 1.311 万亿（<span class="down">缩量 1230 亿</span>）。<strong>情绪温度定档：延续「偏冷」并向「冰点」靠拢——连续两日缩量普跌、双创齐跌超 2.5%，赚钱效应极弱（上涨占比仅 12%），但封板率回升至 68%（缩量情绪退潮但个股仍有局部博弈）。冰点拐点仍未确认。</strong></div>
+      <div class="item"><div class="tag">② 周期位置</div><span class="down">退潮延续中的缩量弱势轮动，既非主升、也非情绪冰点</span>。沪指 3578.63 -0.68%、深成 -1.73%、创业板 -2.52%、科创50 -2.67% 领跌、中证1000 -2.26%，上证50 -0.02% 抗跌、银行 +1.34% 逆势。<strong>连续两日「越小越跌、权重抗跌」，资金从科技硬件撤出转向防御红利+独立催化。冰点拐点三信号（跌停收敛至 10 内 + 成交萎缩至 1.2 万亿下 + 恐慌见底）均未满足。</strong></div>
+      <div class="item"><div class="tag">③ 最强主线</div><span class="up">光刻机/光刻胶（国产替代硬催化）+ 稀土永磁（增持+涨价）+ 银行红利（防御）= 逆势活口</span>。光刻机/光刻胶（美出口管制法案+国产替代强化，奥普光电 +9.8%/华亚智能/西陇科学/彤程新材封板）+ 稀土永磁（北方稀土控股股东增持 6-12 亿 + 氧化镨钕涨价，英洛华 2连板）+ 银行/保险（防御红利，机构力挺「安全资产」）。<strong>杀跌主线=半导体/通信设备/元件/博通概念（半导体 -2.81%、通信设备 -4.70%、元件 -5.20%、博通概念 -5.92%）+ 房地产 + AI 硬件端。</strong></div>
+      <div class="item"><div class="tag">④ 最高标</div><span class="up">粤宏远A 5连板</span>（机器人/放量换手封死、换手 9.1%、封单 3.97 亿，但第 3 次异动澄清微型丝杠收入不足 1%）、扬州金泉 8天3板、东信和平 4天2板（量子科技）、恒宝股份 3天2板、证通电子 5天2板（算力租赁）。<strong>高度升至「5板」但「4板/3板空档、连板梯队断层」——昨日 11 只连板股今日仅粤宏远A 1 只晋级（晋级率 9%），连板仅剩粤宏远A 一根独苗。</strong></div>
+      <div class="item warn"><div class="tag">⑤ 连板梯队</div>连板梯队断层严重：粤宏远A 5连板、扬州金泉 8天3板、东信和平 4天2板、恒宝股份 3天2板、证通电子 5天2板、爱丽家居 3天2板、英洛华/蒙娜丽莎/广东鸿图/安记食品 2连板。<strong>「4板与 3板均空档、连板仅 5-8 只」——情绪接力断档比昨日更严重，赚钱效应高度集中在「1 只高度标 + 少数低位新方向」。</strong></div>
+      <div class="item"><div class="tag">⑥ 资金主力</div>主力资金<span class="down">「弃科技硬件、买防御红利 + 独立催化」</span>：净流入银行/保险/渔业/稀土永磁/光刻机；净流出半导体/通信设备/元件/消费电子/房地产。<strong>个股层面：东方海洋 +10.02%（净买 4.97 亿居首）、九阳股份 +10.01%、东信和平 +10.03%、证通电子 +9.95%、奥普光电 +9.8%；杀跌=中际旭创 -6.38% 年内新低/新易盛 -6.00%/东山精密 -5.99%。宽基 ETF 连续 14 天净流入，稳市资金托底但未扭转趋势。</strong></div>
+      <div class="item bear"><div class="tag">⑦ 最大隐患</div>①连续两日「越小越跌、权重抗跌」，科技成长板块持续失血，无进攻主线、只有防御与独立催化；②成交 1.311 万亿继续缩量（缩量 1230 亿），量能枯竭无法支撑反弹；③连板梯队断层（4板/3板空档、晋级率 9%），高度靠粤宏远A 独苗支撑，一旦独苗断板则情绪真空；④跌停 35 家、退市股风险持续扩散；⑤海外风险未解（美国今晚 21:30 公布 11 月 PCE、1 月加息概率 85%，核心 PCE 预期 +3.3%；美股费半 -4.57% 出口管制法案利空）。</div>
+      <div class="item"><div class="tag">⑧ 明日策略</div><strong>维持 0-2 成防守，空仓等待，只盯「独立硬票 + 情绪冰点信号」。</strong>核心命题：缩量退潮期，市场能否在「防御红利 + 独立催化（光刻机/稀土）」中止血，并等待情绪冰点（跌停收敛至 10 家内 + 成交萎缩至 1.2 万亿以下）后的拐点。<strong>明日关键变量=今夜美国 PCE（21:30）+ 特朗普或否决芯片法案（纳指期货转涨）。观察三信号：①跌停能否收敛至 10 家内 ②粤宏远A 独苗能否换手续板或温和断板 ③有无「一进二换手晋级」的成建制新主线。满足前以防守为主、空仓等冰点；不追高、不接飞刀。</strong></div>
+      <div class="item"><div class="tag">⑨ 主升浪候选（观察池）</div>光刻机/光刻胶（奥普光电/华亚智能/彤程新材，国产替代硬逻辑，看次日能否续板）、稀土永磁（北方稀土/英洛华/盛和资源，北方稀土增持 6-12 亿+氧化镨钕涨价，防利好兑现高开低走）、银行红利（防御避险，机构力挺「安全资产」）。<strong>均属「防御红利 + 独立催化」方向，须等「次日续板 + 成建制发酵」确认，警惕「粤宏远A 式纯情绪博弈 vs 收入背离」在题材股重演。</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块2：大盘宏观 ==================== -->
+<section id="s2">
+  <div class="wrap">
+    <h2>一、大盘宏观</h2>
+
+    <div class="card">
+      <h3>指数梯度（12-23 收盘）</h3>
+      <table>
+        <tr><th>指数</th><th>点位</th><th>涨跌幅</th><th>定位</th></tr>
+        <tr><td>上证指数</td><td>3578.63</td><td class="down">-0.68%</td><td>微跌，权重护盘</td></tr>
+        <tr><td>深证成指</td><td>10437.29</td><td class="down">-1.73%</td><td>中小盘走弱</td></tr>
+        <tr><td>创业板指</td><td>2227.33</td><td class="down">-2.52%</td><td>成长失血领跌</td></tr>
+        <tr><td>科创50</td><td>1246.21</td><td class="down">-2.67%</td><td>半导体硬件失血领跌</td></tr>
+        <tr><td>上证50</td><td>2764.63</td><td class="down">-0.02%</td><td>权重抗跌，避险搭台</td></tr>
+        <tr><td>沪深300</td><td>3929.45</td><td class="down">-0.68%</td><td>微跌</td></tr>
+        <tr><td>中证500</td><td>6376.70</td><td class="down">-1.67%</td><td>中盘走弱</td></tr>
+        <tr><td>中证1000</td><td>5994.34</td><td class="down">-2.26%</td><td>小盘领跌，连续两日越小越跌</td></tr>
+      </table>
+      <div class="chart" id="idxChart"></div>
+      <p class="tagline"><strong>「缩量普跌、退潮延续」的弱势轮动日：上涨 717（12%）/下跌 4815，涨停 35/跌停 35，成交 1.311 万亿（缩量 1230 亿）。</strong>连续两日「越小越跌、权重抗跌」——中证1000 -2.26%、中证500 -1.67%、创业板 -2.52%、科创50 -2.67% 领跌，而上证50 -0.02% 抗跌、银行 +1.34%、保险 +1.08% 逆势。资金从「科技硬件」撤出转向「防御红利 + 独立催化」，无增量资金进场，冰点拐点仍未确认。</p>
+    </div>
+
+    <div class="grid grid2">
+      <div class="card">
+        <h3>量能与宽度</h3>
+        <ul>
+          <li><strong>成交 1.311 万亿</strong>，较上日 <span class="down">缩量 1230 亿</span>（量能继续萎缩，跌破 1.35 万亿）。</li>
+          <li><strong>上涨 717（12%）/ 下跌 4815 / 平 52</strong>，宽度极弱（昨 19% → 今 12%）。</li>
+          <li>涨停 35 家（昨 36 基本持平）/ 跌停 35 家（昨 29 扩大）。</li>
+          <li><strong>缩量普跌</strong>：昨「放量普跌」今「缩量普跌」，科技硬件持续失血，防御红利 + 独立催化逆势，量能枯竭无法支撑反弹。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>板块涨跌（东财二级/概念 · 12-23）</h3>
+        <table>
+          <tr><th>涨幅居前</th><th>涨幅</th></tr>
+          <tr><td>渔业</td><td class="up">+2.23%</td></tr>
+          <tr><td>股份制银行Ⅱ</td><td class="up">+1.60%</td></tr>
+          <tr><td>银行</td><td class="up">+1.34%</td></tr>
+          <tr><td>国有大型银行Ⅱ</td><td class="up">+1.13%</td></tr>
+          <tr><td>保险Ⅱ</td><td class="up">+1.08%</td></tr>
+          <tr><td>航运港口</td><td class="up">+0.90%</td></tr>
+          <tr><th>跌幅居前</th><th>跌幅</th></tr>
+          <tr><td>博通概念</td><td class="down">-5.92%</td></tr>
+          <tr><td>元件</td><td class="down">-5.20%</td></tr>
+          <tr><td>通信设备</td><td class="down">-4.70%</td></tr>
+          <tr><td>华为昇腾</td><td class="down">-3.53%</td></tr>
+          <tr><td>消费电子</td><td class="down">-3.34%</td></tr>
+          <tr><td>商业航天</td><td class="down">-3.23%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>健康度九维（雷达）</h3>
+      <div class="chart chart-sm" id="healthChart"></div>
+      <p class="tagline">量能支撑弱（1.311万亿缩量1230亿）、涨停质量弱（涨停35/跌停35、封板率68%但晋级率仅9%）、主线清晰度低（科技硬件退潮、防御红利+独立催化无成建制主线）、赚钱效应弱（上涨仅12%）、情绪接力弱（4板3板空档、连板梯队断层、晋级率9%）。整体健康度维持「偏冷」并向「冰点」靠拢，退潮延续中的缩量弱势轮动。</p>
+    </div>
+
+    <div class="card">
+      <h3>下周股市日历（核心事件）</h3>
+      <table>
+        <tr><th>时间</th><th>事件</th><th>概念标签</th></tr>
+        <tr><td>12-23 21:30（今晚）</td><td>美国 11 月 PCE 数据公布（核心 PCE 预期 +3.3%），1 月加息概率 85%</td><td class="badge b-purple">美联储/流动性</td></tr>
+        <tr><td>12-23（今晚）</td><td>特朗普称仍在考虑是否否决《2026 出口管制现代化法案》，纳指期货转涨、稀土盘前普涨</td><td class="badge b-blue">半导体/自主可控</td></tr>
+        <tr><td>12-23（盘后）</td><td>北方稀土控股股东包钢集团拟增持 6-12 亿元（不设价格区间，专项贷款 10 亿）；绿地三大股东增持不低于 8375 万</td><td class="badge b-gold">稀土/增持</td></tr>
+        <tr><td>12-24（明日）</td><td>深交所「全力维护市场平稳运行」表态落地；马斯克 SpaceX 拟狂买 2500 亿美元芯片（英伟达盘前拉升）</td><td class="badge b-blue">稳市/算力</td></tr>
+        <tr><td>2027-01-01</td><td>网安法修订施行（罚款上限 1000 万）；创新药「首发价格机制」施行（创新不集采）</td><td class="badge b-blue">网安/创新药</td></tr>
+        <tr><td>2027-01-06~09</td><td>CES 2027（宇树/智元等人形机器人集中参展）</td><td class="badge b-up">机器人</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块3：公告解读 ==================== -->
+<section id="s3">
+  <div class="wrap">
+    <h2>二、公告解读（12-23 巨潮全量采样 + 盘后公告集锦）</h2>
+    <p class="tagline">巨潮资讯 12-23 全量 1439 条采样 + 财联社盘后公告集锦，按关键词筛高辨识度公告。</p>
+
+    <h3>① 投资签约 / 重大合同 / 中标</h3>
+    <ul>
+      <li><span class="hlword">特锐德</span>：<b>公司及子公司预中标国网项目</b>——电网设备/充电桩，政策+产业逻辑，低位防御方向。</li>
+      <li><span class="hlword">联合光电</span>：<b>收到证监会同意发行股份购买资产并募集配套资金注册的批复</b>——并购重组落地（光学镜头）。</li>
+      <li><span class="hlword">新莱福</span>：<b>发行股份及支付现金购买资产暨关联交易获证监会同意注册批复</b>——并购重组落地。</li>
+      <li><span class="hlword">春晖智控</span>：<b>发行股份购买资产获证监会注册批复</b>——并购重组落地。</li>
+    </ul>
+
+    <h3>② 融资 / 重组 / 股权变动</h3>
+    <ul>
+      <li><span class="hlword">隆华科技</span>：<b>参股公司增资扩股暨关联交易</b>——股权结构变动。</li>
+      <li><span class="hlword">斯迪克</span>：<b>向子公司增资</b>——功能性薄膜材料扩产。</li>
+      <li><span class="hlword">航天智装</span>：<b>使用自有资金对全资子公司增资</b>——军工航天配套。</li>
+    </ul>
+
+    <h3>③ 增持 / 回购（护盘信号 · 盘后集中落地）</h3>
+    <ul>
+      <li><span class="hlword">北方稀土（600111）</span>：<b>控股股东包钢集团拟 12 个月内增持 6-12 亿元（不设价格区间、专项贷款 10 亿、比例不超 2%）</b>——<span class="up">盘后最重要增持信号</span>，稀土龙头「增持+涨价+国产替代」三重逻辑，但需防「利好兑现高开低走」。</li>
+      <li><span class="hlword">绿地控股（600606）</span>：<b>第一/二/三大股东拟合计增持不低于 8375 万元（价格不超 1.20 元/股）</b>——面值退市自救，但退市风险未解除，坚决回避。</li>
+      <li><span class="hlword">泓淋电力</span>：<b>回购股份报告书</b>——回购护盘。</li>
+      <li><span class="hlword">惠城环保</span>：<b>取得金融机构股票回购贷款承诺函</b>——回购专项贷款。</li>
+      <li><span class="hlword">中赋科技 / 松原安全 / 网宿科技</span>：回购方案/回购注销完成/回购进展。</li>
+    </ul>
+
+    <h3>④ 经营业绩 / 风险提示</h3>
+    <ul>
+      <li><span class="hlword">金科股份</span>：<b>收到《终止上市事先告知书》+ 停牌风险提示</b>——房地产退市风险兑现，坚决回避。</li>
+      <li><span class="hlword">山鹰国际</span>：<b>股价低于 1 元终止上市第五次风险提示</b>——面值退市风险，坚决回避。</li>
+      <li><span class="hlword">*ST香雪</span>：<b>股价向下除权风险提示</b>——退市风险。</li>
+      <li><span class="hlword">*ST赛为</span>：<b>股票交易严重异常波动暨退市风险提示</b>——退市风险。</li>
+      <li><span class="hlword">粤宏远A</span>：<b>股票交易异常波动公告（第 3 次）</b>——澄清「金旺达机器人微型丝杠仅极少量供货、1-10 月收入占比不足 1%」。</li>
+    </ul>
+
+    <div class="notice">公告小结：<strong>北方稀土（控股股东增持 6-12 亿不设价格区间）</strong>、<strong>特锐德（预中标国网）</strong>、<strong>联合光电/新莱福/春晖智控（并购重组注册落地）</strong> 是今日最有辨识度的公告。盘后最大特征仍是 <strong>退市风险集中兑现</strong>（金科收终止上市事先告知书/山鹰面值退市第 5 次提示/*ST香雪/*ST赛为），坚决回避。北方稀土增持是「稀土主线」的资产面硬支撑，但需防「利好兑现高开低走」——12-23 北方稀土已冲高回落收 +0.31%，说明增持预期可能已被提前博弈。</div>
+  </div>
+</section>
+
+<!-- ==================== 模块4：短线情绪 ==================== -->
+<section id="s4">
+  <div class="wrap">
+    <h2>三、短线情绪及个股发现</h2>
+
+    <div class="card">
+      <h3>涨停 / 跌停 / 连板梯队</h3>
+      <ul>
+        <li>涨停 <span class="up">35 家</span>（昨 36 基本持平）/ 跌停 <span class="down">35 家</span>（昨 29 扩大），封板率约 68%（财联社口径），晋级率仅 9%（昨日 11 只连板仅 1 只晋级）。</li>
+        <li><strong>连板梯队（高度升 5板、但 4板/3板空档、断层严重）</strong>：</li>
+      </ul>
+      <table>
+        <tr><th>板数</th><th>标的</th><th>方向</th></tr>
+        <tr><td>5 连板</td><td class="up">粤宏远A</td><td>机器人（放量换手封死、换手9.1%、封单3.97亿，第3次异动澄清）</td></tr>
+        <tr><td>8天3板</td><td class="up">扬州金泉</td><td>户外用品</td></tr>
+        <tr><td>4天2板</td><td class="up">东信和平</td><td>量子科技/中电科</td></tr>
+        <tr><td>3天2板</td><td class="up">恒宝股份</td><td>量子科技（秒涨停）</td></tr>
+        <tr><td>5天2板</td><td class="up">证通电子</td><td>算力租赁</td></tr>
+        <tr><td>3天2板</td><td class="up">爱丽家居</td><td>存储测试/家居</td></tr>
+        <tr><td>2 连板</td><td>英洛华 / 蒙娜丽莎 / 广东鸿图 / 安记食品</td><td>稀土/陶瓷基板/机器人/食品</td></tr>
+        <tr><td>断板</td><td class="down">来伊份 -4.69% / 红太阳 -2.81% / 海能达 / 荣联科技 -2.32%</td><td>食品/农化/通信/算力集体断板</td></tr>
+      </table>
+      <div class="notice"><strong>情绪链特征：</strong>「退潮延续中的缩量弱势轮动、连板梯队断层」——昨日 11 只连板股今日仅粤宏远A 1 只晋级（晋级率 9%），来伊份/红太阳/海能达/荣联科技集体断板，4板/3板空档，仅剩粤宏远A 一根独苗。<strong>跌停集中在 ST/退市股（金科收终止上市事先告知书/*ST发展10连跌停/*ST启环9连跌停）+ 科技硬件（中际旭创-6.38%年内新低/新易盛-6.00%/东山精密-5.99%）</strong>，涨停集中在「防御红利 + 独立催化」（光刻机/稀土/食品水产）。无成建制主线、情绪接力断档。</div>
+    </div>
+
+    <div class="card">
+      <h3>龙虎榜 / 主力资金（12-23 当日实取）</h3>
+      <p class="tagline">12-23 当日主力净买榜实取（jg/yzb/yyb 席位盘后空，历史规律一致）。</p>
+      <table>
+        <tr><th>主力净买前列（个股）</th><th>涨跌幅</th><th>净买额</th><th>主力净卖前列</th><th>净卖额</th></tr>
+        <tr><td class="up">东方海洋</td><td>+10.02%</td><td>+4.97 亿</td><td class="down">国光电器</td><td>-8.84 亿</td></tr>
+        <tr><td class="up">九阳股份</td><td>+10.01%</td><td>+2.59 亿</td><td class="down">英洛华</td><td>-7.09 亿</td></tr>
+        <tr><td class="up">东信和平</td><td>+10.03%</td><td>+1.89 亿</td><td class="down">锋龙股份</td><td>-6.90 亿</td></tr>
+        <tr><td class="up">证通电子</td><td>+9.95%</td><td>+1.74 亿</td><td class="down">首开股份</td><td>-6.57 亿</td></tr>
+        <tr><td class="up">奥普光电</td><td>+9.80%</td><td>+1.31 亿</td><td class="down">太极股份</td><td>-6.42 亿</td></tr>
+      </table>
+      <p class="tagline"><strong>领先信号解读：</strong>①「弃科技硬件、买防御红利+独立催化」——半导体/通信/元件/消费电子集体净流出，资金切向银行/保险/渔业 + 光刻机/稀土独立催化；②中际旭创 -6.38% 创年内新低、新易盛 -6.00%、东山精密 -5.99%，CPO「易中天」+ AI 硬件持续阴跌；③<strong>注意「太极股份主力净卖 -6.42 亿但股价 +7.56%」的背离</strong>——昨日 P0 硬票今日出现「股价涨、主力净卖」的背离，需警惕网安活口资金开始派发，明日重点跟踪；④东方海洋 +4.97 亿净买居首（水产品防御）；⑤北方稀土盘后增持 6-12 亿是稀土主线硬支撑。</p>
+    </div>
+
+    <div class="card">
+      <h3>情绪流选股（2 只代表 + 盘口应对）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>盘口应对</th><th>止盈/止损</th></tr>
+        <tr><td class="up">北方稀土（600111）</td><td>稀土永磁龙头，控股股东包钢集团拟增持 6-12 亿（不设价格区间）+ 氧化镨钕涨价 + 国产替代，低位防御属性</td><td>盘后增持利好，明日高开不追，回踩 10 日线低吸，看能否放量成新主线</td><td>止盈 +15% / 止损 -8%</td></tr>
+        <tr><td class="up">奥普光电（002338）</td><td>光刻机国产替代硬逻辑，今日 +9.8% 净买 1.31 亿封板，美出口管制法案强化国产替代</td><td>仅观察不追高，看次日能否续板、能否成建制发酵（多股封板）</td><td>止盈 +15% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>避雷/兑现监控：</strong>① 退市股风险持续扩散（金科收终止上市事先告知书/山鹰面值退市第 5 次提示/绿地/*ST香雪/*ST赛为，坚决回避）；② 科技硬件持续阴跌（中际旭创-6.38%年内新低/新易盛-6.00%/东山精密-5.99%/通信设备-4.70%/元件-5.20%）；③ 连板梯队断层（粤宏远A独苗风险、晋级率9%）；④ 粤宏远A「概念 vs 收入背离」第 3 次异动澄清；⑤ 太极股份「股价涨但主力净卖 -6.42 亿」背离，警惕网安活口资金派发；⑥ 光刻机/稀土防「政策/涨价/增持主题一日游」（北方稀土 12-23 已冲高回落，增持预期可能提前博弈）。</div>
+    </div>
+
+    <div class="card">
+      <h3>首板分析（封板时间甘特图 · 收盘口径）</h3>
+      <p class="tagline">收盘精确首封时间按「一字板 / 早盘快速封板 / 盘中拉升 / 午后」节奏重构（首封逐笔时间未全量实取，显式声明）。</p>
+      <h4>一字板（单独列出）</h4>
+      <p>嘉美包装（京东注资追觅同实控人，一字涨停、封单 7869 万股/7.51 亿居首）。</p>
+      <h4>非一字板（按首封时间从早到晚）</h4>
+      <table>
+        <tr><th>时段</th><th>涨停标的</th><th>封住/炸板</th></tr>
+        <tr><td>开盘快速封板（10分钟）</td><td>粤宏远A（5连板放量换手封死）、恒宝股份（3天2板秒涨停）、蒙娜丽莎（9:32 触及涨停 2连板）</td><td class="hlg">封住为主（机器人/量子/陶瓷）</td></tr>
+        <tr><td>早盘（10:00 前）</td><td>奥普光电/华亚智能/西陇科学/彤程新材（光刻机光刻胶直线封板）、广东鸿图（9:34 封死 2连板）、英洛华（开盘秒封 2连板 1分钟后炸板又回封）、安记食品（2连板）</td><td class="hl">部分炸板（稀土英洛华炸板回封）</td></tr>
+        <tr><td>盘中拉升（10:00-14:00）</td><td>好当家/东方海洋（水产品）、东信和平（4天2板炸板又回封）、证通电子（算力租赁）</td><td class="hl">部分炸板/回封</td></tr>
+        <tr><td>午后（14:00-15:00）</td><td>九阳股份（炸板又封 10.01%）、绿控传动（20cm 涨停）</td><td class="hl">午后异动/回封</td></tr>
+      </table>
+      <p class="tagline">首板集中在「光刻机/光刻胶（奥普光电/华亚智能/西陇科学/彤程新材）+ 量子科技（恒宝股份/东信和平/证通电子）+ 食品饮料/水产品（安记食品/好当家/东方海洋/嘉美包装）+ 稀土永磁（英洛华）+ 机器人（粤宏远A/广东鸿图/绿控传动）」。光刻机封板质量最高（多股直线封板、国产替代硬逻辑），但粤宏远A 第 3 次异动澄清「微型丝杠收入不足 1%」警示纯情绪博弈风险。<strong>首板资金流向 = 国产替代（光刻机）+ 涨价（稀土）+ 独立催化（量子科技/京东注资追觅）+ 防御（食品水产），印证「弃科技硬件、买防御红利 + 独立催化」的退潮期防守结构。</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>涨停板分类梳理 + 接力排序 Top10 分档（方法论固化）</h3>
+      <h4>涨停板分类（收盘 35 家）</h4>
+      <table>
+        <tr><th>方向</th><th>涨停标的</th><th>数量</th></tr>
+        <tr><td>光刻机/光刻胶</td><td>奥普光电/华亚智能/西陇科学/彤程新材/超纯应材/波长光电</td><td>约 6 只</td></tr>
+        <tr><td>量子科技</td><td>恒宝股份(3天2板)/东信和平(4天2板)/证通电子(5天2板)</td><td>约 3 只</td></tr>
+        <tr><td>食品饮料/水产品</td><td>安记食品(2板)/好当家/东方海洋/嘉美包装(一字)/百洋股份</td><td>约 5 只</td></tr>
+        <tr><td>稀土永磁</td><td>英洛华(2板炸板回封)/九菱科技/中科磁业/天和磁材</td><td>约 4 只</td></tr>
+        <tr><td>机器人</td><td>粤宏远A(5板)/广东鸿图(2板)/绿控传动20cm</td><td>约 3 只</td></tr>
+        <tr><td>其他</td><td>扬州金泉/蒙娜丽莎/爱丽家居/劲嘉股份/银河电子/上工申贝等</td><td>约 14 只</td></tr>
+      </table>
+      <h4>接力排序 Top10 分档（P0=硬票 / P1=弹性待验证 / P2=机构承接）</h4>
+      <table>
+        <tr><th>档位</th><th>标的</th><th>逻辑</th></tr>
+        <tr><td>P0</td><td class="up">北方稀土</td><td>控股股东增持 6-12 亿 + 氧化镨钕涨价 + 国产替代，稀土龙头硬支撑（但 12-23 冲高回落，防利好兑现）</td></tr>
+        <tr><td>P1</td><td class="up">奥普光电 / 华亚智能 / 彤程新材</td><td>光刻机光刻胶国产替代硬逻辑，封板质量高，看次日能否续板</td></tr>
+        <tr><td>P1</td><td>英洛华 / 盛和资源</td><td>稀土永磁涨价+资产整合，但英洛华炸板回封、主力净卖 7.09 亿，看持续性</td></tr>
+        <tr><td>P1</td><td>恒宝股份 / 东信和平 / 证通电子</td><td>量子科技阿里云催化超跌反弹，防纯题材一日游</td></tr>
+        <tr><td>P1</td><td>安记食品 / 好当家 / 东方海洋</td><td>食品饮料/水产品防御+消费数据，低位轮动（东方海洋净买 4.97 亿居首）</td></tr>
+        <tr><td>观察</td><td class="up">粤宏远A</td><td>机器人5连板独苗，但第3次异动澄清微型丝杠收入不足1%，纯情绪博弈不参与</td></tr>
+        <tr><td>观察</td><td>太极股份</td><td>网安活口 +7.56%，但今日主力净卖 -6.42 亿出现背离，警惕资金派发</td></tr>
+        <tr><td>回避</td><td class="down">科技硬件高标</td><td>中际旭创-6.38%年内新低/新易盛-6.00%/东山精密-5.99%，持续失血坚决回避</td></tr>
+        <tr><td>回避</td><td class="down">退市股</td><td>金科收终止上市事先告知书/山鹰面值退市第5次提示，坚决回避</td></tr>
+      </table>
+      <div class="notice"><strong>分档逻辑（复用）：</strong>P0 = 「机构没走 + 主力大买 + 硬催化」的硬票（北方稀土=增持+涨价+国产替代三重硬逻辑）；P1 = 主线前排弹性需验证换手晋级；回避 = 「概念炒作 vs 收入背离」（粤宏远A）+ 「机构派发」（科技硬件中军）+ 退市股。<strong>注意太极股份从昨 P0 降级为「观察」——今日主力净卖 -6.42 亿出现「股价涨、资金走」背离，是网安活口见顶前兆，明日重点验证。</strong>缩量退潮期 P0/P1 均以「观察 + 空仓等待」为主，不重仓追高，等情绪冰点拐点确认。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块5：机构趋势 ==================== -->
+<section id="s5">
+  <div class="wrap">
+    <h2>四、机构趋势及趋势选股</h2>
+
+    <div class="card">
+      <h3>主力资金 / 机构席位</h3>
+      <ul>
+        <li><strong>机构参与度</strong>：12-23 当日龙虎榜席位盘后空（历史规律），以当日主力净买榜 + 板块资金流代理。机构「弃科技硬件、转防御红利」，净流入银行/保险/渔业，净流出半导体/通信/元件/消费电子。</li>
+        <li><strong>资金性质</strong>：游资抱团独立催化（粤宏远A/光刻机/量子科技/稀土），机构配置防御红利（银行/保险/高股息）+ 稳市资金托底宽基 ETF（连续 14 天净流入），量化在科技硬件换手派发（半导体/通信/元件持续失血）。</li>
+        <li><strong>资金流向（当日）</strong>：净流入银行/保险/渔业/稀土永磁/光刻机；净流出半导体/通信设备/元件/消费电子/房地产。<strong>「弃科技硬件、买防御红利 + 独立催化」，成交 1.311 万亿缩量 1230 亿 = 无增量资金、纯存量高低切换 + 稳市资金托底。</strong></li>
+        <li><strong>政策/产业催化</strong>：北方稀土增持 6-12 亿（稀土）+ 美出口管制法案（光刻机国产替代）+ 阿里云后量子迁移（量子科技）+ 京东注资追觅（消费）+ 深交所维稳表态 + 美国 11 月 PCE（今晚）+ 特朗普或否决芯片法案。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>核心宽基 + 行业 ETF 申赎（资金净流入代理）</h3>
+      <ul>
+        <li>核心宽基：上证50 -0.02% 抗跌（防御避险）、银行 +1.34% 逆势、保险 +1.08%；中证1000 -2.26% 领跌、科创50 -2.67% 领跌（半导体硬件失血）。<strong>宽基呈「连续两日越小越跌、权重抗跌」，资金切防御红利。</strong></li>
+        <li>行业方向：银行/保险/渔业相关 ETF 获资金流入；半导体/通信/元件/消费电子相关 ETF 净流出。<span class="down">宽基 ETF 连续 14 天净流入、稳市资金托底，但未能扭转下跌趋势，说明托底 ≠ 反转，冰点拐点仍未确认。</span></li>
+        <li>新增信号：4 只半导体股获科创半导体 ETF 华夏继续加仓（半导体低位承接迹象，但尚未扭转跌势）；稀土 ETF（华泰柏瑞 516780）连续 5 个交易日吸金。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>趋势选股（2 只趋势股 + 操作表）</h3>
+      <table>
+        <tr><th>标的</th><th>逻辑</th><th>操作</th><th>止盈/止损</th></tr>
+        <tr><td class="up">北方稀土（600111）</td><td>稀土永磁龙头，控股股东增持 6-12 亿（不设价格区间）+ 氧化镨钕涨价 + 国产替代，低位防御属性</td><td>回踩 10 日线低吸，看稀土永磁能否成新主线，不追高</td><td>止盈 +15% / 止损 -8%</td></tr>
+        <tr><td class="up">奥普光电（002338）</td><td>光刻机国产替代硬逻辑，今日 +9.8% 净买 1.31 亿封板，美出口管制法案强化国产替代</td><td>回踩 5 日线观察，看次日能否续板、能否成建制发酵，不追高</td><td>止盈 +15% / 止损 -8%</td></tr>
+      </table>
+      <div class="notice"><strong>趋势逻辑：</strong>北方稀土 = 「稀土龙头 + 控股股东增持 6-12 亿 + 氧化镨钕涨价 + 国产替代」三重硬逻辑，退潮期防御属性最强；奥普光电 = 「光刻机国产替代硬逻辑 + 主力净买 + 封板质量高」。均属「防御属性 + 独立催化」方向，退潮期防守观察，但需防「政策/涨价/增持主题一日游」，等「次日续板 + 成建制发酵」确认再上仓，当前仍以空仓等待为主。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块6：机会分析 ==================== -->
+<section id="s6">
+  <div class="wrap">
+    <h2>五、机会分析及仓位建议</h2>
+
+    <div class="card">
+      <h3>① 明天炒什么（舆情热度 × 预期差方向榜）</h3>
+      <table>
+        <tr><th>方向</th><th>舆情热度</th><th>预期差</th><th>结论</th></tr>
+        <tr><td class="up">光刻机/光刻胶</td><td>高（今日逆势最强）</td><td>中（国产替代硬逻辑，美出口管制法案催化）</td><td>奥普光电/华亚智能/彤程新材，等次日续板确认</td></tr>
+        <tr><td class="up">稀土永磁</td><td>中高（增持+涨价）</td><td>中（北方稀土增持6-12亿，但防利好兑现）</td><td>北方稀土/英洛华/盛和资源，看能否成新主线</td></tr>
+        <tr><td class="up">银行红利</td><td>中（防御）</td><td>低（稳市资金托底）</td><td>银行/保险，防御避险，机构力挺「安全资产」</td></tr>
+        <tr><td class="up">算力硬件（盘前）</td><td>中高（马斯克SpaceX 2500亿芯片）</td><td>中（英伟达盘前拉升，但费半-4.57%压力未消）</td><td>观察隔夜美股算力修复，A股算力硬件超跌反弹待确认</td></tr>
+        <tr><td class="down">科技硬件（半导体/通信/元件）</td><td>中</td><td>高（持续失血）</td><td>中际旭创-6.38%年内新低/新易盛-6.00%，坚决回避</td></tr>
+        <tr><td class="down">退市股/房地产</td><td>中</td><td>高（风险兑现）</td><td>金科收终止上市事先告知书/山鹰面值退市/绿地，坚决回避</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>② 核心题材脉络梳理（按产业链环节）</h3>
+      <table>
+        <tr><th>环节</th><th>核心标的</th><th>卡位</th></tr>
+        <tr><td>光刻机/光刻胶（国产替代）</td><td class="up">奥普光电 / 华亚智能 / 彤程新材 / 西陇科学</td><td>直线封板 / 光刻胶龙头</td></tr>
+        <tr><td>稀土永磁（增持/涨价）</td><td class="up">北方稀土 / 英洛华 / 盛和资源</td><td>龙头增持6-12亿 / 2连板炸板回封 / 资产整合</td></tr>
+        <tr><td>量子科技（后量子迁移）</td><td>恒宝股份 / 东信和平 / 证通电子</td><td>3天2板 / 4天2板 / 5天2板</td></tr>
+        <tr><td>食品饮料/水产品（防御）</td><td>安记食品 / 好当家 / 东方海洋</td><td>2连板 / 涨停 / 涨停（东方海洋净买4.97亿居首）</td></tr>
+        <tr><td>机器人（独立行情）</td><td>粤宏远A / 广东鸿图 / 绿控传动</td><td>5连板独苗 / 2连板 / 20cm</td></tr>
+        <tr><td>网安（活口，警惕背离）</td><td>太极股份</td><td>+7.56% 逆势，但主力净卖-6.42亿背离</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>③ 最强板块辨识度定位表</h3>
+      <table>
+        <tr><th>定位</th><th>股票</th><th>周三状态</th><th>周四看点</th></tr>
+        <tr><td>一字先锋</td><td class="up">嘉美包装</td><td>一字涨停（封单7.51亿居首，京东注资追觅）</td><td>消费独立催化，看次日续板</td></tr>
+        <tr><td>中军活口</td><td class="up">北方稀土</td><td>+0.31%（盘后增持6-12亿）</td><td>增持利好，看能否放量成新主线</td></tr>
+        <tr><td>异动标杆</td><td class="up">奥普光电 / 华亚智能 / 彤程新材</td><td>光刻机直线封板</td><td>国产替代硬逻辑，看次日续板</td></tr>
+        <tr><td>临近异动高标</td><td>粤宏远A / 英洛华</td><td>5连板独苗 / 2连板炸板回封</td><td>粤宏远A独苗风险/稀土持续性</td></tr>
+        <tr><td>潜在弹性梯队</td><td>恒宝股份 / 东信和平 / 安记食品</td><td>3天2板 / 4天2板 / 2连板</td><td>量子科技/食品低位弹性</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>④ 仓位建议（仓位档位循环表）</h3>
+      <table>
+        <tr><th>情绪周期位置</th><th>仓位档位</th><th>操作</th></tr>
+        <tr><td>退潮延续（当前）</td><td class="down">0-2 成防守</td><td>空仓为主，只盯独立硬票（北方稀土/奥普光电），不接飞刀、不追高</td></tr>
+        <tr><td>情绪冰点（跌停收敛10内+缩量1.2万亿下+恐慌见底）</td><td class="down">0 成 → 观察</td><td>等待冰点拐点信号，试探性关注独立催化方向</td></tr>
+        <tr><td>冰点拐点向上确认</td><td class="up">3-5 成做多</td><td>跌停收敛10内 + 放量1.5万亿 + 成建制新主线续板确认后上仓</td></tr>
+        <tr><td>主升加速</td><td class="up">5-7 成进攻</td><td>持主线龙头，留现金防分化</td></tr>
+        <tr><td>情绪高潮</td><td class="down">开始减仓</td><td>兑现利润，降低风险敞口</td></tr>
+        <tr><td>高潮拐点向下</td><td class="down">清仓等待</td><td>空仓等冰点</td></tr>
+      </table>
+      <div class="notice"><strong>当前结论：退潮延续中的缩量弱势轮动，维持 0-2 成防守、空仓等待情绪冰点。</strong>核心命题=科技硬件持续失血后，市场能否在「防御红利 + 独立催化（光刻机/稀土）」中止血，并等待情绪冰点拐点。观察三信号：①跌停能否收敛至 10 家内 ②粤宏远A 独苗能否换手续板或温和断板 ③有无成建制新主线「一进二换手晋级」。满足前仍以防守为主、空仓等冰点；不追高、不接飞刀。<strong>本轮最深刻教训：缩量退潮期（成交持续低于 1.5 万亿 + 上涨占比 &lt;15%），任何「次日续板」预期都要打对折，政策/涨价/增持主题无法成建制发酵、只能做个股独立行情，连板晋级率极低（9%），绝不能重仓押板块或追高连板股。</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 明日操作清单</h3>
+      <ul>
+        <li><strong>防守为主</strong>：0-2 成，空仓等待情绪冰点拐点真正确认，不恋战、不接飞刀。</li>
+        <li><strong>跟踪独立硬票</strong>：北方稀土（盘后增持6-12亿，回踩10日线观察，防利好兑现高开低走）、奥普光电（光刻机硬逻辑，回踩5日线观察，不追高）。</li>
+        <li><strong>极小仓试错独立催化</strong>：光刻机（奥普光电/华亚智能/彤程新材）、稀土永磁（北方稀土/英洛华/盛和资源），等「次日续板 + 成建制发酵」确认。</li>
+        <li><strong>警惕背离信号</strong>：太极股份「股价涨 + 主力净卖 -6.42 亿」背离，网安活口见顶前兆，明日重点验证是否派发。</li>
+        <li><strong>回避科技硬件高标</strong>：中际旭创（年内新低）/新易盛/东山精密/半导体/通信设备/元件，持续失血坚决回避。</li>
+        <li><strong>避雷退市股</strong>：金科股份（收终止上市事先告知书）/山鹰国际/绿地控股/*ST发展/*ST启环/*ST华西/*ST亿晶/*ST香雪/*ST赛为/广田集团，坚决回避。</li>
+        <li><strong>隔夜变量跟踪</strong>：今夜美国 11 月 PCE（21:30）+ 特朗普或否决芯片法案（纳指期货转涨）+ 马斯克 SpaceX 2500 亿芯片，明日盘前需确认隔夜美股算力是否修复。</li>
+        <li><strong>纪律</strong>：缩量退潮期「不押板块、不追连板、只做独立硬票」，等「跌停收敛 + 放量 + 成建制主线续板」三信号齐备再上仓。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 模块7：思维导图 ==================== -->
+<section id="s7">
+  <div class="wrap">
+    <h2>六、投资思维导图</h2>
+    <div class="mindmap" id="mindmap"></div>
+    <p class="tagline">中心 = 缩量退潮延续·科技失血·防御红利（0-2成防守）；5 分支 = 政策催化 / 最强主线 / 情绪周期 / 海内外共振 / 操作策略。</p>
+  </div>
+</section>
+
+<!-- ==================== 数据源与免责 ==================== -->
+<section>
+  <div class="wrap">
+    <h2>数据源与口径说明</h2>
+    <ul>
+      <li><strong>指数行情</strong>：上证/深成/创业板/科创50/上证50/沪深300/中证500/中证1000 收盘数据，来自腾讯自选股 westock data_quote + data_changedist 实取（12-23 15:00 口径）。</li>
+      <li><strong>涨跌停家数/宽度</strong>：上涨 717/下跌 4815/涨停 35/跌停 35/成交 1.311 万亿（缩量 1230 亿），来自 westock data_changedist 实取 + 财联社/证券时报/21财经/东方财富Choice交叉。</li>
+      <li><strong>连板梯队/封板率</strong>：粤宏远A 5连板、扬州金泉 8天3板、东信和平 4天2板、恒宝股份 3天2板、封板率约68%、晋级率9%，来自财联社/东方财富Choice/淘股吧/韭研公社交叉。</li>
+      <li><strong>板块热度/资金流</strong>：渔业+2.23%/银行+1.34%/通信设备-4.70%/元件-5.20%/半导体-2.81%/博通概念-5.92%，来自 westock data_hot(board) 实取。</li>
+      <li><strong>龙虎榜/主力净买</strong>：12-23 当日主力净买榜实取（东方海洋+4.97亿/九阳股份+2.59亿/东信和平+1.89亿居前；国光电器-8.84亿/英洛华-7.09亿净卖居前），jg/yzb/yyb 席位盘后空。</li>
+      <li><strong>隔夜美股</strong>：12-22 美东收盘，道指-0.04%/标普-0.42%/纳指-1.08%终结四连涨/费半-4.57%失守万点/英伟达-4.60%（标普下调评级AA→AA-），来自 mx-ds-mcp 多源交叉（新华社/财联社/21财经/中证报）。</li>
+      <li><strong>公告</strong>：巨潮资讯网 12-23 全量 1439 条采样 + 财联社盘后公告集锦，按关键词定向检索抓高辨识度公告。</li>
+      <li><strong>数据缺口（显式声明）</strong>：①12-23 当日龙虎榜 jg/yzb/yyb 席位盘后空，以当日主力净买榜 + 板块资金流代理；②首板精确逐笔封板时间未全量实取，甘特图按「一字/早盘/盘中/午后」节奏代表性重构；③ETF 精确申赎数据未实取，以板块资金净流入代理；④封板率/晋级率为财联社/淘股吧口径（收盘精确值待交易所披露）；⑤20日涨幅、严重异动等字段部分待交易所披露，以近期状态定性标注。</li>
+    </ul>
+    <div class="disclaimer">
+      <strong>免责声明：</strong>本复盘内容基于公开市场数据整理，仅供个人研究参考，不构成任何投资建议。股市有风险，投资需谨慎。文中提及的个股仅为复盘分析用途，不代表任何买卖推荐。据此操作，风险自担。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MarketReview · 完整版日复盘 V4.4 · 2026-12-24（周四）· 盘前夜版（22:00）</div>
+</footer>
+
+<script>
+// 指数涨跌柱状图
+(function(){
+  var el=document.getElementById('idxChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis'},
+    grid:{left:50,right:20,top:30,bottom:40},
+    xAxis:{type:'category',data:['上证指数','深证成指','创业板指','科创50','上证50','沪深300','中证500','中证1000'],axisLabel:{color:'#8b949e',rotate:0,fontSize:10}},
+    yAxis:{type:'value',axisLabel:{color:'#8b949e',formatter:'{value}%'},splitLine:{lineStyle:{color:'#30363d'}}},
+    series:[{type:'bar',data:[
+      {value:-0.68,itemStyle:{color:'#3fb950'}},
+      {value:-1.73,itemStyle:{color:'#3fb950'}},
+      {value:-2.52,itemStyle:{color:'#3fb950'}},
+      {value:-2.67,itemStyle:{color:'#3fb950'}},
+      {value:-0.02,itemStyle:{color:'#3fb950'}},
+      {value:-0.68,itemStyle:{color:'#3fb950'}},
+      {value:-1.67,itemStyle:{color:'#3fb950'}},
+      {value:-2.26,itemStyle:{color:'#3fb950'}}
+    ],label:{show:true,position:'bottom',color:'#e6edf3',formatter:'{c}%'}}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 健康度九维雷达
+(function(){
+  var el=document.getElementById('healthChart');
+  if(!el) return;
+  var chart=echarts.init(el);
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{},
+    radar:{
+      indicator:[
+        {name:'量能支撑',max:10},{name:'涨停质量',max:10},{name:'主线清晰',max:10},
+        {name:'赚钱效应',max:10},{name:'情绪接力',max:10},{name:'游资活跃',max:10},
+        {name:'机构参与',max:10},{name:'外资态度',max:10},{name:'估值安全',max:10}
+      ],
+      axisName:{color:'#8b949e'},
+      splitLine:{lineStyle:{color:'#30363d'}},
+      splitArea:{areaStyle:{color:['rgba(255,255,255,.02)','rgba(255,255,255,.04)']}},
+      axisLine:{lineStyle:{color:'#30363d'}}
+    },
+    series:[{type:'radar',data:[{value:[2,3,2,2,2,4,3,4,4],name:'健康度',areaStyle:{color:'rgba(63,185,80,.22)'},lineStyle:{color:'#3fb950'},itemStyle:{color:'#3fb950'}}]}]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+})();
+
+// 思维导图（SVG 放射状）
+(function(){
+  var el=document.getElementById('mindmap');
+  if(!el) return;
+  var W=1160,H=620,cx=W/2,cy=H/2;
+  var branches=[
+    {label:'政策催化',color:'#d29922',items:['美出口管制法案\n光刻机国产替代','北方稀土增持6-12亿\n稀土硬支撑','深交所维稳表态\n稳市资金托底']},
+    {label:'最强主线',color:'#f85149',items:['光刻机光刻胶\n奥普光电直线封板','稀土永磁增持涨价\n北方稀土龙头','银行红利防御\n机构力挺安全资产']},
+    {label:'情绪周期',color:'#f0883e',items:['缩量普跌\n成交1.311万亿-1230亿','连板断层\n晋级率仅9%','粤宏远A独苗\n5连板换手封死']},
+    {label:'海内外共振',color:'#bc8cff',items:['隔夜美股费半-4.57%\n英伟达评级下调','马斯克SpaceX\n2500亿芯片盘前拉升','美11月PCE今晚\n1月加息概率85%']},
+    {label:'操作策略',color:'#58a6ff',items:['0-2成防守\n空仓等冰点','只盯独立硬票\n北方稀土/奥普光电','避雷退市股\n金科/山鹰/绿地']}
+  ];
+  var svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  svg+='<defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1c2128"/><stop offset="100%" stop-color="#0d1117"/></radialGradient></defs>';
+  svg+='<rect width="'+W+'" height="'+H+'" fill="url(#cg)"/>';
+  svg+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#161b22" stroke="#3fb950" stroke-width="2.5"/>';
+  svg+='<text x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="700">缩量退潮延续</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">0-2成防守</text>';
+  svg+='<text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" fill="#8b949e" font-size="11">科技失血 · 防御红利 · 空仓等冰点</text>';
+  var n=branches.length;
+  var angStep=2*Math.PI/n;
+  branches.forEach(function(b,i){
+    var ang=-Math.PI/2+i*angStep;
+    var bx=cx+Math.cos(ang)*250, by=cy+Math.sin(ang)*250;
+    svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+bx+'" y2="'+by+'" stroke="'+b.color+'" stroke-width="1.5" opacity="0.5"/>';
+    svg+='<circle cx="'+bx+'" cy="'+by+'" r="42" fill="#161b22" stroke="'+b.color+'" stroke-width="2"/>';
+    svg+='<text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" fill="'+b.color+'" font-size="14" font-weight="700">'+b.label+'</text>';
+    b.items.forEach(function(t,j){
+      var offx=Math.cos(ang)*95, offy=Math.sin(ang)*95;
+      var tx=bx+offx+Math.cos(ang)*60*(j-1);
+      var ty=by+offy+Math.sin(ang)*60*(j-1);
+      var lines=t.split('\n');
+      var s='<text x="'+tx+'" y="'+(ty-10)+'" text-anchor="middle" fill="#8b949e" font-size="11">';
+      lines.forEach(function(ln,k){s+='<tspan x="'+tx+'" dy="'+(k===0?0:14)+'">'+ln+'</tspan>';});
+      s+='</text>';
+      svg+=s;
+    });
+  });
+  svg+='</svg>';
+  el.innerHTML=svg;
+})();
+</script>
+</body>
+</html>
